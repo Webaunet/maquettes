@@ -9,6 +9,7 @@ NOM = 'MSI – Société Internationale des Services de Transport'
 TEL = '+33145612300'
 TEL_AFF = '+33 1 45 61 23 00'
 MAIL = 'info@msi-prs.fr'
+SMSWA = ['06 70 67 67 89', '06 75 37 66 93']
 MOBILES = ['+33 6 86 30 89 66', '+33 7 58 68 99 01', '+33 6 16 31 31 76', '+33 6 75 37 66 93']
 PARIS = '128 rue La Boétie, 75008 Paris'
 MARSEILLE = '24-26 Boulevard Gay-Lussac, 13014 Marseille'
@@ -214,6 +215,9 @@ a.chip:hover{background:rgba(255,255,255,.22)}
 .col h3{color:var(--blue);margin-bottom:.3em}
 .col ul{margin:0;padding:0;list-style:none}
 .col li{padding:6px 0;border-top:1px solid var(--line);font-weight:600}
+@media(min-width:700px){.cols.two{grid-template-columns:repeat(2,1fr)}}
+.cols.two .col ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cols.two .col li{border:0;padding:4px 14px;background:var(--sky);border-radius:999px}
+@media(min-width:981px){.flux.two{grid-template-columns:1fr 72px 1.4fr}}
 @media(min-width:700px){.cols{grid-template-columns:repeat(3,1fr)}}
 /* Contact */
 .offices{display:grid;gap:14px;margin-top:22px}
@@ -222,7 +226,9 @@ a.chip:hover{background:rgba(255,255,255,.22)}
 .office p{margin:0;color:var(--muted)}
 @media(min-width:700px){.offices{grid-template-columns:1fr 1fr}}
 .tels{display:grid;gap:10px;margin-top:18px}
-.tel{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;background:#fff;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:800;color:var(--navy);transition:border-color .2s,background .2s}
+.tels+.tels{margin-top:10px}
+@media(max-width:699px){.steps-mini{display:none}}
+.tel{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 18px;background:#fff;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:800;color:var(--navy);transition:border-color .2s,background .2s}
 .tel:hover{border-color:var(--blue);background:var(--sky)}
 .tel small{font:600 1rem/1 'Manrope',sans-serif;color:var(--muted);min-width:5.5em}
 @media(min-width:700px){.tels{grid-template-columns:1fr 1fr}}
@@ -326,10 +332,11 @@ f.addEventListener('submit',function(e){
  if(!ok){d.getElementById(first).focus();out.hidden=true;return}
  var t='Demande de devis - MSI\n\nNom : '+v('f-nom')+'\nSociété : '+(v('f-soc')||'-')+'\nTéléphone : '+(v('f-tel')||'-')+'\nE-mail : '+(v('f-mail')||'-')+'\nTrajet / besoin : '+v('f-besoin')+'\nMessage : '+(v('f-msg')||'-');
  ta.value=t;out.hidden=false;
- var em=f.getAttribute('data-email'),sm=f.getAttribute('data-sms'),tl=f.getAttribute('data-tel'),s=encodeURIComponent('Demande de devis - MSI'),bd=encodeURIComponent(t);
+ var em=f.getAttribute('data-email'),sm=f.getAttribute('data-sms'),tl=f.getAttribute('data-tel'),wa=f.getAttribute('data-wa'),s=encodeURIComponent('Demande de devis - MSI'),bd=encodeURIComponent(t);
  var a=d.getElementById('b-mail'),c=d.getElementById('b-sms'),p=d.getElementById('b-tel');
  a.hidden=!em;if(em)a.href='mailto:'+em+'?subject='+s+'&body='+bd;
  c.hidden=!sm;if(sm)c.href='sms:'+sm+'?body='+bd;
+ var w=d.getElementById('b-wa');w.hidden=!wa;if(wa)w.href='https://wa.me/'+wa+'?text='+bd;
  p.hidden=!tl;if(tl)p.href='tel:'+tl;
  out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
@@ -393,7 +400,7 @@ HEADS = {
     'Nos services': dict(img='hero-navire.jpg', w=1600, alt=ALT_HERO, crumb='Services', kicker='Ce que nous faisons',
         chips=[('Maritime Ro-Ro', '#roro'), ('Transport routier', '#routier'), ('Solutions logistiques', '#logistique')]),
     'Zones d\'intervention': dict(img='carte-roro.jpg', w=1200, alt=ALT_RORO, crumb='Zones', kicker='Où nous intervenons',
-        chips=[('France · Espagne · Italie', None), ('Maroc · Algérie', None), ('Tanger Med · Casablanca · Sète', None)]),
+        chips=[('Marseille · Sète · Gandia', None), ('Libye · Algérie · Maroc', None), ('Tunisie · Syrie · Égypte', None)]),
     'Parlons de votre transport': dict(img='presentation.jpg', w=1200, alt=ALT_PRES, crumb='Contact', kicker='Contact',
         chips=[(TEL_AFF, 'tel:' + TEL), (MAIL, 'mailto:' + MAIL)]),
 }
@@ -420,15 +427,15 @@ def atout(i, t, d):
     return '<div class="atout reveal"><span class="qi">' + i + '</span><div><h3>' + t + '</h3><p>' + d + '</p></div></div>'
 
 # ---------- Accueil
-home = ('<section class="hero"><img class="hero-bg" src="hero-navire.jpg" width="1600" height="900" alt="' + ALT_HERO + '"><div class="wrap hero-in"><span class="kicker">Liaison Europe – Afrique du Nord fiable et régulière</span>'
- '<h1>Transport maritime et routier<span>Europe – Afrique du Nord</span></h1>'
- '<p class="lede">MSI organise le transport de vos marchandises par mer et par route entre la France, l\'Espagne, l\'Italie, le Maroc et l\'Algérie.</p>'
+home = ('<section class="hero"><img class="hero-bg" src="hero-navire.jpg" width="1600" height="900" alt="' + ALT_HERO + '"><div class="wrap hero-in"><span class="kicker">Transport maritime · routier · logistique</span>'
+ '<h1>Spécialiste du Transport &amp; de l\'Affrètement<span>Une liaison entre l\'Europe, l\'Afrique du Nord et le monde entier.</span></h1>'
+ '<p class="lede">MSI organise le transport de vos marchandises par mer et par route, depuis Marseille, Sète et Gandia vers la Libye, l\'Algérie, le Maroc, la Tunisie, la Syrie et l\'Égypte.</p>'
  '<div class="hero-ctas"><a class="btn btn-white" href="contact.html#devis">Demander un devis</a><a class="btn btn-ghost" href="tel:' + TEL + '">Appeler</a></div></div></section>\n'
  '<div class="quick"><div class="wrap quick-in">'
  + quick('services.html#roro', SHIP, 'Maritime Ro-Ro', 'Engins et marchandises roulantes')
  + quick('services.html#routier', TRUCK, 'Transport routier', 'Europe et Afrique du Nord')
  + quick('services.html#logistique', BOX, 'Solutions logistiques', 'Affrètement, douane, stockage')
- + quick('zones.html', GLOBE, 'Zones desservies', 'France, Espagne, Italie, Maroc, Algérie')
+ + quick('zones.html', GLOBE, 'Zones desservies', 'Chargements et destinations')
  + '</div></div>\n'
  '<section class="sec" id="services"><div class="wrap"><span class="kicker">Nos services</span><h2>Trois savoir-faire, un même objectif</h2><div class="cards">'
  + card('services.html#roro', photo('carte-roro.jpg', 1200, 900, ALT_RORO), 'RO-RO', 'Transport maritime Ro-Ro', 'Véhicules, engins et marchandises roulantes embarqués par rampe.')
@@ -447,11 +454,11 @@ home = ('<section class="hero"><img class="hero-bg" src="hero-navire.jpg" width=
  '<li class="reveal"><h3>Le bon mode</h3><p>Mer, route, ou les deux.</p></li>'
  '<li class="reveal"><h3>L\'organisation</h3><p>Affrètement, formalités, documents.</p></li>'
  '<li class="reveal"><h3>L\'acheminement</h3><p>Prise en charge puis livraison.</p></li></ol></div></section>\n'
- '<section class="sec dark"><div class="wrap split"><div><span class="kicker">Zones d\'intervention</span><h2>De la France au Maroc et à l\'Algérie</h2>'
- '<p class="lede">Des liaisons entre l\'Europe et l\'Afrique du Nord, appuyées sur des ports et hubs de référence.</p><a class="btn btn-white" href="zones.html">Voir les zones</a></div>'
- '<div class="ports"><div class="port"><b>Sète</b><span>France</span></div><div class="port"><b>Tanger Med</b><span>Maroc</span></div><div class="port"><b>Casablanca</b><span>Maroc</span></div></div></div></section>\n'
+ '<section class="sec dark"><div class="wrap split"><div><span class="kicker">Zones d\'intervention</span><h2>Au départ de Marseille, Sète et Gandia</h2>'
+ '<p class="lede">Des chargements en France et en Espagne vers l\'Afrique du Nord, la Syrie et l\'Égypte.</p><a class="btn btn-white" href="zones.html">Voir les zones</a></div>'
+ '<div class="ports"><div class="port"><b>Marseille</b><span>France</span></div><div class="port"><b>Sète</b><span>France</span></div><div class="port"><b>Gandia</b><span>Espagne</span></div></div></div></section>\n'
  + cta())
-page('index.html', 'MSI – Transport maritime Ro-Ro et routier Europe – Afrique du Nord', 'MSI – Société Internationale des Services de Transport : transport maritime Ro-Ro, routier et solutions logistiques entre la France, l\'Espagne, l\'Italie, le Maroc et l\'Algérie.', home)
+page('index.html', 'MSI – Transport maritime Ro-Ro et routier Europe – Afrique du Nord', 'MSI – Société Internationale des Services de Transport : transport maritime Ro-Ro, routier et solutions logistiques depuis Marseille, Sète et Gandia vers la Libye, l\'Algérie, le Maroc, la Tunisie, la Syrie et l\'Égypte.', home)
 
 # ---------- Présentation
 pres = (head('Une société née pour relier les deux rives', 'MSI – Société Internationale des Services de Transport organise le transport de marchandises par route et par mer entre l\'Europe et l\'Afrique du Nord.')
@@ -465,9 +472,8 @@ pres = (head('Une société née pour relier les deux rives', 'MSI – Société
  '<div class="val reveal"><h3>Réactivité</h3><p>Anticiper les formalités et répondre vite aux demandes.</p></div></div></div></section>\n'
  '<section class="sec"><div class="wrap"><span class="kicker">Spécialisation</span><h2>Maritime Ro-Ro, routier, logistique</h2>'
  '<p class="lede" style="max-width:60ch">Trois expertises complémentaires pour couvrir le transport de bout en bout, sur un axe géographique précis.</p>'
- '<div class="cols"><div class="col"><h3>Europe</h3><ul><li>France</li><li>Espagne</li><li>Italie</li></ul></div>'
- '<div class="col"><h3>Afrique du Nord</h3><ul><li>Maroc</li><li>Algérie</li></ul></div>'
- '<div class="col"><h3>Ports et hubs</h3><ul><li>Tanger Med</li><li>Casablanca</li><li>Sète</li></ul></div></div></div></section>\n'
+ '<div class="cols two"><div class="col"><h3>Ports de chargement</h3><ul><li>Marseille (France)</li><li>Sète (France)</li><li>Gandia (Espagne)</li></ul></div>'
+ '<div class="col"><h3>Destinations</h3><ul><li>Misrata (Libye)</li><li>Al Khoms (Libye)</li><li>Algérie</li><li>Maroc</li><li>Tunisie</li><li>Syrie</li><li>Alexandrie (Égypte)</li></ul></div></div></div></section>\n'
  + cta())
 page('presentation.html', 'Présentation – MSI, transport Europe – Afrique du Nord', 'MSI, SASU créée en 2024 et basée à Paris, avec un bureau à Marseille : mission, valeurs et spécialisation en transport maritime Ro-Ro, routier et logistique.', pres)
 
@@ -484,19 +490,17 @@ serv = (head('Nos services', 'Trois services pour organiser le transport de vos 
 page('services.html', 'Services – Transport maritime Ro-Ro, routier, logistique | MSI', 'Transport maritime Ro-Ro, transport routier et solutions logistiques (affrètement, commission de transport, dédouanement, stockage) avec MSI.', serv)
 
 # ---------- Zones
-zon = (head('Zones d\'intervention', 'De la France au Maroc et à l\'Algérie : les pays et les ports de référence de MSI.')
- + '<section class="sec"><div class="wrap"><span class="kicker">Schéma de principe</span><h2>Des flux entre deux rives</h2>'
- '<div class="flux" role="group" aria-label="Schéma de principe : de l\'Europe vers les ports et hubs, puis vers l\'Afrique du Nord">'
- '<div class="tier"><span class="kicker">Europe</span><ul><li>France</li><li>Espagne</li><li>Italie</li></ul></div><div class="tier-link" aria-hidden="true"></div>'
- '<div class="tier"><span class="kicker">Ports et hubs</span><ul><li>Sète</li><li>Tanger Med</li><li>Casablanca</li></ul></div><div class="tier-link" aria-hidden="true"></div>'
- '<div class="tier"><span class="kicker">Afrique du Nord</span><ul><li>Maroc</li><li>Algérie</li></ul></div></div>'
+zon = (head('Zones d\'intervention', 'Des ports de chargement de Marseille, Sète et Gandia vers l\'Afrique du Nord, la Syrie et l\'Égypte.')
+ + '<section class="sec"><div class="wrap"><span class="kicker">Schéma de principe</span><h2>Des ports de chargement aux destinations</h2>'
+ '<div class="flux two" role="group" aria-label="Schéma de principe : des ports de chargement vers les destinations">'
+ '<div class="tier"><span class="kicker">Ports de chargement</span><ul><li>Marseille</li><li>Sète</li><li>Gandia</li></ul></div><div class="tier-link" aria-hidden="true"></div>'
+ '<div class="tier"><span class="kicker">Destinations</span><ul><li>Misrata</li><li>Al Khoms</li><li>Algérie</li><li>Maroc</li><li>Tunisie</li><li>Syrie</li><li>Alexandrie</li></ul></div></div>'
  '<p class="note">Schéma de principe, sans échelle : il n\'indique ni ligne, ni date, ni fréquence.</p></div></section>\n'
- '<section class="sec sky"><div class="wrap"><span class="kicker">Couloirs</span><h2>De la France au Maroc et à l\'Algérie</h2>'
- '<div class="cols"><div class="col"><h3>Europe</h3><ul><li>France</li><li>Espagne</li><li>Italie</li></ul></div>'
- '<div class="col"><h3>Afrique du Nord</h3><ul><li>Maroc</li><li>Algérie</li></ul></div>'
- '<div class="col"><h3>Ports et hubs</h3><ul><li>Tanger Med</li><li>Casablanca</li><li>Sète</li></ul></div></div></div></section>\n'
+ '<section class="sec sky"><div class="wrap"><span class="kicker">Liste détaillée</span><h2>Chargements et destinations</h2>'
+ '<div class="cols two"><div class="col"><h3>Ports de chargement</h3><ul><li>Marseille (France)</li><li>Sète (France)</li><li>Gandia (Espagne)</li></ul></div>'
+ '<div class="col"><h3>Ports de déchargement / destinations</h3><ul><li>Misrata (Libye)</li><li>Al Khoms (Libye)</li><li>Algérie</li><li>Maroc</li><li>Tunisie</li><li>Syrie</li><li>Alexandrie (Égypte)</li></ul></div></div></div></section>\n'
  + cta('Votre trajet n\'est pas listé ?', 'Décrivez-nous votre besoin, nous étudions votre demande.'))
-page('zones.html', 'Zones d\'intervention – France, Maroc, Algérie | MSI', 'Zones desservies par MSI : France, Espagne, Italie, Maroc, Algérie, avec Tanger Med, Casablanca et Sète comme ports et hubs de référence.', zon)
+page('zones.html', 'Zones d\'intervention – Marseille, Sète, Gandia | MSI', 'Ports de chargement de MSI : Marseille, Sète et Gandia. Destinations : Libye, Algérie, Maroc, Tunisie, Syrie et Égypte.', zon)
 
 # ---------- Contact
 tels = '<a class="tel" href="tel:' + TEL + '"><small>Fixe</small>' + TEL_AFF + '</a>' + ''.join('<a class="tel" href="tel:%s"><small>Mobile</small>%s</a>' % (m.replace(' ', ''), m) for m in MOBILES)
@@ -505,22 +509,23 @@ con = (head('Parlons de votre transport', 'Décrivez votre besoin : nous prépar
  '<div class="offices"><div class="office"><h3>Siège social – Paris</h3><p>' + PARIS + ', France</p></div><div class="office"><h3>Bureau de Marseille</h3><p>' + MARSEILLE + ', France</p></div></div>'
  '</div></section>\n'
  '<section class="sec sky"><div class="wrap"><span class="kicker">Joindre MSI</span><h2>Téléphone et e-mail</h2><div class="tels">' + tels + '</div>'
+ '<div class="tels">' + ''.join('<a class="tel" href="sms:%s"><small>SMS</small>%s</a><a class="tel" href="https://wa.me/%s" target="_blank" rel="noopener"><small>WhatsApp</small>%s</a>' % (n.replace(' ',''), n, '33'+n.replace(' ','')[1:], n) for n in SMSWA) + '</div>\n'
  '<div class="tels"><a class="tel" href="mailto:info@msi-prs.fr"><small>E-mail</small>info@msi-prs.fr</a><a class="tel" href="mailto:operations@msi-prs.fr"><small>Opérations</small>operations@msi-prs.fr</a></div></div></section>\n'
  '<section class="sec" id="devis"><div class="wrap devis"><div class="devis-side"><h2>Demander un devis</h2><p>Quelques lignes suffisent pour étudier votre demande.</p><ul class="steps-mini"><li>Décrivez votre trajet et vos marchandises</li><li>Envoyez-nous votre message</li><li>Nous revenons vers vous avec une proposition</li></ul></div><div class="form-card">\n'
- '<!-- À COMPLÉTER : data-email (info@msi-prs.fr) et data-tel (téléphone fixe) sont renseignés. data-sms est vide : indiquez un numéro mobile au format international pour afficher le bouton SMS.\n'
+ '<!-- data-email, data-tel (fixe), data-sms (mobile, format international) et data-wa (WhatsApp, chiffres seuls) sont renseignés par MSI.\n'
  '     Chaque bouton (e-mail, SMS, Appeler) n\'apparaît après l\'envoi que si l\'attribut correspondant est renseigné. -->\n'
- '<form class="form" id="devis-form" novalidate data-email="' + MAIL + '" data-sms="" data-tel="' + TEL + '">'
+ '<form class="form" id="devis-form" novalidate data-email="' + MAIL + '" data-sms="+33670676789" data-wa="33670676789" data-tel="' + TEL + '">'
  '<div class="field"><label for="f-nom">Nom <span aria-hidden="true">*</span></label><input id="f-nom" autocomplete="name" aria-required="true" aria-describedby="f-nom-err"><p class="err" id="f-nom-err" role="alert"></p></div>'
  '<div class="field"><label for="f-soc">Société</label><input id="f-soc" autocomplete="organization"></div>'
  '<div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" aria-describedby="f-tel-err"><p class="err" id="f-tel-err" role="alert"></p></div>'
  '<div class="field"><label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email" aria-describedby="f-mail-err"><p class="err" id="f-mail-err" role="alert"></p></div>'
- '<div class="field full"><label for="f-besoin">Trajet ou besoin <span aria-hidden="true">*</span></label><input id="f-besoin" aria-required="true" placeholder="Ex. : véhicules, de Sète vers Tanger Med" aria-describedby="f-besoin-err"><p class="err" id="f-besoin-err" role="alert"></p></div>'
+ '<div class="field full"><label for="f-besoin">Trajet ou besoin <span aria-hidden="true">*</span></label><input id="f-besoin" aria-required="true" placeholder="Ex. : véhicules, de Marseille vers Alexandrie" aria-describedby="f-besoin-err"><p class="err" id="f-besoin-err" role="alert"></p></div>'
  '<div class="field full"><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>'
  '<p class="hint">* Obligatoire. Indiquez au moins un téléphone ou un e-mail pour vous répondre.</p>'
  '<button class="btn btn-primary" type="submit">Demander mon devis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>\n'
  '<div class="out" id="devis-out" hidden><label for="out-msg"><b>Votre message est prêt</b></label><textarea id="out-msg" readonly></textarea>'
  '<div class="btns"><button class="btn btn-white" type="button" id="b-copy">Copier</button>'
- '<a class="btn btn-ghost" id="b-mail" href="#" hidden>Envoyer par e-mail</a><a class="btn btn-ghost" id="b-sms" href="#" hidden>SMS</a><a class="btn btn-ghost" id="b-tel" href="#" hidden>Appeler</a></div>'
+ '<a class="btn btn-ghost" id="b-mail" href="#" hidden>Envoyer par e-mail</a><a class="btn btn-ghost" id="b-sms" href="#" hidden>SMS</a><a class="btn btn-ghost" id="b-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn btn-ghost" id="b-tel" href="#" hidden>Appeler</a></div>'
  '<p id="out-live" role="status" style="margin:10px 0 0"></p></div></div></div></section>')
 page('contact.html', 'Contact et devis – MSI', 'Contactez MSI à Paris ou Marseille pour organiser votre transport maritime Ro-Ro ou routier entre l\'Europe et l\'Afrique du Nord et demandez un devis.', con)
 
@@ -528,7 +533,7 @@ page('contact.html', 'Contact et devis – MSI', 'Contactez MSI à Paris ou Mars
 leg = (head('Mentions légales', 'Informations légales relatives au site de MSI – Société Internationale des Services de Transport.')
  + '<section class="sec"><div class="wrap legal"><h2>Éditeur du site</h2><p>MSI – Société Internationale des Services de Transport, société par actions simplifiée unipersonnelle (SASU).</p>'
  '<dl class="facts"><div><dt>SIREN</dt><dd>929 651 644</dd></div><div><dt>Siège social</dt><dd>' + PARIS + '</dd></div><div><dt>Bureau</dt><dd>' + MARSEILLE + '</dd></div><div><dt>E-mail</dt><dd>' + MAIL + '</dd></div><div><dt>Téléphone</dt><dd>' + TEL_AFF + '</dd></div>'
- '<div><dt>Responsable de la publication</dt><dd>JE EL Amari</dd></div><div><dt>Hébergeur</dt><dd class="tbd">À renseigner</dd></div></dl></div></section>\n'
+ '<div><dt>Hébergeur</dt><dd class="tbd">À renseigner</dd></div></dl></div></section>\n'
  '<section class="sec sky"><div class="wrap legal"><h2>Données personnelles</h2><p>Le formulaire de contact ne transmet aucune donnée automatiquement : le message est préparé sur votre appareil, et c\'est vous qui choisissez de le copier ou de l\'envoyer.</p>'
  '<h2>Propriété intellectuelle</h2><p>Les textes, visuels et éléments graphiques de ce site sont la propriété de MSI ou utilisés avec autorisation. Toute reproduction sans accord préalable est interdite.</p></div></section>')
 page('mentions-legales.html', 'Mentions légales – MSI', 'Mentions légales du site de MSI – Société Internationale des Services de Transport, SASU dont le siège est à Paris.', leg)

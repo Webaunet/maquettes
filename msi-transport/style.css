@@ -198,6 +198,9 @@ a.chip:hover{background:rgba(255,255,255,.22)}
 .col h3{color:var(--blue);margin-bottom:.3em}
 .col ul{margin:0;padding:0;list-style:none}
 .col li{padding:6px 0;border-top:1px solid var(--line);font-weight:600}
+@media(min-width:700px){.cols.two{grid-template-columns:repeat(2,1fr)}}
+.cols.two .col ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cols.two .col li{border:0;padding:4px 14px;background:var(--sky);border-radius:999px}
+@media(min-width:981px){.flux.two{grid-template-columns:1fr 72px 1.4fr}}
 @media(min-width:700px){.cols{grid-template-columns:repeat(3,1fr)}}
 /* Contact */
 .offices{display:grid;gap:14px;margin-top:22px}
@@ -206,7 +209,9 @@ a.chip:hover{background:rgba(255,255,255,.22)}
 .office p{margin:0;color:var(--muted)}
 @media(min-width:700px){.offices{grid-template-columns:1fr 1fr}}
 .tels{display:grid;gap:10px;margin-top:18px}
-.tel{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;background:#fff;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:800;color:var(--navy);transition:border-color .2s,background .2s}
+.tels+.tels{margin-top:10px}
+@media(max-width:699px){.steps-mini{display:none}}
+.tel{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 18px;background:#fff;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:800;color:var(--navy);transition:border-color .2s,background .2s}
 .tel:hover{border-color:var(--blue);background:var(--sky)}
 .tel small{font:600 1rem/1 'Manrope',sans-serif;color:var(--muted);min-width:5.5em}
 @media(min-width:700px){.tels{grid-template-columns:1fr 1fr}}

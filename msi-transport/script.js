@@ -27,10 +27,11 @@ f.addEventListener('submit',function(e){
  if(!ok){d.getElementById(first).focus();out.hidden=true;return}
  var t='Demande de devis - MSI\n\nNom : '+v('f-nom')+'\nSociété : '+(v('f-soc')||'-')+'\nTéléphone : '+(v('f-tel')||'-')+'\nE-mail : '+(v('f-mail')||'-')+'\nTrajet / besoin : '+v('f-besoin')+'\nMessage : '+(v('f-msg')||'-');
  ta.value=t;out.hidden=false;
- var em=f.getAttribute('data-email'),sm=f.getAttribute('data-sms'),tl=f.getAttribute('data-tel'),s=encodeURIComponent('Demande de devis - MSI'),bd=encodeURIComponent(t);
+ var em=f.getAttribute('data-email'),sm=f.getAttribute('data-sms'),tl=f.getAttribute('data-tel'),wa=f.getAttribute('data-wa'),s=encodeURIComponent('Demande de devis - MSI'),bd=encodeURIComponent(t);
  var a=d.getElementById('b-mail'),c=d.getElementById('b-sms'),p=d.getElementById('b-tel');
  a.hidden=!em;if(em)a.href='mailto:'+em+'?subject='+s+'&body='+bd;
  c.hidden=!sm;if(sm)c.href='sms:'+sm+'?body='+bd;
+ var w=d.getElementById('b-wa');w.hidden=!wa;if(wa)w.href='https://wa.me/'+wa+'?text='+bd;
  p.hidden=!tl;if(tl)p.href='tel:'+tl;
  out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
