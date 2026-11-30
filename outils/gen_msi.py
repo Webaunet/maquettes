@@ -9,8 +9,8 @@ NOM = 'MSI – Société Internationale des Services de Transport'
 TEL = '+33145612300'
 TEL_AFF = '+33 1 45 61 23 00'
 MAIL = 'info@msi-prs.fr'
-SMSWA = ['06 70 67 67 89', '06 75 37 66 93']
-MOBILES = ['+33 6 86 30 89 66', '+33 7 58 68 99 01', '+33 6 16 31 31 76', '+33 6 75 37 66 93']
+MOB = '06 75 37 66 93'   # appel + SMS
+WA = '06 70 67 67 89'    # WhatsApp
 PARIS = '128 rue La Boétie, 75008 Paris'
 MARSEILLE = '24-26 Boulevard Gay-Lussac, 13014 Marseille'
 
@@ -503,18 +503,17 @@ zon = (head('Zones d\'intervention', 'Des ports de chargement de Marseille, Sèt
 page('zones.html', 'Zones d\'intervention – Marseille, Sète, Gandia | MSI', 'Ports de chargement de MSI : Marseille, Sète et Gandia. Destinations : Libye, Algérie, Maroc, Tunisie, Syrie et Égypte.', zon)
 
 # ---------- Contact
-tels = '<a class="tel" href="tel:' + TEL + '"><small>Fixe</small>' + TEL_AFF + '</a>' + ''.join('<a class="tel" href="tel:%s"><small>Mobile</small>%s</a>' % (m.replace(' ', ''), m) for m in MOBILES)
+tels = '<a class="tel" href="tel:' + TEL + '"><small>Fixe</small>' + TEL_AFF + '</a>' + '<a class="tel" href="tel:+33675376693"><small>Appel</small>' + MOB + '</a><a class="tel" href="sms:+33675376693"><small>SMS</small>' + MOB + '</a><a class="tel" href="https://wa.me/33670676789" target="_blank" rel="noopener"><small>WhatsApp</small>' + WA + '</a>'
 con = (head('Parlons de votre transport', 'Décrivez votre besoin : nous préparons avec vous la meilleure solution entre l\'Europe et l\'Afrique du Nord.')
  + '<section class="sec" id="coordonnees"><div class="wrap"><span class="kicker">Nos bureaux</span><h2>Paris et Marseille</h2>'
  '<div class="offices"><div class="office"><h3>Siège social – Paris</h3><p>' + PARIS + ', France</p></div><div class="office"><h3>Bureau de Marseille</h3><p>' + MARSEILLE + ', France</p></div></div>'
  '</div></section>\n'
  '<section class="sec sky"><div class="wrap"><span class="kicker">Joindre MSI</span><h2>Téléphone et e-mail</h2><div class="tels">' + tels + '</div>'
- '<div class="tels">' + ''.join('<a class="tel" href="sms:%s"><small>SMS</small>%s</a><a class="tel" href="https://wa.me/%s" target="_blank" rel="noopener"><small>WhatsApp</small>%s</a>' % (n.replace(' ',''), n, '33'+n.replace(' ','')[1:], n) for n in SMSWA) + '</div>\n'
  '<div class="tels"><a class="tel" href="mailto:info@msi-prs.fr"><small>E-mail</small>info@msi-prs.fr</a><a class="tel" href="mailto:operations@msi-prs.fr"><small>Opérations</small>operations@msi-prs.fr</a></div></div></section>\n'
  '<section class="sec" id="devis"><div class="wrap devis"><div class="devis-side"><h2>Demander un devis</h2><p>Quelques lignes suffisent pour étudier votre demande.</p><ul class="steps-mini"><li>Décrivez votre trajet et vos marchandises</li><li>Envoyez-nous votre message</li><li>Nous revenons vers vous avec une proposition</li></ul></div><div class="form-card">\n'
  '<!-- data-email, data-tel (fixe), data-sms (mobile, format international) et data-wa (WhatsApp, chiffres seuls) sont renseignés par MSI.\n'
  '     Chaque bouton (e-mail, SMS, Appeler) n\'apparaît après l\'envoi que si l\'attribut correspondant est renseigné. -->\n'
- '<form class="form" id="devis-form" novalidate data-email="' + MAIL + '" data-sms="+33670676789" data-wa="33670676789" data-tel="' + TEL + '">'
+ '<form class="form" id="devis-form" novalidate data-email="' + MAIL + '" data-sms="+33675376693" data-wa="33670676789" data-tel="' + TEL + '">'
  '<div class="field"><label for="f-nom">Nom <span aria-hidden="true">*</span></label><input id="f-nom" autocomplete="name" aria-required="true" aria-describedby="f-nom-err"><p class="err" id="f-nom-err" role="alert"></p></div>'
  '<div class="field"><label for="f-soc">Société</label><input id="f-soc" autocomplete="organization"></div>'
  '<div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" aria-describedby="f-tel-err"><p class="err" id="f-tel-err" role="alert"></p></div>'
