@@ -1,6 +1,6 @@
 /* Concept : bandes franches noir / vert feuille / terre, titres massifs comme le logo, photos de chantier en grand */
 :root{
-  --noir:#1b1d18; --vert:#1b1d18; --vert-fonce:#1b1d18; --terre:#e4e9d4; --craie:#f4f6ef; --texte:#151712; --texte-doux:#4d5142;
+  --noir:#1b1d18; --vert:#1b1d18; --vert-fonce:#1b1d18; --terre:#e4e9d4; --craie:#f4f6ef; --texte:#151712; --texte-doux:#4a4f41;
   --f-titre:''Outfit' Black','Outfit',Impact,sans-serif; --f-texte:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
 }
