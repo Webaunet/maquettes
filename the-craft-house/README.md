@@ -1,5 +1,5 @@
 # the-craft-house
-Maquette v2 (toutes les pages) de la refonte de thecrafthouse.fr — démonstration, non officielle.
+Maquette v3 (toutes les pages, un gabarit propre à chacune) de la refonte de thecrafthouse.fr — démonstration, non officielle.
 Pages : index (accueil), boutique, produit (`?id=`), artisans, artisan (`?a=`), a-propos, actualites, actualite, contact, faq, panier, commande, commande-confirmee, mon-compte, legal (`?p=cgv-particuliers|cgv-cavistes|mentions-legales|confidentialite`), verification-age, 404.
 
 Les visuels sont ceux du site actuel (liés en ligne). Les prix et les sélections (affaires du moment, anti-gaspi, traiteurs) sont des **valeurs d'illustration**.
@@ -47,5 +47,21 @@ Principe : tout repose sur ce qui existe déjà (Astra, Elementor / PRO Elements
 | Stock, SKU, synchro GBS ERP | Inchangés | — |
 
 Les filtres de la maquette réagissent sans recharger la page : c'est une démonstration. Sur WordPress, la page se recharge à chaque choix (un plugin de filtres AJAX est possible plus tard, mais pas nécessaire).
+
+## Gabarits des pages (v3) — un modèle Elementor par type de page
+| Page | Gabarit | Réalisation WordPress |
+|---|---|---|
+| Artisans | Index numéroté (lignes cliquables, grand « 08 » en contour) | Page Elementor : liste de 8 lignes (colonnes + lien), ou Loop Grid sur la catégorie ARTISANS |
+| Page artisan | Hero sombre + logo en carte, sélection, autres artisans | Template d'archive de catégorie (Elementor Pro) : fond navy + widgets titre / image / boucle produits |
+| À propos | Titre + bloc de chiffres, valeurs numérotées, équipe, logistique | Sections Elementor (colonnes, widget Compteur ou Texte) |
+| Actualités / Article | Une de journal (grand titre, article à la une + liste) ; article en carte superposée au visuel | Loop Grid sur les articles (1 grand + 2 petits) ; template d'article avec marge négative sur la carte |
+| Contact | Écran partagé navy / formulaire, bandeau de 4 engagements | Section 2 colonnes (fond navy à gauche), formulaire existant à droite |
+| FAQ | Recherche + rubriques latérales collantes + accordéons | Widget Accordéon + colonne collante (Elementor Pro) ; recherche = petit script ou masquée |
+| Panier | Lignes en carte claire + récapitulatif navy | Page panier WooCommerce, habillage CSS (ordre des totaux inchangé) |
+| Commande | Tunnel sans menu (logo + « Paiement sécurisé »), 3 blocs numérotés | Astra : en-tête / pied masqués sur la page commande (condition d'affichage) + CSS ; CAWL inchangé |
+| Confirmation | Bandeau navy + suivi en 4 étapes | Template « merci » WooCommerce (Elementor Pro) |
+| Mon compte | Écran partagé avantages / onglets Connexion – Inscription ; tableau de bord pour les comptes connectés | Page Mon compte WooCommerce + B2BKing, habillage CSS |
+| Légal | Document : sommaire collant, articles numérotés, police à empattement | Pages existantes ; numérotation en CSS (compteurs) ; bouton Imprimer |
+| 404 | Grand « 404 » en contour, recherche, raccourcis | Template 404 Elementor Pro |
 
 Aucune modification n'a été faite sur le site.

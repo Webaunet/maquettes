@@ -68,40 +68,43 @@
 <button class="icon-btn burger" aria-label="Menu"><svg class="" aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div>
 </div></header>
-<div class="page-head slim"><div class="wrap"><div class="txt">
-<div class="crumbs"><a href="index.html">Accueil</a> / Mon compte</div>
-<span class="eyebrow">Mon compte</span>
-<h1>Votre <em>espace client.</em></h1>
-<div class="orn"><svg class="" aria-hidden="true"><use href="#i-hop"/></svg></div>
-<p style="margin-top:14px">Connectez-vous pour voir vos prix, vos offres spéciales et suivre vos commandes.</p>
-</div></div></div><main>
-<section class="vis-only" style="padding:50px 0 80px"><div class="wrap duo">
-<form class="form box" onsubmit="return false"><h2>Se connecter</h2>
+<main>
+<div class="acc vis-only"><div class="acc-l"><nav class="cr dk" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / Mon compte</nav>
+<h1>Votre <em>espace client.</em></h1><p>Un compte, et tout devient plus simple.</p>
+<ul class="perks">
+<li><svg class="" aria-hidden="true"><use href="#i-tag"/></svg><div><b>Prix producteurs visibles</b>Accédez aux tarifs HT de toute la boutique.</div></li>
+<li><svg class="" aria-hidden="true"><use href="#i-truck"/></svg><div><b>Suivi de vos commandes</b>Statuts, livraisons estimées, historique.</div></li>
+<li><svg class="" aria-hidden="true"><use href="#i-hand"/></svg><div><b>Offres spéciales</b>Remises et promotions réservées aux comptes.</div></li>
+<li><svg class="" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Factures par e-mail</b>Reçues dès l'expédition de votre commande.</div></li></ul></div>
+<div class="acc-r"><div class="tabs" id="acc-tabs"><button class="tab on" data-t="login">Connexion</button><button class="tab" data-t="register">Inscription</button></div>
+<form class="form acc-form" id="f-login" onsubmit="return false"><h2>Se connecter</h2>
 <label>Identifiant ou e-mail *<input required></label><label>Mot de passe *<input type="password" required></label>
 <label class="chk"><input type="checkbox"> Se souvenir de moi</label>
 <button class="btn btn-gold" type="submit" style="justify-content:center">Se connecter</button><a class="fine" href="#">Mot de passe perdu&nbsp;?</a></form>
-<form class="form box" onsubmit="return false"><h2>S'inscrire</h2>
+<form class="form acc-form" id="f-register" onsubmit="return false" hidden><h2>S'inscrire</h2>
 <label>Type d'utilisateur *<select required><option value="">Choisir…</option><option>Particulier</option><option>Caviste</option></select></label>
 <div class="row2"><label>Prénom *<input required></label><label>Nom *<input required></label></div>
 <label>Adresse e-mail *<input type="email" required></label><label>Mot de passe *<input type="password" required></label>
 <label>N° et adresse de rue *<input required></label>
 <div class="row2"><label>Code postal *<input required></label><label>Ville *<input required></label></div>
 <label>Téléphone *<input type="tel" required></label>
-<button class="btn btn-dark" type="submit" style="justify-content:center">S'inscrire</button></form>
-</div></section>
-<section class="pro-only" style="padding:40px 0 80px"><div class="wrap dash">
+<button class="btn btn-dark" type="submit" style="justify-content:center">Créer mon compte</button></form></div></div>
+<div class="pro-only"><div class="dash-hero"><div class="wrap"><nav class="cr dk" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / Mon compte</nav><h1>Bonjour&nbsp;!</h1><p>Consultez vos commandes, vos offres spéciales et gérez vos adresses.</p></div></div>
+<section class="dash-wrap"><div class="wrap dash">
 <nav class="dnav" aria-label="Mon compte"><a class="on" href="#">Tableau de bord</a><a href="#">Commandes</a><a href="#">Offres spéciales</a><a href="#">Adresses</a><a href="#">Détails du compte</a><a href="#">Déconnexion</a></nav>
-<div><h2 style="font-size:30px;margin-bottom:6px">Bonjour&nbsp;!</h2><p style="color:var(--muted);margin-top:0">Depuis votre espace, consultez vos commandes, vos offres spéciales et gérez vos adresses.</p>
+<div><div class="kpis"><div class="kpi"><b>1</b><span>commande en préparation</span></div><div class="kpi"><b>3</b><span>commandes ce trimestre</span></div><div class="kpi"><b>2</b><span>offres spéciales actives</span></div></div>
 <h3 style="margin:26px 0 12px">Dernières commandes</h3>
 <table class="otab"><thead><tr><th>N°</th><th>Date</th><th>Statut</th><th>Total TTC</th><th></th></tr></thead><tbody>
 <tr><td>TCH-1042</td><td>02/12/2026</td><td><span class="st ok">Livrée</span></td><td>302,03 €</td><td><a href="#">Voir</a></td></tr>
 <tr><td>TCH-1031</td><td>18/11/2026</td><td><span class="st ok">Livrée</span></td><td>226,83 €</td><td><a href="#">Voir</a></td></tr>
 <tr><td>TCH-1019</td><td>05/11/2026</td><td><span class="st wait">En préparation</span></td><td>412,50 €</td><td><a href="#">Voir</a></td></tr></tbody></table>
-<p class="fine">Commandes d'illustration.</p>
+<p class="fine">Commandes et chiffres d'illustration.</p>
 <h3 style="margin:26px 0 12px">Offres spéciales</h3>
 <div class="offers"><div class="offer"><svg class="" aria-hidden="true"><use href="#i-tag"/></svg><b>Offres de la boutique</b><span>Vos remises professionnelles et promotions en cours.</span><a class="link-arrow" href="boutique.html">Voir la boutique →</a></div>
 <div class="offer"><svg class="" aria-hidden="true"><use href="#i-hand"/></svg><b>Votre agent</b><span>Un commercial régional à votre écoute.</span><a class="link-arrow" href="contact.html">Contacter →</a></div></div>
-</div></div></section></main>
+</div></div></section></div>
+<script>(function(){var t=document.querySelectorAll('#acc-tabs .tab'),f=document.querySelectorAll('.acc-form');function go(k){t.forEach(function(x){x.classList.toggle('on',x.dataset.t===k)});f.forEach(function(x){x.hidden=x.id!=='f-'+k})}t.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.t)})});if(location.hash==='#inscription')go('register');})();</script>
+</main>
 
 <div class="drawer-bg"></div>
 <aside class="cart" aria-label="Panier">
@@ -121,7 +124,7 @@
 <div class="social"><a href="#" aria-label="Facebook"><svg class="" aria-hidden="true"><use href="#i-fb"/></svg></a><a href="#" aria-label="Instagram"><svg class="" aria-hidden="true"><use href="#i-ig"/></svg></a><a href="#" aria-label="LinkedIn"><svg class="" aria-hidden="true"><use href="#i-in"/></svg></a></div></div>
 <div><h4>Le site</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="boutique.html">Boutique</a></li><li><a href="artisans.html">Nos artisans</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
 <div><h4>Informations</h4><ul><li><a href="legal.html?p=cgv-particuliers">CGV Particuliers</a></li><li><a href="legal.html?p=cgv-cavistes">CGV Cavistes</a></li><li><a href="legal.html?p=mentions-legales">Mentions légales</a></li><li><a href="legal.html?p=confidentialite">Politique de confidentialité</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="mailto:contact@thecrafthouse.fr">contact@thecrafthouse.fr</a></li><li><a href="contact.html">Trouver mon agent commercial</a></li><li><a href="mon-compte.html">Créer mon compte</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:contact@thecrafthouse.fr">contact@thecrafthouse.fr</a></li><li><a href="contact.html">Trouver mon agent commercial</a></li><li><a href="mon-compte.html#inscription">Créer mon compte</a></li></ul></div>
 </div>
 <div class="legal"><span>© The Craft House — Tous droits réservés</span><span>Livraison en France métropolitaine hors Corse</span></div>
 </div>

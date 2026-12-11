@@ -109,4 +109,21 @@
     $('#ltitle').textContent = L[lp]; $('#lcrumb').textContent = L[lp]; document.title = L[lp] + ' — The Craft House';
     $$('#lnav a').forEach(function (a) { a.classList.toggle('on', a.dataset.p === lp); });
   }
+
+  /* ---------- FAQ : recherche ---------- */
+  var fq = $('#fq');
+  if (fq) {
+    fq.addEventListener('input', function () {
+      var v = fq.value.trim().toLowerCase(), n = 0;
+      $$('.fgroup').forEach(function (g) {
+        var any = false;
+        $$('details', g).forEach(function (d) {
+          var m = !v || d.textContent.toLowerCase().indexOf(v) > -1;
+          d.hidden = !m; if (m) { any = true; n++; if (v) d.open = true; }
+        });
+        g.hidden = !any;
+      });
+      $('#fnone').hidden = n > 0;
+    });
+  }
 })();
