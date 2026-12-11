@@ -91,7 +91,7 @@
   /* Accueil : sélection du moment */
   var offers = $('#offers');
   if (offers) {
-    var tabs = $$('.chip', $('#offer-tabs'));
+    var tabs = $$('.tab', $('#offer-tabs'));
     var draw = function (cat) { offers.innerHTML = P.filter(function (p) { return p.cats.indexOf(cat) > -1; }).slice(0, 4).map(card).join(''); };
     tabs.forEach(function (t) { t.addEventListener('click', function () { tabs.forEach(function (x) { x.classList.remove('on'); }); t.classList.add('on'); draw(t.dataset.cat); }); });
     draw('Affaires du moment');
@@ -100,10 +100,11 @@
   /* Boutique : filtres, recherche, tri */
   var grid = $('#products');
   if (grid) {
-    var S = { chip: 'Tout', brand: [], fmt: [], style: [], bio: false, q: '', sort: 'pertinence' };
+    var S = { univ: '', sel: '', brand: [], fmt: [], style: [], bio: false, q: '', sort: 'pertinence' };
     var render = function () {
       var list = P.filter(function (p) {
-        if (S.chip !== 'Tout' && p.cats.indexOf(S.chip) < 0) return false;
+        if (S.univ && p.cats.indexOf(S.univ) < 0) return false;
+        if (S.sel && p.cats.indexOf(S.sel) < 0) return false;
         if (S.brand.length && S.brand.indexOf(p.brand) < 0) return false;
         if (S.fmt.length && S.fmt.indexOf(p.fmt) < 0) return false;
         if (S.style.length && S.style.indexOf(p.style) < 0) return false;
@@ -116,10 +117,12 @@
       if (S.sort === 'prix') list.sort(function (a, b) { return a.price - b.price; });
       grid.innerHTML = list.map(card).join('') || '<p class="empty">Aucun produit ne correspond à ces critères.<br><a class="link-arrow" href="#" id="reset2">Réinitialiser les filtres</a></p>';
       $('.count').innerHTML = '<b>' + list.length + '</b> produit' + (list.length > 1 ? 's' : '') + ' affiché' + (list.length > 1 ? 's' : '') + ' <span style="opacity:.7">(aperçu sur 89)</span>';
-      var act = []; ['brand', 'fmt', 'style'].forEach(function (k) { S[k].forEach(function (v) { act.push([k, v]); }); }); if (S.bio) act.push(['bio', 'Bio']);
+      var act = []; if (S.univ) act.push(['univ', S.univ]); if (S.sel) act.push(['sel', S.sel]); ['brand', 'fmt', 'style'].forEach(function (k) { S[k].forEach(function (v) { act.push([k, v]); }); }); if (S.bio) act.push(['bio', 'Bio']);
       $('.active').innerHTML = act.map(function (a) { return '<button data-k="' + a[0] + '" data-v="' + a[1] + '">' + a[1] + '</button>'; }).join('');
     };
-    $$('.chip[data-chip]').forEach(function (c) { c.addEventListener('click', function () { $$('.chip[data-chip]').forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on'); S.chip = c.dataset.chip; render(); }); });
+    var syncU = function () { $$('.u').forEach(function (x) { x.classList.toggle('on', x.dataset.univ === S.univ); }); };
+    $$('.u').forEach(function (c) { c.addEventListener('click', function () { S.univ = (S.univ === c.dataset.univ) ? '' : c.dataset.univ; syncU(); render(); }); });
+    $$('input[name=sel]').forEach(function (r) { r.addEventListener('change', function () { S.sel = r.value; render(); }); });
     $$('.filters input[type=checkbox]').forEach(function (c) {
       c.addEventListener('change', function () {
         var k = c.dataset.k; if (k === 'bio') { S.bio = c.checked; } else { var a = S[k], i = a.indexOf(c.value); if (c.checked && i < 0) a.push(c.value); if (!c.checked && i > -1) a.splice(i, 1); }
@@ -128,13 +131,14 @@
     });
     $('.search input').addEventListener('input', function (e) { S.q = e.target.value; render(); });
     $('#sort').addEventListener('change', function (e) { S.sort = e.target.value; render(); });
-    var reset = function () { S.brand = []; S.fmt = []; S.style = []; S.bio = false; S.q = ''; S.chip = 'Tout'; $$('.filters input').forEach(function (c) { c.checked = false; }); $('.search input').value = ''; $$('.chip[data-chip]').forEach(function (x) { x.classList.toggle('on', x.dataset.chip === 'Tout'); }); render(); };
+    var reset = function () { S.brand = []; S.fmt = []; S.style = []; S.bio = false; S.q = ''; S.univ = ''; S.sel = ''; $$('.filters input[type=checkbox]').forEach(function (c) { c.checked = false; }); var r0 = $('input[name=sel][value=""]'); if (r0) r0.checked = true; $('.search input').value = ''; syncU(); render(); };
     $('#reset').addEventListener('click', reset);
     document.addEventListener('click', function (e) {
       if (e.target.id === 'reset2') { e.preventDefault(); reset(); }
       var b = e.target.closest('.active button'); if (!b) return;
-      var k = b.dataset.k, v = b.dataset.v; if (k === 'bio') S.bio = false; else S[k].splice(S[k].indexOf(v), 1);
-      $$('.filters input').forEach(function (c) { if (c.dataset.k === k && (c.value === v || k === 'bio')) c.checked = false; }); render();
+      var k = b.dataset.k, v = b.dataset.v;
+      if (k === 'univ') { S.univ = ''; syncU(); } else if (k === 'sel') { S.sel = ''; var r0 = $('input[name=sel][value=""]'); if (r0) r0.checked = true; } else if (k === 'bio') S.bio = false; else S[k].splice(S[k].indexOf(v), 1);
+      $$('.filters input[type=checkbox]').forEach(function (c) { if (c.dataset.k === k && (c.value === v || k === 'bio')) c.checked = false; }); render();
     });
     var fb = $('.filter-btn'); if (fb) fb.addEventListener('click', function () { $('.filters').classList.add('show'); bg.classList.add('show'); });
     render();

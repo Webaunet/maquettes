@@ -15,7 +15,7 @@ Le bouton « Aperçu : Visiteur / Client pro » (barre du haut) montre l'afficha
 ## Ce que change la maquette
 - Message clair dès l'accueil (cible pro, franco, délai), réassurance, parcours « comment commander ».
 - Menu simplifié (6 entrées) + méga-menu Boutique ; barre d'annonce franco / délai.
-- Boutique : puces d'univers, filtres (artisan, format, style, bio), recherche, tri, filtres actifs, tiroir de filtres sur mobile, mini-panier avec progression vers le franco.
+- Boutique : en-tête « étagère » (les 5 univers illustrés, cliquables), filtres latéraux (sélections, artisan, format, style, bio), recherche, tri, filtres actifs, tiroir de filtres sur mobile, mini-panier avec progression vers le franco.
 - Cartes produit : badges (Bio, Nouveauté, Anti-gaspi), format, prix HT ou « Tarifs pro après connexion », quantité + ajout rapide.
 - Mention légale « l'abus d'alcool… » en pied de page.
 
@@ -29,7 +29,7 @@ Le bouton « Aperçu : Visiteur / Client pro » (barre du haut) montre l'afficha
 | Prix masqués aux visiteurs / prix pro | B2BKing (inchangé) ; suffixe « HT » : snippet 86 (inchangé) |
 | Franco, barre de progression | Snippet 119 (franco comparé au HT) + fragment du mini-panier |
 | CSS de la maquette | Un snippet PHP `wp_head` (le CSS Code Snippets n'est pas servi) ou Astra > CSS additionnel |
-| Polices | Barlow déjà chargée ; Barlow Condensed à ajouter (en local, pour le RGPD) |
+| Polices | Titres : Fraunces (serif chaleureux, esprit étiquette de brasserie) ; libellés : Barlow Condensed ; texte : Barlow (déjà chargée). À héberger en local (RGPD) |
 | Stock / SKU | Inchangé (GBS ERP synchronise par SKU) |
 
 Aucune modification n'a été faite sur le site.
