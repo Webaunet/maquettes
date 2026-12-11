@@ -36,8 +36,7 @@
       '<h3><a href="#">' + p.name + '</a></h3><div class="meta">' + meta + '</div>' +
       '<div class="price"><div class="pro"><b>' + eur(p.price).replace(' €', '') + '<i>€ HT</i></b><small>TVA 20 % · prix d\'illustration</small></div>' +
       '<div class="vis">' + ICON_LOCK + '<span>Tarifs pro après <a href="#">connexion</a></span></div></div>' +
-      '<div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="Moins">–</button><input value="1" inputmode="numeric" aria-label="Quantité"><button type="button" data-q="1" aria-label="Plus">+</button></div>' +
-      '<button class="btn btn-gold btn-sm" data-add="' + p.id + '">' + (p.fmt === 'Fût' ? 'Choisir' : 'Ajouter') + '</button></div></div></article>';
+      '<a class="btn btn-gold btn-sm btn-full" href="#">Voir le produit</a></div></article>';
   }
 
   /* Mode visiteur / client pro (aperçu de l'affichage conditionnel B2BKing) */
@@ -55,7 +54,7 @@
   var burger = $('.burger'); if (burger) burger.addEventListener('click', function () { $('.header').classList.toggle('open'); });
 
   /* Panier */
-  var cart = {}; var FRANCO = 400;
+  var cart = { 1: 2, 4: 3 }; var FRANCO = 400;
   var drawer = $('.cart'), bg = $('.drawer-bg');
   function openCart() { drawer.classList.add('show'); bg.classList.add('show'); }
   function closeAll() { drawer.classList.remove('show'); bg.classList.remove('show'); var f = $('.filters'); if (f) f.classList.remove('show'); }
@@ -118,10 +117,13 @@
       grid.innerHTML = list.map(card).join('') || '<p class="empty">Aucun produit ne correspond à ces critères.<br><a class="link-arrow" href="#" id="reset2">Réinitialiser les filtres</a></p>';
       $('.count').innerHTML = '<b>' + list.length + '</b> produit' + (list.length > 1 ? 's' : '') + ' affiché' + (list.length > 1 ? 's' : '') + ' <span style="opacity:.7">(aperçu sur 89)</span>';
       var act = []; if (S.univ) act.push(['univ', S.univ]); if (S.sel) act.push(['sel', S.sel]); ['brand', 'fmt', 'style'].forEach(function (k) { S[k].forEach(function (v) { act.push([k, v]); }); }); if (S.bio) act.push(['bio', 'Bio']);
+      $$('.ar').forEach(function (x) { x.classList.toggle('on', S.brand.indexOf(x.dataset.brand) > -1); });
+      $$('.filters input[type=checkbox]').forEach(function (c) { var k = c.dataset.k; c.checked = k === 'bio' ? S.bio : S[k].indexOf(c.value) > -1; });
       $('.active').innerHTML = act.map(function (a) { return '<button data-k="' + a[0] + '" data-v="' + a[1] + '">' + a[1] + '</button>'; }).join('');
     };
     var syncU = function () { $$('.u').forEach(function (x) { x.classList.toggle('on', x.dataset.univ === S.univ); }); };
     $$('.u').forEach(function (c) { c.addEventListener('click', function () { S.univ = (S.univ === c.dataset.univ) ? '' : c.dataset.univ; syncU(); render(); }); });
+    $$('.ar').forEach(function (a) { a.addEventListener('click', function () { var i = S.brand.indexOf(a.dataset.brand); if (i > -1) S.brand.splice(i, 1); else S.brand.push(a.dataset.brand); render(); }); });
     $$('input[name=sel]').forEach(function (r) { r.addEventListener('change', function () { S.sel = r.value; render(); }); });
     $$('.filters input[type=checkbox]').forEach(function (c) {
       c.addEventListener('change', function () {

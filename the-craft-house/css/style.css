@@ -58,15 +58,11 @@ h1,h2,h3,h4{font-family:var(--f-head);font-weight:800;line-height:1.08;margin:0;
 .nav>li{position:relative}
 .nav>li>a{display:block;padding:28px 15px;font-family:var(--f-label);font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:17px;color:#E8EAF0}
 .nav>li>a:hover,.nav>li.cur>a{color:var(--gold)}
-.mega{position:absolute;left:-160px;top:100%;width:760px;background:var(--paper);color:var(--text);border-radius:0 0 var(--r) var(--r);box-shadow:var(--shadow);padding:26px 30px;display:none;grid-template-columns:1fr 1fr 1.1fr;gap:28px;border-top:3px solid var(--gold)}
-.nav>li:hover .mega,.nav>li:focus-within .mega{display:grid}
-.mega h4{font-size:15px;color:var(--gold-d);letter-spacing:.14em;margin-bottom:10px}
-.mega a{display:flex;justify-content:space-between;padding:6px 0;font-size:16px;border-bottom:1px solid var(--line)}
-.mega a small{color:var(--muted)}
-.mega a:hover{color:var(--gold-d)}
-.mega .promo{background:var(--navy);color:#fff;border-radius:var(--r-sm);padding:18px}
-.mega .promo h4{color:var(--gold)}
-.mega .promo p{margin:.3em 0 .9em;font-size:14.5px;color:#cfd4e2}
+.sub{position:absolute;left:0;top:100%;min-width:240px;margin:0;padding:8px 0;list-style:none;background:var(--navy-2);border-top:3px solid var(--gold);border-radius:0 0 10px 10px;box-shadow:var(--shadow);display:none}
+.nav>li:hover .sub,.nav>li:focus-within .sub{display:block}
+.sub a{display:block;padding:10px 22px;font-size:16px;color:#E8EAF0}
+.sub a:hover{background:rgba(255,255,255,.06);color:var(--gold)}
+.sub .sep{border-top:1px solid rgba(255,255,255,.1);margin-top:6px;padding-top:6px}
 .tools{display:flex;align-items:center;gap:6px;justify-self:end}
 .icon-btn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:transparent;border:0;color:#fff}
 .icon-btn:hover{background:rgba(255,255,255,.08);color:var(--gold)}
@@ -243,17 +239,20 @@ body:not(.is-pro) .buy .qty{display:none}
 .orn:before,.orn:after{content:'';height:1px;width:46px;background:currentColor;opacity:.55}
 .orn:before{width:0;margin-right:-12px}
 .orn svg{width:22px;height:22px}
-.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:end}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:end}
+.shelf:before{content:'';position:absolute;left:0;right:0;top:190px;height:1px;background:linear-gradient(90deg,transparent,rgba(185,132,40,.6) 14%,rgba(185,132,40,.6) 86%,transparent)}
 .u{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:center;color:var(--navy);position:relative}
-.u .pic{height:190px;display:flex;align-items:flex-end;justify-content:center;border-bottom:4px solid var(--navy);padding:0 6px 2px;transition:.3s}
+.u .pic{position:relative;height:190px;display:flex;align-items:flex-end;justify-content:center;padding:0 6px 6px;transition:.3s}
+.u .pic:after{content:'';position:absolute;left:14%;right:14%;bottom:0;height:14px;background:radial-gradient(ellipse at center,rgba(15,23,42,.26),rgba(15,23,42,0) 70%);z-index:0}
+.u .pic img{position:relative;z-index:1}
 .u .pic img{max-height:178px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;transition:.3s;transform-origin:bottom center}
 .u:hover .pic img{transform:translateY(-6px) scale(1.04)}
 .u b{font-family:var(--f-head);font-size:19px;font-weight:800;font-variation-settings:'SOFT' 100,'WONK' 1;padding:14px 0 2px;line-height:1.1}
-.u small{font-size:13px;color:var(--muted);padding-bottom:22px}
-.u:after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--gold);transform:scaleX(0);transition:.3s}
+.u small{font-size:13px;color:var(--muted);padding-bottom:26px}
+.u:after{content:'';position:absolute;left:30%;right:30%;bottom:10px;height:3px;border-radius:3px;background:var(--gold);transform:scaleX(0);transition:.3s}
 .u.on:after{transform:scaleX(1)}
 .u.on b{color:var(--gold-d)}
-.u.on .pic{border-bottom-color:var(--gold-d)}
+.u.on .pic:after{background:radial-gradient(ellipse at center,rgba(185,132,40,.5),rgba(185,132,40,0) 70%)}
 .tabs{display:flex;gap:30px;border-bottom:1px solid var(--line);margin:-6px 0 28px;flex-wrap:wrap}
 .tab{background:none;border:0;padding:11px 2px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.11em;font-weight:600;font-size:16.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab:hover{color:var(--navy)}
@@ -336,7 +335,7 @@ details[open] summary:after{content:'–'}
   .tools{margin-left:auto}
   .header.open .nav{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--navy);padding:10px 24px 24px}
   .header.open .nav>li>a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-  .header.open .mega{display:none!important}
+  .header.open .sub{display:none!important}
   .trust .wrap{grid-template-columns:1fr 1fr} .footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
@@ -361,3 +360,17 @@ details[open] summary:after{content:'–'}
 .stage .c2{left:31%;top:0}
 .stage .c3{right:0;top:40px}
 .stage .c4{left:36%;bottom:0;width:200px}
+
+/* Bandeau des 8 artisans (en-tête boutique) */
+.artisans-band{border-top:1px solid rgba(185,132,40,.35);background:rgba(255,253,247,.55)}
+.artisans-band .wrap{display:flex;align-items:center;gap:24px;padding-top:16px;padding-bottom:16px;grid-template-columns:none}
+.artisans-band .lbl{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.16em;font-weight:600;font-size:14px;color:var(--gold-d);flex:none}
+.ars{display:flex;gap:10px;flex:1;justify-content:space-between;overflow-x:auto;padding:4px 2px}
+.ar{flex:1 0 96px;max-width:150px;height:62px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;padding:6px 10px;transition:.25s}
+.ar img{max-height:46px;max-width:100%;object-fit:contain}
+.ar:hover{transform:translateY(-2px);box-shadow:var(--shadow-s);border-color:var(--gold-l)}
+.ar.on{border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(220,165,74,.35)}
+@media(max-width:760px){.artisans-band .lbl{display:none}}
+
+.p .btn-full{width:100%;justify-content:center;margin-top:10px;padding:.7em .9em;font-size:14.5px}
+.price{min-height:56px}

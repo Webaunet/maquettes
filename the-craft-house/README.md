@@ -20,16 +20,24 @@ Le bouton « Aperçu : Visiteur / Client pro » (barre du haut) montre l'afficha
 - Mention légale « l'abus d'alcool… » en pied de page.
 
 ## Mise en œuvre WordPress (mêmes contraintes qu'aujourd'hui)
-| Maquette | WordPress |
-|---|---|
-| En-tête, méga-menu, pied de page | Astra Header/Footer Builder (ou Elementor Theme Builder) |
-| Sections de l'accueil | Elementor / PRO Elements (conteneurs + widgets natifs), contenu en texte réel |
-| Grille produits | Boucle WooCommerce (`woocommerce_before_shop_loop_item`…), ou widget Produits Elementor PRO |
-| Filtres boutique | Catégories/attributs WooCommerce + widget de filtres (aucune extension nouvelle si possible) |
-| Prix masqués aux visiteurs / prix pro | B2BKing (inchangé) ; suffixe « HT » : snippet 86 (inchangé) |
-| Franco, barre de progression | Snippet 119 (franco comparé au HT) + fragment du mini-panier |
-| CSS de la maquette | Un snippet PHP `wp_head` (le CSS Code Snippets n'est pas servi) ou Astra > CSS additionnel |
-| Polices | Titres : Fraunces (serif chaleureux, esprit étiquette de brasserie) ; libellés : Barlow Condensed ; texte : Barlow (déjà chargée). À héberger en local (RGPD) |
-| Stock / SKU | Inchangé (GBS ERP synchronise par SKU) |
+Principe : tout repose sur ce qui existe déjà (Astra, Elementor / PRO Elements, WooCommerce, B2BKing, snippets). Aucune extension nouvelle n'est nécessaire.
+
+| Élément de la maquette | Réalisation sur WordPress | Effort |
+|---|---|---|
+| En-tête : logo à gauche, menu au centre, recherche / compte / panier à droite | Astra Header Builder (sections gauche / centre / droite) ; barre du haut (franco, délai) = élément HTML ou template Elementor | facile |
+| Menu « Boutique » déroulant | Menu WordPress natif avec sous-menu | facile |
+| Bouton « Aperçu Visiteur / Client pro » | Démo de la maquette uniquement. Sur le site : B2BKing masque les prix aux visiteurs (texte de connexion personnalisable) | déjà en place |
+| Sections de l'accueil (hero, univers, sélection du moment, artisans, étapes, actualités) | Elementor : widgets natifs (titre, image, boutons, onglets, produits `[products category="…"]`, articles) | facile |
+| Tampon rond, ornement houblon, étagère illustrée | Images / SVG envoyés dans Médias + CSS | facile |
+| Fond « papier », couleurs, polices | Un snippet CSS (`wp_head`) ; polices Fraunces / Barlow Condensed auto-hébergées (fichier envoyé dans Médias + `@font-face`, sans Google, RGPD) | facile |
+| Cartes produit | Boucle WooCommerce standard. Produits variables : bouton « Voir le produit » (comme aujourd'hui). Badges Bio / Nouveauté / Anti-gaspi : catégories existantes + petit snippet | facile |
+| Mention HT, TVA 20 % | Snippet 86 existant | en place |
+| Étagère des univers, sélections, artisans | Liens vers les catégories existantes (Bières, Fûts, ARTISANS, Affaires du moment, Anti-gaspi, Sélection traiteurs) ; la page se recharge | facile |
+| Filtres Format / Style / Bio cumulables | Widget WooCommerce « Filtrer par attribut » : créer 3 attributs (Format, Style, Bio) et les affecter une fois aux produits | moyen |
+| Tri, recherche | Tri natif WooCommerce (masqué aujourd'hui, à réactiver) ; recherche existante | facile |
+| Panier latéral + barre « franco » | Panier latéral Elementor (Menu Cart) ou panier Astra ; barre de progression via un snippet basé sur le 119 (franco HT) | moyen |
+| Stock, SKU, synchro GBS ERP | Inchangés | — |
+
+Les filtres de la maquette réagissent sans recharger la page : c'est une démonstration. Sur WordPress, la page se recharge à chaque choix (un plugin de filtres AJAX est possible plus tard, mais pas nécessaire).
 
 Aucune modification n'a été faite sur le site.
