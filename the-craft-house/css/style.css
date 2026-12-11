@@ -323,3 +323,10 @@ details[open] summary:after{content:'–'}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .promo-strip svg{width:18px;height:18px;vertical-align:-3px;color:var(--gold-d);display:inline-block}
+/* Hero : cartes mieux réparties */
+.stage{height:560px}
+.stage .card{width:215px}
+.stage .c1{left:0;top:20px}
+.stage .c2{left:31%;top:0}
+.stage .c3{right:0;top:40px}
+.stage .c4{left:36%;bottom:0;width:200px}
