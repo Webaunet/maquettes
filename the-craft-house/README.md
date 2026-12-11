@@ -1,20 +1,20 @@
 # the-craft-house
-Maquette v1 (accueil + boutique) de la refonte de thecrafthouse.fr — démonstration, non officielle.
-Pages : index.html (accueil), boutique.html (boutique). Prochaines : fiche produit, artisans, à propos, actualités, contact, FAQ, panier, commande, mon compte.
+Maquette v2 (toutes les pages) de la refonte de thecrafthouse.fr — démonstration, non officielle.
+Pages : index (accueil), boutique, produit (`?id=`), artisans, artisan (`?a=`), a-propos, actualites, actualite, contact, faq, panier, commande, commande-confirmee, mon-compte, legal (`?p=cgv-particuliers|cgv-cavistes|mentions-legales|confidentialite`), verification-age, 404.
 
 Les visuels sont ceux du site actuel (liés en ligne). Les prix et les sélections (affaires du moment, anti-gaspi, traiteurs) sont des **valeurs d'illustration**.
-Le bouton « Aperçu : Visiteur / Client pro » (barre du haut) montre l'affichage conditionnel des prix.
+Le bouton « Aperçu : Visiteur / Connecté » (barre du haut) montre l'affichage conditionnel des prix. Panier et commande s'affichent toujours en mode connecté (prix visibles). Numéros des agents masqués, coupon « DEMO10 » fictif, textes juridiques à reprendre du site actuel.
 
 ## Analyse du site actuel (lecture seule)
 - Thème Astra + Elementor / PRO Elements, WooCommerce, B2BKing (groupe Caviste), CAWL (paiement), WP Fastest Cache, GBS ERP (synchro par SKU), Code Snippets.
 - Charte : navy #0F172A, or #DCA54A, crème #FAF5E5 ; polices Barlow (texte) et Roboto (titres).
-- Visiteurs : pas de prix (« Contactez-nous »), prix HT + TVA 20 % pour les pros, franco 400 € HT (zone 1) / 500 € HT (zone 2), livraison 5 jours ouvrés.
+- Visiteurs : pas de prix (« Contactez-nous »), prix HT + TVA 20 % pour les pros, franco 400 € HT (zone 1) / 500 € HT (zone 2), livraison 5 à 10 jours ouvrés selon la zone ; vente aussi aux particuliers (prix producteurs).
 - Boutique : 89 produits variables, 20 par page, sidebar de catégories très longue (formats, couleurs, bio mélangés), pas de tri, pas de recherche avancée.
 - Points faibles : « Nos produits » et « Boutique » en double dans le menu, accueil composé de bannières-images (texte non lisible/indexable), peu de preuves de service visibles, filtres peu pratiques sur mobile.
 
 ## Ce que change la maquette
 - Message clair dès l'accueil (cible pro, franco, délai), réassurance, parcours « comment commander ».
-- Menu simplifié (6 entrées) + méga-menu Boutique ; barre d'annonce franco / délai.
+- Menu simplifié (6 entrées) + sous-menu déroulant Boutique ; « Nos produits » fusionné dans « Boutique » (redirection 301) ; barre d'annonce franco / délai.
 - Boutique : en-tête « étagère » (les 5 univers illustrés, cliquables), filtres latéraux (sélections, artisan, format, style, bio), recherche, tri, filtres actifs, tiroir de filtres sur mobile, mini-panier avec progression vers le franco.
 - Cartes produit : badges (Bio, Nouveauté, Anti-gaspi), format, prix HT ou « Tarifs pro après connexion », quantité + ajout rapide.
 - Mention légale « l'abus d'alcool… » en pied de page.
@@ -36,6 +36,14 @@ Principe : tout repose sur ce qui existe déjà (Astra, Elementor / PRO Elements
 | Filtres Format / Style / Bio cumulables | Widget WooCommerce « Filtrer par attribut » : créer 3 attributs (Format, Style, Bio) et les affecter une fois aux produits | moyen |
 | Tri, recherche | Tri natif WooCommerce (masqué aujourd'hui, à réactiver) ; recherche existante | facile |
 | Panier latéral + barre « franco » | Panier latéral Elementor (Menu Cart) ou panier Astra ; barre de progression via un snippet basé sur le 119 (franco HT) | moyen |
+| Fiche produit | Template Elementor Pro sur la fiche WooCommerce : conditionnement présélectionné (une seule variation « CARTON »), prix HT/TTC, « Livraison estimée » = snippet existant, onglets et produits similaires = widgets natifs. Visiteur : B2BKing affiche le message de connexion | facile |
+| Pages Artisans (liste + page marque) | Page Elementor + liste des 8 marques (taxonomie / catégorie ARTISANS) ; page marque = archive de la catégorie avec en-tête personnalisé | facile |
+| À propos, Contact, FAQ | Pages Elementor : widgets Icon box, Accordéon (FAQ), formulaire de contact existant ; bloc zones de livraison = widget HTML | facile |
+| Panier / Commande | Pages WooCommerce standard. Ordre des totaux conservé (Sous-total HT, TVA, Sous-total TTC, code promo, Total TTC) via snippets 41/90 ; zone / franco via snippet 119 ; paiement CAWL inchangé | facile (habillage CSS) |
+| Mon compte | Page WooCommerce + B2BKing (inscription « Particulier / Caviste », onglet « Offres spéciales ») ; habillage CSS uniquement | facile |
+| Pages légales | Pages WordPress existantes, texte repris tel quel ; navigation latérale = menu natif | facile |
+| Vérification d'âge | Extension age-gate existante : seul l'habillage (couleurs, logo) change | facile |
+| Page 404 | Template 404 Elementor Pro | facile |
 | Stock, SKU, synchro GBS ERP | Inchangés | — |
 
 Les filtres de la maquette réagissent sans recharger la page : c'est une démonstration. Sur WordPress, la page se recharge à chaque choix (un plugin de filtres AJAX est possible plus tard, mais pas nécessaire).
