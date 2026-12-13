@@ -126,4 +126,20 @@
       $('#fnone').hidden = n > 0;
     });
   }
+
+  /* ---------- Pros : simulateur de livraison ---------- */
+  var sr = $('#sr');
+  if (sr) {
+    var eur2 = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+    var upd = function () {
+      var z = +$('#sz').value, fr = z === 1 ? 400 : 500, fee = z === 1 ? 35 : 50, v = +sr.value, ok = v >= fr;
+      $('#sv').textContent = v + ' € HT';
+      $('#sfee').textContent = ok ? 'Offerte' : eur2(fee);
+      $('#sfr-l').textContent = ok ? 'Franco atteint' : 'Reste pour le franco';
+      $('#sfr').textContent = ok ? '✓' : (fr - v) + ' € HT';
+      $('#sbar').style.width = Math.min(100, v / fr * 100) + '%';
+      $('#sfn').textContent = fr + ' € HT';
+    };
+    sr.addEventListener('input', upd); $('#sz').addEventListener('change', upd); upd();
+  }
 })();

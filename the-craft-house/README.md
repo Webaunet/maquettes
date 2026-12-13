@@ -1,6 +1,6 @@
 # the-craft-house
 Maquette v3 (toutes les pages, un gabarit propre à chacune) de la refonte de thecrafthouse.fr — démonstration, non officielle.
-Pages : index (accueil), boutique, produit (`?id=`), artisans, artisan (`?a=`), a-propos, actualites, actualite, contact, faq, panier, commande, commande-confirmee, mon-compte, legal (`?p=cgv-particuliers|cgv-cavistes|mentions-legales|confidentialite`), verification-age, 404.
+Pages : index (accueil), boutique, pros, produit (`?id=`), artisans, artisan (`?a=`), a-propos, actualites, actualite, contact, faq, panier, commande, commande-confirmee, mon-compte, legal (`?p=cgv-particuliers|cgv-cavistes|mentions-legales|confidentialite`), verification-age, 404.
 
 Les visuels sont ceux du site actuel (liés en ligne). Les prix et les sélections (affaires du moment, anti-gaspi, traiteurs) sont des **valeurs d'illustration**.
 Le bouton « Aperçu : Visiteur / Connecté » (barre du haut) montre l'affichage conditionnel des prix. Panier et commande s'affichent toujours en mode connecté (prix visibles). Numéros des agents masqués, coupon « DEMO10 » fictif, textes juridiques à reprendre du site actuel.
@@ -55,6 +55,7 @@ Les filtres de la maquette réagissent sans recharger la page : c'est une démon
 | Page artisan | Hero sombre + logo en carte, sélection, autres artisans | Template d'archive de catégorie (Elementor Pro) : fond navy + widgets titre / image / boucle produits |
 | À propos | Titre + bloc de chiffres, valeurs numérotées, équipe, logistique | Sections Elementor (colonnes, widget Compteur ou Texte) |
 | Actualités / Article | Une de journal (grand titre, article à la une + liste) ; article en carte superposée au visuel | Loop Grid sur les articles (1 grand + 2 petits) ; template d'article avec marge négative sur la carte |
+| Pour les pros | Page dédiée : hero + carte « aperçu catalogue » (cadenas visiteur / prix connecté), 4 métiers avec liens boutique, mode d'emploi en 4 étapes, simulateur de livraison, bandeau final | Page Elementor ; cadenas / prix via B2BKing (comme la fiche produit) ; simulateur = widget HTML + 15 lignes de JS (seuils du snippet 119 : 400 / 500 € HT, frais 35 / 50 €) ; menu « Pour les pros » pointe vers cette page |
 | Contact | Écran partagé navy / formulaire, bandeau de 4 engagements | Section 2 colonnes (fond navy à gauche), formulaire existant à droite |
 | FAQ | Recherche + rubriques latérales collantes + accordéons | Widget Accordéon + colonne collante (Elementor Pro) ; recherche = petit script ou masquée |
 | Panier | Lignes en carte claire + récapitulatif navy | Page panier WooCommerce, habillage CSS (ordre des totaux inchangé) |
