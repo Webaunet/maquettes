@@ -29,7 +29,7 @@
     var p = pick(qs.get('id')) || P[0];
     var slug = slugOf(p.brand);
     $('#pimg').src = U + p.img.replace('-300x300', ''); $('#pimg').alt = p.name;
-    $('#ptitle').textContent = p.name; document.title = p.name + ' — The Craft House';
+    $('#ptitle').textContent = p.name; document.title = p.name + ' | The Craft House';
     $('#pcrumb').textContent = p.name; $('#pbl').textContent = BR[slug][0]; $('#pbl').href = 'artisan.html?a=' + slug;
     $('#pbrand').textContent = BR[slug][0]; $('#pbrand').href = 'artisan.html?a=' + slug;
     $('#pshort').textContent = p.id === 1 ? 'Aux notes de fruits exotiques' : p.style + ' · ' + p.fmt;
@@ -52,7 +52,7 @@
   /* ---------- Page artisan ---------- */
   if ($('#aname')) {
     var s = qs.get('a'); if (!BR[s]) s = 'mira'; var b = BR[s];
-    document.title = b[0] + ' — The Craft House';
+    document.title = b[0] + ' : bières artisanales | The Craft House';
     $('#aname').textContent = b[0]; $('#acrumb').textContent = b[0]; $('#atag').textContent = b[3]; $('#acount').textContent = b[4] + ' références';
     $('#alogo').src = U + b[2]; $('#alogo').alt = b[0]; $('#atitle').textContent = 'Les produits ' + b[0];
     $('#aprods').innerHTML = P.filter(function (x) { return x.brand === b[1]; }).map(T.card).join('') || '<p class="empty">Aperçu non disponible pour cet artisan.</p>';
@@ -80,7 +80,7 @@
     var drawLines = function () {
       var c = T.getCart(), ids = Object.keys(c);
       $('#cart-empty').hidden = ids.length > 0; $('#cart-body').hidden = ids.length === 0;
-      $('#clines').innerHTML = ids.map(function (id) { var x = pick(id); return '<div class="cline"><img src="' + U + x.img + '" alt=""><div class="cn"><span class="brand">' + x.brand + '</span><b>' + x.name + '</b><small>' + eur(x.price) + ' HT l\'unité</small></div><div class="qty"><button type="button" data-cq="' + id + '" data-d="-1" aria-label="Moins">–</button><input value="' + c[id] + '" readonly aria-label="Quantité"><button type="button" data-cq="' + id + '" data-d="1" aria-label="Plus">+</button></div><b class="lt">' + eur(x.price * c[id]) + '</b><button class="rm" type="button" data-rm2="' + id + '" aria-label="Retirer">×</button></div>'; }).join('');
+      $('#clines').innerHTML = ids.map(function (id) { var x = pick(id); return '<div class="cline"><img src="' + U + x.img + '" alt="' + x.name + '"><div class="cn"><span class="brand">' + x.brand + '</span><b>' + x.name + '</b><small>' + eur(x.price) + ' HT l\'unité</small></div><div class="qty"><button type="button" data-cq="' + id + '" data-d="-1" aria-label="Moins">–</button><input value="' + c[id] + '" readonly aria-label="Quantité"><button type="button" data-cq="' + id + '" data-d="1" aria-label="Plus">+</button></div><b class="lt">' + eur(x.price * c[id]) + '</b><button class="rm" type="button" data-rm2="' + id + '" aria-label="Retirer">×</button></div>'; }).join('');
       totals();
     };
     document.addEventListener('click', function (e) {
@@ -97,7 +97,7 @@
   }
   if ($('#co-lines')) {
     var c0 = T.getCart();
-    $('#co-lines').innerHTML = Object.keys(c0).map(function (id) { var x = pick(id); return '<div class="mline"><img src="' + U + x.img + '" alt=""><span>' + x.name + ' <em>× ' + c0[id] + '</em></span><b>' + eur(x.price * c0[id]) + '</b></div>'; }).join('');
+    $('#co-lines').innerHTML = Object.keys(c0).map(function (id) { var x = pick(id); return '<div class="mline"><img src="' + U + x.img + '" alt="' + x.name + '"><span>' + x.name + ' <em>× ' + c0[id] + '</em></span><b>' + eur(x.price * c0[id]) + '</b></div>'; }).join('');
     totals();
   }
   if ($('#ono')) { $('#ono').textContent = 'TCH-' + (1000 + Math.floor(Math.random() * 9000)); $('#oship').textContent = 'entre le ' + frd(bizDate(5)) + ' et le ' + frd(bizDate(10)); }
@@ -106,7 +106,7 @@
   if ($('#lnav')) {
     var L = { 'cgv-particuliers': 'CGV Particuliers', 'cgv-cavistes': 'CGV Cavistes', 'mentions-legales': 'Mentions légales', 'confidentialite': 'Politique de confidentialité' };
     var lp = L[qs.get('p')] ? qs.get('p') : 'cgv-particuliers';
-    $('#ltitle').textContent = L[lp]; $('#lcrumb').textContent = L[lp]; document.title = L[lp] + ' — The Craft House';
+    $('#ltitle').textContent = L[lp]; $('#lcrumb').textContent = L[lp]; document.title = L[lp] + ' | The Craft House';
     $$('#lnav a').forEach(function (a) { a.classList.toggle('on', a.dataset.p === lp); });
   }
 
@@ -154,7 +154,7 @@
     var slug = new URLSearchParams(location.search).get('a') || 'mira', L = NVA[slug];
     if (L) {
       anv.innerHTML = L.map(function (x) {
-        return '<div class="nv-rib" style="margin-bottom:10px"><img src="https://thecrafthouse.fr/wp-content/uploads/' + x[1] + '" alt=""><div class="t"><small>Nouveauté</small><b>' + x[2] + '</b><span>' + x[3] + '</span></div><a class="btn btn-gold btn-sm" href="produit.html?id=' + x[0] + '">Voir</a></div>';
+        return '<div class="nv-rib" style="margin-bottom:10px"><img src="https://thecrafthouse.fr/wp-content/uploads/' + x[1] + '" alt="' + x[2] + '"><div class="t"><small>Nouveauté</small><b>' + x[2] + '</b><span>' + x[3] + '</span></div><a class="btn btn-gold btn-sm" href="produit.html?id=' + x[0] + '">Voir</a></div>';
       }).join('');
       anv.hidden = false;
     }

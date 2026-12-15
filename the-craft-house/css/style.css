@@ -1141,3 +1141,26 @@ body.is-pro .vis-only{display:none!important}
 .tm-leg li{display:grid;grid-template-columns:12px 1fr;column-gap:9px;row-gap:0;align-items:center}
 .tm-leg span{grid-column:2;padding:0;margin:0}
 .nthumb.dark{background:var(--navy)}.nthumb.dark:before{display:none}
+
+/* ======= SEO / accessibilité / responsive ======= */
+.footer h2.fh{font-family:var(--f-label);text-transform:uppercase;font-weight:600;font-variation-settings:normal;color:#fff;font-size:18px;letter-spacing:.12em;margin-bottom:14px;line-height:1.1}
+.dlist .dl-t{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.14em;font-size:13.5px;color:var(--gold-d);margin:0 0 12px;font-weight:600}
+.wp-panel h3{font:600 14px/1 -apple-system,Segoe UI,Roboto,sans-serif;padding:12px 14px;border-bottom:1px solid #DCDCDE;margin:0;letter-spacing:0}
+.mode button{min-height:32px}
+.nv-dots button{height:24px;background:transparent!important;position:relative}
+.nv-dots button:after{content:'';position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+.nv-dots button.on:after{background:var(--gold)}
+.qty button,.qty input{min-height:40px}
+.cr a{display:inline-block;padding:8px 0}
+.link-arrow{display:inline-block;padding:6px 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){
+  .pr-sim-box{padding:22px 16px}.pr-sim-r select{width:100%;min-width:0;font-size:14px}
+  .cart-card{padding:6px 14px 18px}.cline{grid-template-columns:52px minmax(0,1fr) 26px;gap:10px}.cline img{width:52px;height:52px}
+  .couponform input{min-width:0;flex:1 1 100%}
+  .wrap{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.cartpage>*,.co-grid>*{min-width:0}
+@media(max-width:1100px){.cartpage,.co-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.opt{min-height:40px;display:flex;align-items:center}}

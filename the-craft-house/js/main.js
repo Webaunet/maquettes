@@ -31,7 +31,7 @@
     var tags = p.tags.map(function (t) { return '<span class="tag ' + t + '">' + TAGL[t] + '</span>'; }).join('');
     var meta = '<span>' + p.fmt + '</span><span>' + p.style + '</span>' + (p.bio ? '<span>Bio</span>' : '');
     return '<article class="p" data-id="' + p.id + '">' +
-      '<a class="img" href="produit.html?id=' + p.id + '"><div class="tags">' + tags + '</div><img loading="lazy" src="' + U + p.img + '" alt="' + p.name + '"></a>' +
+      '<a class="img" href="produit.html?id=' + p.id + '"><div class="tags">' + tags + '</div><img loading="lazy" decoding="async" width="300" height="300" src="' + U + p.img + '" alt="' + p.name + '"></a>' +
       '<div class="body"><span class="brand">' + p.brand + '</span>' +
       '<h3><a href="produit.html?id=' + p.id + '">' + p.name + '</a></h3><div class="meta">' + meta + '</div>' +
       '<div class="price"><div class="pro"><b>' + eur(p.price).replace(' €', '') + '<i>€ HT</i></b><small>TVA 20 % · prix d\'illustration</small></div>' +
@@ -70,7 +70,7 @@
     var ids = Object.keys(cart), n = 0, ht = 0, html = '';
     ids.forEach(function (id) {
       var p = P.filter(function (x) { return x.id == id; })[0], q = cart[id]; n += q; ht += p.price * q;
-      html += '<div class="line"><img src="' + U + p.img + '" alt=""><div><b>' + p.name + '</b><small>' + q + ' × ' + (document.body.classList.contains('is-pro') ? eur(p.price) + ' HT' : 'prix pro') + '</small></div><button class="rm" data-rm="' + id + '" aria-label="Retirer">×</button></div>';
+      html += '<div class="line"><img src="' + U + p.img + '" alt="' + p.name + '"><div><b>' + p.name + '</b><small>' + q + ' × ' + (document.body.classList.contains('is-pro') ? eur(p.price) + ' HT' : 'prix pro') + '</small></div><button class="rm" data-rm="' + id + '" aria-label="Retirer">×</button></div>';
     });
     $$('.badge').forEach(function (b) { b.textContent = n; b.style.display = n ? 'grid' : 'none'; });
     var L = $('.cart .lines'); if (!L) return;

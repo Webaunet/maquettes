@@ -66,3 +66,26 @@ Les filtres de la maquette réagissent sans recharger la page : c'est une démon
 | 404 | Grand « 404 » en contour, recherche, raccourcis | Template 404 Elementor Pro |
 
 Aucune modification n'a été faite sur le site.
+
+## SEO, responsive et mise en production WordPress
+### Constat sur le site actuel (vérifié le 15/12/2026)
+Aucune extension SEO, aucune meta description, aucune donnée structurée. Seule la balise canonical existe.
+
+### Ce que la maquette applique (à reproduire)
+| Élément | Maquette | WordPress |
+|---|---|---|
+| Titre (30-62 car.) et description (110-160 car.) uniques par page | `<title>`, `meta description` | Extension SEO (Rank Math ou Yoast, version gratuite) : modèles par type (produit, catégorie, article) + saisie sur les pages clés |
+| Canonical, Open Graph, Twitter | dans `<head>`, URL du vrai site | Générés par l'extension SEO |
+| Données structurées | JSON-LD : Organization + WebSite (recherche), WebPage, BreadcrumbList, FAQPage (14 questions), Product, BlogPosting, ItemList (artisans) | Rank Math / Yoast + WooCommerce (Product) ; FAQ : bloc FAQ de l'extension ou widget Accordéon Elementor avec option « FAQ Schema » |
+| Un seul H1 par page, hiérarchie H1 > H2 > H3 sans saut | corrigé (titres du pied de page en H2 stylés) | Dans Elementor : choisir la balise HTML de chaque titre ; pied de page Astra : widgets « Titre » en H2 ou paragraphe |
+| Textes alternatifs des images | nom du produit / de l'artisan | Champ « Texte alternatif » de la médiathèque ; WooCommerce reprend le nom du produit |
+| Largeur / hauteur des images, chargement différé | `width`/`height`, `loading="lazy"`, `decoding="async"` | Automatique depuis WordPress 5.5 pour les images de la médiathèque ; ne pas différer l'image du haut de page |
+| Liens | plus aucun `href="#"` ; réseaux sociaux réels ; pagination en vrais liens | Menus et pagination natifs |
+| Maquette non indexée | `noindex, nofollow` (évite le contenu dupliqué avec le vrai site) | Sur le site : `index, follow` ; garder `noindex` sur panier, commande, mon compte (fait par WooCommerce + extension SEO) |
+| Accessibilité / confort | focus visible, carrousel en pause au survol et désactivé si « réduire les animations », zones tactiles ≥ 40 px | CSS dans le snippet de style global |
+
+### Responsive
+Testé sans débordement à 320, 375, 390, 768, 1024, 1280 et 1440 px sur toutes les pages. Points de rupture : 1100 px (tablette) et 760 px (mobile), identiques aux réglages Astra/Elementor.
+
+### URL WordPress prévues
+`/`, `/boutique/`, `/produit/…/`, `/nos-artisans/`, `/mira/` (etc.), `/pour-les-pros/` (nouvelle page), `/a-propos/`, `/actualites/`, `/contact/`, `/faq/`, `/cgv-particuliers/`. Les URL existantes sont conservées : aucune redirection nécessaire sauf `nos-produits` → `boutique` (301).
