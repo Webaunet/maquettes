@@ -1140,3 +1140,4 @@ body.is-pro .vis-only{display:none!important}
 @media(max-width:1320px){.nav>li>a{font-size:15.5px;padding-left:10px;padding-right:10px;letter-spacing:.05em}}
 .tm-leg li{display:grid;grid-template-columns:12px 1fr;column-gap:9px;row-gap:0;align-items:center}
 .tm-leg span{grid-column:2;padding:0;margin:0}
+.nthumb.dark{background:var(--navy)}.nthumb.dark:before{display:none}
