@@ -142,4 +142,21 @@
     };
     sr.addEventListener('input', upd); $('#sz').addEventListener('change', upd); upd();
   }
+
+  /* ---------- Artisan : nouveautés de la maison ---------- */
+  var anv = $('#anv');
+  if (anv) {
+    var NVA = {
+      mira: [[1, "2026/06/Bloom-IPA-Woocommerce.jpg", 'Mira Bloom IPA', "Notes de passion et de goyave, brassée à l'eau de source du Bassin d'Arcachon."]],
+      '744': [[4, '2026/06/Triple-BIO-75cl-744.jpg', '744 Triple Bio', 'Une triple bio des Alpes, ronde et généreuse, pour les tables de fête.'],
+              [6, '2026/06/IPA-BIO-75cl-744.jpg', '744 IPA Bio', 'Une IPA bio de Haute-Savoie, fraîche et résineuse.']]
+    };
+    var slug = new URLSearchParams(location.search).get('a') || 'mira', L = NVA[slug];
+    if (L) {
+      anv.innerHTML = L.map(function (x) {
+        return '<div class="nv-rib" style="margin-bottom:10px"><img src="https://thecrafthouse.fr/wp-content/uploads/' + x[1] + '" alt=""><div class="t"><small>Nouveauté</small><b>' + x[2] + '</b><span>' + x[3] + '</span></div><a class="btn btn-gold btn-sm" href="produit.html?id=' + x[0] + '">Voir</a></div>';
+      }).join('');
+      anv.hidden = false;
+    }
+  }
 })();

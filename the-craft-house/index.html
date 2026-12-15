@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Craft House — Bières, cidres & softs artisanaux pour les pros</title>
-<meta name="description" content="Distributeur indépendant de produits craft premium : bières, cidres, softs artisanaux. Tarifs professionnels, franco dès 400 € HT, livraison sous 5 jours ouvrés.">
+<meta name="description" content="Distributeur indépendant de produits craft premium : bières, cidres, softs artisanaux. Tarifs professionnels, franco dès 400 € HT, livraison sous 5 à 10 jours ouvrés.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
 <ul class="sub">
 <li><a href="boutique.html">Toute la boutique</a></li>
 <li><a href="boutique.html">Bières</a></li><li><a href="boutique.html">Fûts</a></li><li><a href="boutique.html">Cidres</a></li><li><a href="boutique.html">Softs</a></li><li><a href="boutique.html">Spiritueux</a></li>
-<li class="sep"><a href="boutique.html">Affaires du moment</a></li><li><a href="boutique.html">Anti-gaspi (DLUO)</a></li><li><a href="boutique.html">Sélection traiteurs</a></li>
+<li class="sep"><a href="boutique.html">Affaires du moment</a></li><li><a href="boutique.html">Anti-gaspi (DLUO)</a></li><li><a href="boutique.html">Sélection traiteurs</a></li><li class="sub-nv"><a href="produit.html?id=1"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt=""><span><small>Nouveauté</small><b>Mira Bloom IPA</b></span></a></li>
 </ul></li>
 <li><a href="artisans.html">Nos artisans</a></li>
 <li class=""><a href="pros.html">Pour les pros</a></li>
@@ -94,6 +94,7 @@
 <div><svg class="" aria-hidden="true"><use href="#i-hand"/></svg><p style="margin:0"><b>Juste rémunération</b><span>producteurs indépendants (Fairtrade)</span></p></div>
 </div></div>
 
+<section class="nv-home" id="nouveautes"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Nouveautés</span><h2>Fraîchement arrivées</h2></div><p>Les dernières références de nos artisans.</p></div><div class="nv-hero" data-nv><div class="nv-slide on"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2024/10/6-e1729860020449.png" alt="">Mira</div><h3>Mira Bloom IPA</h3><p>Notes de passion et de goyave, brassée à l'eau de source du Bassin d'Arcachon.</p><div class="nv-meta"><span>IPA</span><span>75 cl</span><span>Fût 30 L</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=1">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt="Mira Bloom IPA"></div></div><div class="nv-slide"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Brasserie-744-logo.jpg" alt="">Brasserie 744</div><h3>744 Triple Bio</h3><p>Une triple bio des Alpes, ronde et généreuse, pour les tables de fête.</p><div class="nv-meta"><span>Triple</span><span>75 cl</span><span>BIO</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=4">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Triple-BIO-75cl-744.jpg" alt="744 Triple Bio"></div></div><div class="nv-slide"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Brasserie-744-logo.jpg" alt="">Brasserie 744</div><h3>744 IPA Bio</h3><p>Une IPA bio de Haute-Savoie, fraîche et résineuse.</p><div class="nv-meta"><span>IPA</span><span>75 cl</span><span>BIO</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=6">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/IPA-BIO-75cl-744.jpg" alt="744 IPA Bio"></div></div><div class="nv-dots"><button class="on" aria-label="Nouveauté 1"></button><button class="" aria-label="Nouveauté 2"></button><button class="" aria-label="Nouveauté 3"></button></div></div></div></section>
 <section id="univers"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Nos produits</span><h2>Cinq univers à découvrir</h2></div><p>Des bières de dégustation aux limonades artisanales : de quoi remplir vos caves, vos cartes et vos événements.</p></div>
 <div class="cats">
@@ -188,4 +189,4 @@
 <div class="alcool">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Vente interdite aux mineurs.</div>
 </footer>
 <script src="js/main.js"></script>
-</body></html>
+<script>document.querySelectorAll('[data-nv]').forEach(function(h){var s=h.querySelectorAll('.nv-slide'),d=h.querySelectorAll('.nv-dots button'),i=0;function go(k){i=k;s.forEach(function(x,j){x.classList.toggle('on',j===k)});d.forEach(function(x,j){x.classList.toggle('on',j===k)})}d.forEach(function(b,j){b.addEventListener('click',function(){go(j)})});setInterval(function(){go((i+1)%s.length)},5000)});</script></body></html>
