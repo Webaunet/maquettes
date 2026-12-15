@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nouveautés automatiques — The Craft House</title>
+<meta name="description" content="Démonstration : bandeaux de nouveautés générés depuis la fiche produit.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="icon" href="https://thecrafthouse.fr/wp-content/uploads/2024/11/cropped-logo-TCH-32x32.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 10-10"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 2 3-2 5 4-6 6-3-2-2 1zM3 12v4M21 12v4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9c0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0M9.5 20v-5h5v5"/></symbol>
+<symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l-1 15a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2zM15 6h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18a9 9 0 0 0-18 0zM12 7V5M2 19h20"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.5H7.6v3.3h2.8V22z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9h3v10H5zM6.5 4.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.4c.5-.9 1.7-1.7 3.3-1.7 3.2 0 3.8 2.1 3.8 4.9V19h-3v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V19h-3z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-hop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.8c-1.2 1.6-1.2 3 0 4.4M12 6.2c-3.2 0-5.2 2.2-5.2 5.2 0 4.2 3.2 8.2 5.2 10.8 2-2.6 5.2-6.6 5.2-10.8 0-3-2-5.2-5.2-5.2zM7.2 10.6c3 1.3 6.6 1.3 9.6 0M8 14.8c2.6 1.1 5.4 1.1 8 0M10 18.6c1.3.5 2.7.5 4 0"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+</defs></svg>
+<div class="topbar"><div class="wrap">
+<ul>
+<li><svg class="" aria-hidden="true"><use href="#i-truck"/></svg>Franco dès <b>400&nbsp;€ HT</b>&nbsp;(500&nbsp;€ HT selon départements)</li>
+<li><svg class="" aria-hidden="true"><use href="#i-cal"/></svg>Livraison sous 5 à 10 jours ouvrés</li>
+<li><svg class="" aria-hidden="true"><use href="#i-tag"/></svg><a href="mon-compte.html">Prix visibles après connexion</a></li>
+</ul>
+<div class="mode" title="Aperçu de l'affichage selon le type de compte"><span>Aperçu&nbsp;:</span><button data-mode="vis" class="on">Visiteur</button><button data-mode="pro">Connecté</button></div>
+</div></div>
+<header class="header"><div class="wrap">
+<a class="logo" href="index.html" aria-label="The Craft House — accueil"><img src="https://thecrafthouse.fr/wp-content/uploads/2024/12/logo-TCH.png" alt="The Craft House"></a>
+<nav aria-label="Navigation principale"><ul class="nav">
+<li class="has-sub "><a href="boutique.html">Boutique</a>
+<ul class="sub">
+<li><a href="boutique.html">Toute la boutique</a></li>
+<li><a href="boutique.html">Bières</a></li><li><a href="boutique.html">Fûts</a></li><li><a href="boutique.html">Cidres</a></li><li><a href="boutique.html">Softs</a></li><li><a href="boutique.html">Spiritueux</a></li>
+<li class="sep"><a href="boutique.html">Affaires du moment</a></li><li><a href="boutique.html">Anti-gaspi (DLUO)</a></li><li><a href="boutique.html">Sélection traiteurs</a></li>
+</ul></li>
+<li><a href="artisans.html">Nos artisans</a></li>
+<li class=""><a href="pros.html">Pour les pros</a></li>
+<li><a href="actualites.html">Actualités</a></li>
+<li><a href="a-propos.html">À propos</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul></nav>
+<div class="tools">
+<button class="icon-btn" aria-label="Rechercher"><svg class="" aria-hidden="true"><use href="#i-search"/></svg></button>
+<a class="icon-btn" href="mon-compte.html" aria-label="Mon compte"><svg class="" aria-hidden="true"><use href="#i-user"/></svg></a>
+<button class="icon-btn" data-open-cart aria-label="Panier"><svg class="" aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" style="display:none">0</span></button>
+<button class="icon-btn burger" aria-label="Menu"><svg class="" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div>
+</div></header>
+<main>
+<section class="nv-intro"><div class="wrap"><nav class="cr" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / Démonstration : nouveautés</nav><h1>Plus de bandeaux à dessiner. <em>Le site les compose.</em></h1>
+<p>Une étiquette « Nouveauté » et une phrase d'accroche dans la fiche produit suffisent : WordPress génère tous les formats ci-dessous, à la bonne taille sur chaque écran. Les nouveautés disparaissent seules au bout de 60 jours.</p></div></section>
+<section class="nv-step"><div class="wrap"><div class="nv-lab"><b>1</b><h2>Ce que vous saisissez (une seule fois)</h2><span>Dans la fiche produit WooCommerce, rien d'autre. Ni Canva, ni ChatGPT, ni dimensions.</span></div>
+<div class="wp-box"><div class="wp-panel"><h4>Description courte du produit</h4><div class="in"><textarea rows="3" class="wp-hl" readonly>Notes de passion et de goyave, brassée à l'eau de source du Bassin d'Arcachon.</textarea><small style="color:#646970">→ devient l'accroche du bandeau</small></div></div>
+<div class="wp-panel"><h4>Étiquettes produits</h4><div class="in"><label class="wp-hl" style="padding:4px"><input type="checkbox" checked disabled> Nouveauté</label><label><input type="checkbox" disabled> Coup de cœur</label><small style="color:#646970">Photo, nom, artisan, logo, formats et lien : repris automatiquement.</small></div></div>
+<p class="wp-note">Image : la photo produit habituelle (carrée, fond clair). C'est tout.</p></div></div></section>
+<section class="nv-step"><div class="wrap"><div class="nv-lab"><b>2</b><h2>Accueil : la vitrine des nouveautés</h2><span>Un carrousel qui fait défiler automatiquement tous les produits étiquetés.</span></div><div class="nv-hero" data-nv><div class="nv-slide on"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2024/10/6-e1729860020449.png" alt="">Mira</div><h3>Mira Bloom IPA</h3><p>Notes de passion et de goyave, brassée à l'eau de source du Bassin d'Arcachon.</p><div class="nv-meta"><span>IPA</span><span>75 cl</span><span>Fût 30 L</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=1">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt="Mira Bloom IPA"></div></div><div class="nv-slide"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Brasserie-744-logo.jpg" alt="">Brasserie 744</div><h3>744 Triple Bio</h3><p>Une triple bio des Alpes, ronde et généreuse, pour les tables de fête.</p><div class="nv-meta"><span>Triple</span><span>75 cl</span><span>BIO</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=4">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Triple-BIO-75cl-744.jpg" alt="744 Triple Bio"></div></div><div class="nv-slide"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Brasserie-744-logo.jpg" alt="">Brasserie 744</div><h3>744 IPA Bio</h3><p>Une IPA bio de Haute-Savoie, fraîche et résineuse.</p><div class="nv-meta"><span>IPA</span><span>75 cl</span><span>BIO</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=6">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/IPA-BIO-75cl-744.jpg" alt="744 IPA Bio"></div></div><div class="nv-dots"><button class="on" aria-label="Nouveauté 1"></button><button class="" aria-label="Nouveauté 2"></button><button class="" aria-label="Nouveauté 3"></button></div></div></div></section>
+<section class="nv-step"><div class="wrap"><div class="nv-lab"><b>3</b><h2>Boutique : un ruban discret</h2><span>Sous l'en-tête de la boutique et des catégories concernées.</span></div>
+<div class="nv-rib"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt=""><div class="t"><small>Nouveauté · Mira</small><b>Mira Bloom IPA</b><span>Notes de passion et de goyave, brassée à l'eau de source du Bassin d'Arcachon.</span></div><a class="btn btn-gold btn-sm" href="produit.html?id=1">Voir</a></div></div></section>
+<section class="nv-step"><div class="wrap"><div class="nv-lab"><b>4</b><h2>Menu Boutique et cartes produits</h2><span>La dernière nouveauté dans le sous-menu, et un badge « Nouveau » sur les cartes.</span></div>
+<div style="display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start"><div class="nv-menu"><ul><li><a href="#">Toute la boutique</a></li><li><a href="#">Bières</a></li><li><a href="#">Fûts</a></li><li><a href="#">Cidres</a></li><li><a href="#">Softs</a></li><li><a href="#">Affaires du moment</a></li></ul><a class="mv" href="produit.html?id=1"><span class="nv-flag">Nouveauté</span><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt=""><b>Mira Bloom IPA</b><span class="link-arrow">Découvrir →</span></a></div>
+<div class="nv-cards"><div class="nv-card"><span class=nv-badge>Nouveau</span><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt=""><small>Mira</small><b>Mira Bloom IPA</b></div><div class="nv-card"><span class=nv-badge>Nouveau</span><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Triple-BIO-75cl-744.jpg" alt=""><small>Brasserie 744</small><b>744 Triple Bio</b></div><div class="nv-card"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/02/NEIPA-Mira.jpg" alt=""><small>Mira</small><b>Mira NEIPA</b></div></div></div></div></section>
+<section class="nv-step"><div class="wrap"><div class="nv-lab"><b>5</b><h2>Sur mobile : le même contenu, réorganisé</h2><span>Aucune version à refaire : la photo passe au-dessus du texte.</span></div>
+<div class="nv-screens"><div class="nv-sum"><div><b>0 visuel à créer</b><p>Le bandeau est composé à partir de la fiche produit.</p></div><div><b>Toujours à jour</b><p>Prix, nom, lien : modifiés une fois, partout à la fois.</p></div><div><b>Retrait automatique</b><p>L'étiquette « Nouveauté » expire après 60 jours (réglable).</p></div></div>
+<div class="nv-phone"><div class="nv-hero" data-nv><div class="nv-slide on"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2024/10/6-e1729860020449.png" alt="">Mira</div><h3>Mira Bloom IPA</h3><p>Notes de passion et de goyave, brassée à l'eau de source du Bassin d'Arcachon.</p><div class="nv-meta"><span>IPA</span><span>75 cl</span><span>Fût 30 L</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=1">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Bloom-IPA-Woocommerce.jpg" alt="Mira Bloom IPA"></div></div><div class="nv-slide"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Brasserie-744-logo.jpg" alt="">Brasserie 744</div><h3>744 Triple Bio</h3><p>Une triple bio des Alpes, ronde et généreuse, pour les tables de fête.</p><div class="nv-meta"><span>Triple</span><span>75 cl</span><span>BIO</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=4">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Triple-BIO-75cl-744.jpg" alt="744 Triple Bio"></div></div><div class="nv-slide"><div class="nv-txt"><span class="nv-flag">Nouveauté</span><div class="nv-brand"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/Brasserie-744-logo.jpg" alt="">Brasserie 744</div><h3>744 IPA Bio</h3><p>Une IPA bio de Haute-Savoie, fraîche et résineuse.</p><div class="nv-meta"><span>IPA</span><span>75 cl</span><span>BIO</span></div><div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="produit.html?id=6">Découvrir</a></div></div><div class="nv-pic"><img src="https://thecrafthouse.fr/wp-content/uploads/2026/06/IPA-BIO-75cl-744.jpg" alt="744 IPA Bio"></div></div><div class="nv-dots"><button class="on" aria-label="Nouveauté 1"></button><button class="" aria-label="Nouveauté 2"></button><button class="" aria-label="Nouveauté 3"></button></div></div></div></div></div></section>
+</main>
+<script>document.querySelectorAll('[data-nv]').forEach(function(h){var s=h.querySelectorAll('.nv-slide'),d=h.querySelectorAll('.nv-dots button'),i=0;function go(k){i=k;s.forEach(function(x,j){x.classList.toggle('on',j===k)});d.forEach(function(x,j){x.classList.toggle('on',j===k)})}d.forEach(function(b,j){b.addEventListener('click',function(){go(j)})});setInterval(function(){go((i+1)%s.length)},5000)});</script>
+
+<div class="drawer-bg"></div>
+<aside class="cart" aria-label="Panier">
+<header><h2>Mon panier</h2><button aria-label="Fermer">×</button></header>
+<div class="lines"></div>
+<footer>
+<div class="franco"><span></span><div class="bar2"><i></i></div></div>
+<div class="sum"><div><span>Sous-total HT</span><span class="a">—</span></div><div><span>TVA 20 %</span><span class="b">—</span></div><div class="t"><span>Total TTC</span><span class="c">—</span></div></div>
+<div class="cart-btns"><a class="btn btn-line" href="panier.html">Voir le panier</a><a class="btn btn-gold" href="commande.html">Commander</a></div>
+</footer>
+</aside>
+
+<footer class="footer">
+<div class="wrap">
+<div class="cols">
+<div class="about-f"><img src="https://thecrafthouse.fr/wp-content/uploads/2024/12/logo-TCH.png" alt="The Craft House"><p>Distributeur indépendant de produits craft premium. Bières, cidres et softs artisanaux, pour les professionnels et les particuliers.</p>
+<div class="social"><a href="#" aria-label="Facebook"><svg class="" aria-hidden="true"><use href="#i-fb"/></svg></a><a href="#" aria-label="Instagram"><svg class="" aria-hidden="true"><use href="#i-ig"/></svg></a><a href="#" aria-label="LinkedIn"><svg class="" aria-hidden="true"><use href="#i-in"/></svg></a></div></div>
+<div><h4>Le site</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="boutique.html">Boutique</a></li><li><a href="artisans.html">Nos artisans</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+<div><h4>Informations</h4><ul><li><a href="legal.html?p=cgv-particuliers">CGV Particuliers</a></li><li><a href="legal.html?p=cgv-cavistes">CGV Cavistes</a></li><li><a href="legal.html?p=mentions-legales">Mentions légales</a></li><li><a href="legal.html?p=confidentialite">Politique de confidentialité</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:contact@thecrafthouse.fr">contact@thecrafthouse.fr</a></li><li><a href="contact.html">Trouver mon agent commercial</a></li><li><a href="mon-compte.html#inscription">Créer mon compte</a></li></ul></div>
+</div>
+<div class="legal"><span>© The Craft House — Tous droits réservés</span><span>Livraison en France métropolitaine hors Corse</span></div>
+</div>
+<div class="alcool">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Vente interdite aux mineurs.</div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body></html>
