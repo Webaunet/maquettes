@@ -2,7 +2,13 @@
 # Génère le site MSI (dossier msi-transport). Usage : python3 outils/gen_msi.py
 # Photos et logo : déjà préparés dans msi-transport (floutage des marques tierces, recadrage 4:3, JPEG q80).
 import os
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'msi-transport')
+# Modes : maquette (défaut, dossier msi-transport) ou production :
+#   MSI_PROD=1 MSI_OUT=/chemin/sortie [MSI_INDEX=1] python3 outils/gen_msi.py
+#   MSI_INDEX=1 seulement le jour de la mise en ligne (retire noindex, ouvre robots.txt).
+PROD = os.environ.get('MSI_PROD') == '1'
+INDEX = PROD and os.environ.get('MSI_INDEX') == '1'
+BASE = 'https://www.msi-prs.fr/'
+OUT = os.environ.get('MSI_OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'msi-transport')
 os.makedirs(OUT, exist_ok=True)
 
 NOM = 'MSI – Société Internationale des Services de Transport'
@@ -315,6 +321,7 @@ var rv=d.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});rv.forEach(function(e){io.observe(e)})}
 else{rv.forEach(function(e){e.classList.add('in')})}
 var f=d.getElementById('devis-form');if(!f)return;
+var tsI=f.querySelector('input[name=ts]');if(tsI)tsI.value=Math.floor(Date.now()/1000);
 var out=d.getElementById('devis-out'),ta=d.getElementById('out-msg'),live=d.getElementById('out-live');
 function setErr(id,t){var fl=d.getElementById(id).closest('.field');fl.classList.toggle('bad',!!t);d.getElementById(id+'-err').textContent=t||''}
 function telOk(v){return /^(\+|00)?\d{8,15}$/.test(v.replace(/[\s.\-()]/g,''))}
@@ -331,7 +338,8 @@ f.addEventListener('submit',function(e){
  if(!v('f-besoin'))bad('f-besoin','Décrivez brièvement votre trajet ou votre besoin.');
  if(!ok){d.getElementById(first).focus();out.hidden=true;return}
  var t='Demande de devis - MSI\n\nNom : '+v('f-nom')+'\nSociété : '+(v('f-soc')||'-')+'\nTéléphone : '+(v('f-tel')||'-')+'\nE-mail : '+(v('f-mail')||'-')+'\nTrajet / besoin : '+v('f-besoin')+'\nMessage : '+(v('f-msg')||'-');
- ta.value=t;out.hidden=false;
+ var show=function(msg){
+ ta.value=t;out.hidden=false;live.textContent=msg||'';
  var em=f.getAttribute('data-email'),sm=f.getAttribute('data-sms'),tl=f.getAttribute('data-tel'),wa=f.getAttribute('data-wa'),s=encodeURIComponent('Demande de devis - MSI'),bd=encodeURIComponent(t);
  var a=d.getElementById('b-mail'),c=d.getElementById('b-sms'),p=d.getElementById('b-tel');
  a.hidden=!em;if(em)a.href='mailto:'+em+'?subject='+s+'&body='+bd;
@@ -339,6 +347,14 @@ f.addEventListener('submit',function(e){
  var w=d.getElementById('b-wa');w.hidden=!wa;if(wa)w.href='https://wa.me/'+wa+'?text='+bd;
  p.hidden=!tl;if(tl)p.href='tel:'+tl;
  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+ var ep=f.getAttribute('data-endpoint');
+ if(!ep||!window.fetch||!window.FormData){show();return}
+ var btn=f.querySelector('button[type=submit]');btn.disabled=true;
+ fetch(ep,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error('send');return j})})
+  .then(function(){f.hidden=true;out.hidden=true;var k=d.getElementById('devis-ok');k.hidden=false;k.focus()})
+  .catch(function(){btn.disabled=false;show('L\'envoi n\'a pas abouti. Copiez votre message ou appelez-nous.')});
 });
 d.getElementById('b-copy').addEventListener('click',function(){
  var done=function(){live.textContent='Message copié.';};
@@ -369,11 +385,24 @@ ALT_PRES = 'Semi-remorque frigorifique embarquant par la rampe d\'un navire dans
 
 NAV = [('index.html', 'Accueil'), ('presentation.html', 'Présentation'), ('services.html', 'Services'), ('zones.html', 'Zones'), ('contact.html', 'Contact')]
 
+def seo(fn, title, desc):
+    if not PROD:
+        return ''
+    url = BASE + ('' if fn == 'index.html' else fn)
+    h = ('<link rel="canonical" href="' + url + '"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">'
+         '<meta property="og:site_name" content="MSI"><meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">'
+         '<meta property="og:url" content="' + url + '"><meta property="og:image" content="' + BASE + 'hero-navire.jpg">')
+    if fn == 'index.html':
+        h += ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MSI – Société Internationale des Services de Transport",'
+              '"url":"' + BASE + '","logo":"' + BASE + 'logo-msi.jpg","email":"' + MAIL + '","telephone":"' + TEL + '",'
+              '"address":{"@type":"PostalAddress","streetAddress":"128 rue La Boétie","postalCode":"75008","addressLocality":"Paris","addressCountry":"FR"}}</script>')
+    return h
+
 def page(fn, title, desc, body):
     lis = ''.join('<li><a class="nl" href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == fn else '', t) for h, t in NAV)
     fl = ''.join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in NAV) + '<li><a href="mentions-legales.html">Mentions légales</a></li>'
     html = ('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>' + title + '</title><meta name="description" content="' + desc + '"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B2A55">'
+        '<title>' + title + '</title><meta name="description" content="' + desc + '">' + ('' if INDEX else '<meta name="robots" content="noindex,nofollow">') + '<meta name="theme-color" content="#0B2A55">' + seo(fn, title, desc) +
         '<link rel="icon" href="favicon.png" type="image/png" sizes="64x64"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">'
         '<link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head><body>\n'
@@ -515,16 +544,16 @@ con = (head('Parlons de votre transport', 'Décrivez votre besoin : nous prépar
  '<section class="sec" id="devis"><div class="wrap devis"><div class="devis-side"><h2>Demander un devis</h2><p>Quelques lignes suffisent pour étudier votre demande.</p><ul class="steps-mini"><li>Décrivez votre trajet et vos marchandises</li><li>Envoyez-nous votre message</li><li>Nous revenons vers vous avec une proposition</li></ul></div><div class="form-card">\n'
  '<!-- data-email, data-tel (fixe), data-sms (mobile, format international) et data-wa (WhatsApp, chiffres seuls) sont renseignés par MSI.\n'
  '     Chaque bouton (e-mail, SMS, Appeler) n\'apparaît après l\'envoi que si l\'attribut correspondant est renseigné. -->\n'
- '<form class="form" id="devis-form" novalidate data-email="' + MAIL + '" data-sms="+33675376693" data-wa="33670676789" data-tel="' + TEL + '">'
- '<div class="field"><label for="f-nom">Nom <span aria-hidden="true">*</span></label><input id="f-nom" autocomplete="name" aria-required="true" aria-describedby="f-nom-err"><p class="err" id="f-nom-err" role="alert"></p></div>'
- '<div class="field"><label for="f-soc">Société</label><input id="f-soc" autocomplete="organization"></div>'
- '<div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" aria-describedby="f-tel-err"><p class="err" id="f-tel-err" role="alert"></p></div>'
- '<div class="field"><label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email" aria-describedby="f-mail-err"><p class="err" id="f-mail-err" role="alert"></p></div>'
- '<div class="field full"><label for="f-besoin">Trajet ou besoin <span aria-hidden="true">*</span></label><input id="f-besoin" aria-required="true" placeholder="Ex. : véhicules, de Marseille vers Alexandrie" aria-describedby="f-besoin-err"><p class="err" id="f-besoin-err" role="alert"></p></div>'
- '<div class="field full"><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>'
+ '<form class="form" id="devis-form" novalidate' + (' action="contact.php" method="post" data-endpoint="contact.php"' if PROD else '') + ' data-email="' + MAIL + '" data-sms="+33675376693" data-wa="33670676789" data-tel="' + TEL + '">'
+ '<div class="field"><label for="f-nom">Nom <span aria-hidden="true">*</span></label><input id="f-nom" name="nom" maxlength="100" autocomplete="name" aria-required="true" aria-describedby="f-nom-err"><p class="err" id="f-nom-err" role="alert"></p></div>'
+ '<div class="field"><label for="f-soc">Société</label><input id="f-soc" name="societe" maxlength="120" autocomplete="organization"></div>'
+ '<div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" maxlength="30" type="tel" autocomplete="tel" aria-describedby="f-tel-err"><p class="err" id="f-tel-err" role="alert"></p></div>'
+ '<div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" maxlength="160" type="email" autocomplete="email" aria-describedby="f-mail-err"><p class="err" id="f-mail-err" role="alert"></p></div>'
+ '<div class="field full"><label for="f-besoin">Trajet ou besoin <span aria-hidden="true">*</span></label><input id="f-besoin" name="besoin" maxlength="200" aria-required="true" placeholder="Ex. : véhicules, de Marseille vers Alexandrie" aria-describedby="f-besoin-err"><p class="err" id="f-besoin-err" role="alert"></p></div>'
+ '<div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="3000"></textarea></div>' + ('<div class="hp" aria-hidden="true"><label>Site web <input name="site_web" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="ts" value="">' if PROD else '') + ''
  '<p class="hint">* Obligatoire. Indiquez au moins un téléphone ou un e-mail pour vous répondre.</p>'
  '<button class="btn btn-primary" type="submit">Demander mon devis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>\n'
- '<div class="out" id="devis-out" hidden><label for="out-msg"><b>Votre message est prêt</b></label><textarea id="out-msg" readonly></textarea>'
+ + ('<div class="out" id="devis-ok" tabindex="-1" hidden><p><b>Merci, votre demande a bien été envoyée.</b></p><p>Nous revenons vers vous dès que possible.</p></div>' if PROD else '') + '<div class="out" id="devis-out" hidden><label for="out-msg"><b>Votre message est prêt</b></label><textarea id="out-msg" readonly></textarea>'
  '<div class="btns"><button class="btn btn-white" type="button" id="b-copy">Copier</button>'
  '<a class="btn btn-ghost" id="b-mail" href="#" hidden>Envoyer par e-mail</a><a class="btn btn-ghost" id="b-sms" href="#" hidden>SMS</a><a class="btn btn-ghost" id="b-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn btn-ghost" id="b-tel" href="#" hidden>Appeler</a></div>'
  '<p id="out-live" role="status" style="margin:10px 0 0"></p></div></div></div></section>')
@@ -534,12 +563,19 @@ page('contact.html', 'Contact et devis – MSI', 'Contactez MSI à Paris ou Mars
 leg = (head('Mentions légales', 'Informations légales relatives au site de MSI – Société Internationale des Services de Transport.')
  + '<section class="sec"><div class="wrap legal"><h2>Éditeur du site</h2><p>MSI – Société Internationale des Services de Transport, société par actions simplifiée unipersonnelle (SASU).</p>'
  '<dl class="facts"><div><dt>SIREN</dt><dd>929 651 644</dd></div><div><dt>Siège social</dt><dd>' + PARIS + '</dd></div><div><dt>Bureau</dt><dd>' + MARSEILLE + '</dd></div><div><dt>E-mail</dt><dd>' + MAIL + '</dd></div><div><dt>Téléphone</dt><dd>' + TEL_AFF + '</dd></div>'
- '<div><dt>Hébergeur</dt><dd class="tbd">À renseigner</dd></div></dl></div></section>\n'
- '<section class="sec sky"><div class="wrap legal"><h2>Données personnelles</h2><p>Le formulaire de contact ne transmet aucune donnée automatiquement : le message est préparé sur votre appareil, et c\'est vous qui choisissez de le copier ou de l\'envoyer.</p>'
- '<h2>Propriété intellectuelle</h2><p>Les textes, visuels et éléments graphiques de ce site sont la propriété de MSI ou utilisés avec autorisation. Toute reproduction sans accord préalable est interdite.</p></div></section>')
+ + ('<div><dt>Hébergeur</dt><dd>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France – ovhcloud.com</dd></div>' if PROD else '<div><dt>Hébergeur</dt><dd class="tbd">À renseigner</dd></div>') + '</dl></div></section>\n'
+ '<section class="sec sky"><div class="wrap legal"><h2>Données personnelles</h2>' + ('<p>Les informations envoyées par le formulaire de contact (nom, société, téléphone, e-mail, message) sont transmises par e-mail à MSI et servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni utilisées à d\'autres fins. Vous pouvez demander leur consultation, leur rectification ou leur suppression en écrivant à ' + MAIL + '.</p>' if PROD else '<p>Le formulaire de contact ne transmet aucune donnée automatiquement : le message est préparé sur votre appareil, et c\'est vous qui choisissez de le copier ou de l\'envoyer.</p>') + (
+ '<h2>Propriété intellectuelle</h2><p>Les textes, visuels et éléments graphiques de ce site sont la propriété de MSI ou utilisés avec autorisation. Toute reproduction sans accord préalable est interdite.</p></div></section>'))
 page('mentions-legales.html', 'Mentions légales – MSI', 'Mentions légales du site de MSI – Société Internationale des Services de Transport, SASU dont le siège est à Paris.', leg)
 
-open(os.path.join(OUT, 'style.css'), 'w', encoding='utf-8').write(CSS.strip() + '\n')
+open(os.path.join(OUT, 'style.css'), 'w', encoding='utf-8').write(CSS.strip() + '\n.hp{display:none}\n')
 open(os.path.join(OUT, 'script.js'), 'w', encoding='utf-8').write(JS)
-open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write('# MSI – Société Internationale des Services de Transport\n\nMaquette de site vitrine (non contractuelle).\n\nPages : index, presentation, services, zones, contact, mentions-legales.\n')
+if PROD:
+    import prod_msi, shutil, glob
+    SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'msi-transport')
+    for img in glob.glob(os.path.join(SRC, '*.jpg')) + glob.glob(os.path.join(SRC, '*.png')):
+        shutil.copy2(img, OUT)
+    prod_msi.write(OUT, BASE, INDEX, [h for h, t in NAV] + ['mentions-legales.html'])
+else:
+    open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write('# MSI – Société Internationale des Services de Transport\n\nMaquette de site vitrine (non contractuelle).\n\nPages : index, presentation, services, zones, contact, mentions-legales.\n')
 print('ok', len(os.listdir(OUT)))

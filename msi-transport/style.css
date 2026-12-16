@@ -284,3 +284,4 @@ a.chip:hover{background:rgba(255,255,255,.22)}
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+.hp{display:none}
