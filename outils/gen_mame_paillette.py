@@ -2,16 +2,17 @@
 """Génère la maquette mame-paillette (HTML + CSS). Usage : python3 outils/gen_mame_paillette.py (depuis la racine du dépôt). Images et js inchangés."""
 import math, os, re
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mame-paillette')
-V = 'elegance1'
+V = 'elegance2'
 TEL, TELH, MAIL = '06 64 52 22 13', '+33664522213', 'mamepaillette@gmail.com'
 
 # ---------- dessins
 def feuille(x, y, ang, l, w):
     return f'<path transform="translate({x:.1f} {y:.1f}) rotate({ang:.0f})" d="M0 0C{l*.3:.1f} {-w:.1f} {l*.75:.1f} {-w*.8:.1f} {l} 0C{l*.75:.1f} {w*.8:.1f} {l*.3:.1f} {w:.1f} 0 0ZM0 0H{l*.7:.1f}"/>'
 def brin(cls='brin'):
-    p = '<path d="M40 20H150M270 20H380" opacity=".55"/><path d="M164 24C190 12 222 30 256 14"/>'
+    p = '<path d="M40 20H146M274 20H380" opacity=".55"/><g transform="translate(-7 0)"><path d="M164 24C190 12 222 30 256 14"/>'
     for x, y, a in ((176, 19, -70), (186, 18, 55), (200, 19, -60), (212, 20, 62), (226, 20, -62), (238, 18, 50), (254, 14, -25)):
         p += feuille(x, y, a, 15, 5)
+    p += '</g>'
     return f'<svg class="{cls}" viewBox="40 0 340 40" aria-hidden="true">{p}</svg>'
 def branche():
     P = [(20, 290), (95, 235), (70, 120), (120, 14)]
@@ -69,12 +70,12 @@ def duo(id, sur, h2, corps, im, rev=False, fond=''):
     return f'''<section class="bloc {fond}" id="{id}" aria-labelledby="{id}-t"><div class="wrap duo{' rev' if rev else ''}"><figure class="photo">{img(im)}</figure><div class="txt"><p class="sur">{sur}</p><h2 id="{id}-t">{h2}</h2>{corps}</div></div></section>'''
 def ul(*l): return '<ul class="liste">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 SMS = f'<a class="btn" href="sms:{TELH}">Réserver par SMS</a>'
-def lien(h, t): return f'<a class="lien" href="{h}">{t} <span aria-hidden="true">→</span></a>'
+def lien(h, t): return f'<a class="lien" href="{h}">{t}<span aria-hidden="true">→</span></a>'
 def final(h2, p): return f'''<section class="bloc final" aria-labelledby="tf"><div class="wrap">{brin()}<h2 id="tf">{h2}</h2><p>{p}</p><div class="actions centre">{SMS}{lien('contact.html#kform','Préparer ma demande')}</div></div></section>'''
 
 PAGES = {}
-PAGES['index'] = hero('Salon de thé &amp; papotages gourmands · Veigné', 'Prendre le temps, une douceur à la main', '', SMS+lien('prestations.html', 'Découvrir la carte'), 'tasse-de-fruits') + f'''
-<section class="bloc" aria-labelledby="t2"><div class="wrap duo large"><figure class="photo">{img('terrasse-jardin')}</figure><div class="txt filet"><h2 id="t2">L'esprit du lieu</h2><p>Sylvie Paillet a imaginé un lieu tendre et nostalgique, entre salon de thé, cantine et café-atelier.</p><p>Une cuisine maison, en circuits courts. Un salon aux meubles chinés et, derrière la maison, un jardin ombragé où rien ne presse.</p>{lien('a-propos.html','Découvrir la maison')}{brin()}</div></div></section>
+PAGES['index'] = hero('Salon de thé &amp; cantine · Veigné', 'Prendre le temps, <br>une douceur à la main', '', SMS+lien('prestations.html', 'Découvrir la carte'), 'tasse-de-fruits') + f'''
+<section class="bloc" aria-labelledby="t2"><div class="wrap duo"><figure class="photo">{img('terrasse-jardin')}</figure><div class="txt filet"><h2 id="t2">L'esprit du lieu</h2><p>Sylvie Paillet a imaginé un lieu tendre et nostalgique, entre salon de thé, cantine et café‑atelier.</p><p>Une cuisine maison, en circuits courts. Un salon aux meubles chinés et, derrière la maison, un jardin ombragé où rien ne presse.</p>{lien('a-propos.html','Découvrir la maison')}{brin()}</div></div></section>
 <section class="bloc" aria-labelledby="t3"><div class="wrap">{titre('À la carte','t3')}{trio([('cloche','Le midi','Plat du jour fait maison, <br>du mardi au vendredi'),('gateau','Les douceurs','Pâtisseries maison <br>et chocolats Nuttini'),('tasse','Thés &amp; fraîcheurs','Thés parfumés, tisanes <br>et kombuchas bio')])}<div class="galerie">{img('buffet-gourmand-jardin')}{img('roules-cannelle')}{img('cookies-chocolat')}{img('boisson-violette')}</div></div></section>
 <section class="bloc" aria-labelledby="t4"><div class="wrap">{titre('Ateliers &amp; rencontres','t4')}<div class="cartes">
 <a class="carte" href="prestations.html#ateliers">{img('jardin-fauteuils')}<span><strong>Yoga &amp; bien-être</strong>Séances et cafés vitalité</span></a>
@@ -106,7 +107,7 @@ PAGES['contact'] = f'''<section class="bloc haut" aria-labelledby="t1"><div clas
 </div></section>
 <section class="bloc" aria-labelledby="t3"><div class="wrap">{titre('Nous trouver','t3')}<div class="trio infos">
 <div class="col">{ic('lieu')}<h3>L'adresse</h3><p>4 place du Maréchal Leclerc <br>37250 Veigné</p><p>Parking gratuit sur la place</p></div>
-<div class="col">{ic('heure')}<h3>Les horaires</h3><p>Mardi au vendredi : <br>10 h – 14 h 30 et 15 h 30 – 18 h 30</p><p>Samedi : 15 h – 18 h 30</p><p>Dimanche et lundi : fermé</p></div>
+<div class="col">{ic('heure')}<h3>Les horaires</h3><p>Mardi au vendredi : <br><span class="nw">10 h – 14 h 30</span> et <span class="nw">15 h 30 – 18 h 30</span></p><p>Samedi : <span class="nw">15 h – 18 h 30</span></p><p>Dimanche et lundi : fermé</p></div>
 <div class="col">{ic('tel')}<h3>Le contact</h3><p><a href="tel:{TELH}">{TEL}</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p></div></div>
 <p class="sous">Le salon ouvre aussi le samedi matin ou en soirée pour certains ateliers, et parfois le dimanche pour un brunch ou un marché.</p></div></section>'''
 
@@ -149,13 +150,13 @@ def page(k):
 {branche()}
 <p class="cop">© Mamé Paillette · Maquette de démonstration</p>
 </div></footer>
-<script src="js/main.js?v=3"></script>{'<script src="js/k.js?v=3"></script>' if k == 'contact' else ''}
+<script src="js/main.js?v=3"></script>{'<script src="js/k.js?v=4"></script>' if k == 'contact' else ''}
 </body>
 </html>
 '''
 
 CSS = '''/* Mamé Paillette – produit par outils/gen_mame_paillette.py */
-:root{--vert:#4f6150;--encre:#2f372f;--doux:#566156;--filet:#b4beb1;--fond:#fbfaf6;--creme:#f3f1e7;--serif:'Source Serif 4',Georgia,serif;--sans:Lato,system-ui,sans-serif;--r:20px;--h:112px}
+:root{--vert:#4f6150;--encre:#2f372f;--doux:#566156;--filet:#b4beb1;--fond:#fbfaf6;--creme:#f3f1e7;--serif:'Source Serif 4',Georgia,serif;--sans:Lato,system-ui,sans-serif;--r:20px;--h:108px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;font:400 1.0625rem/1.65 var(--sans);color:var(--encre);background:var(--fond)}
@@ -163,10 +164,11 @@ img{display:block;max-width:100%;height:auto}figure{margin:0}a{color:inherit}
 svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,h3{font-family:var(--serif);font-weight:400;font-optical-sizing:auto;line-height:1.12;margin:0;letter-spacing:-.012em;text-wrap:balance}
 h1,h2{color:var(--vert)}
-h1{font-size:clamp(2.2rem,min(4.5vw,8vh),4.1rem)}
-h2{font-size:clamp(1.9rem,min(3.7vw,6.6vh),3.1rem)}
+h1{font-size:clamp(1.9rem,min(4.2vw,7.4vh),3.5rem)}
+h2{font-size:clamp(1.8rem,min(3.3vw,6vh),2.7rem)}
 h3{font-size:1.6rem}
-p{margin:0}
+p{margin:0;text-wrap:pretty}.nw{white-space:nowrap}
+.col p,.sous,.centre .lead,.final p{text-wrap:balance}
 :focus-visible{outline:2px solid var(--vert);outline-offset:4px;border-radius:4px}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .centre{text-align:center;justify-content:center}
@@ -176,32 +178,32 @@ p{margin:0}
 .btn:hover{background:#3e4e40}
 .btn.clair{background:transparent;color:var(--vert)}.btn.clair:hover{background:var(--creme)}
 .lien{display:inline-block;line-height:44px;color:var(--vert);font-size:1.1rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
-.lien span{display:inline-block;margin-left:.2rem;transition:transform .2s}.lien:hover span{transform:translateX(5px)}
+.lien span{display:inline-block;margin-left:.45rem;transition:transform .2s}.lien:hover span{transform:translateX(5px)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem}
 .brin{display:block;width:300px;max-width:100%;color:var(--vert);stroke-width:1}
 .brin.mini{width:170px;margin:1rem auto 0}
 
 /* en-tête */
 .site-header{position:relative;z-index:20;border-bottom:1px solid var(--filet);height:var(--h)}
-.site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-.logo{align-self:flex-start;margin-top:8px;flex:none;position:relative;z-index:2}
-.logo img{height:126px;width:auto}
+.site-header .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem}
+.logo{display:flex;align-items:center;justify-self:start}
+.logo img{height:92px;width:auto}
 .nav{display:flex;align-items:center}
 .nav .link{display:inline-flex;align-items:center;min-height:44px;font-size:1.1rem;text-decoration:none;text-underline-offset:8px;text-decoration-thickness:1px}
 .nav .link:hover,.nav .link[aria-current]{color:var(--vert);text-decoration-line:underline}
 .nav .link+.link::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--vert);margin:0 1.3rem}
-.header-actions{display:flex;align-items:center;gap:.7rem}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:.7rem}
 .burger{display:none;width:48px;height:48px;border:1px solid var(--filet);border-radius:50%;background:none;color:var(--vert);cursor:pointer;align-items:center;justify-content:center;padding:0}
 .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:1.5px;background:currentColor;position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
 .burger[aria-expanded=true] span{background:none}.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
 
 /* bandeau : texte à gauche, photo jusqu'au bord droit */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,4.500vw,72px);padding:10px 0 0 max(24px,calc((100vw - 1180px)/2))}
-.hero-txt{display:grid;gap:clamp(14px,3vh,28px);padding:48px 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px);width:min(1180px,100% - 48px);margin-inline:auto;padding:clamp(24px,5vh,48px) 0 clamp(12px,3vh,28px)}
+.hero-txt{display:grid;gap:clamp(14px,3vh,28px);padding:0}
 .hero .sur{justify-self:start;padding-bottom:.9rem;border-bottom:1px solid var(--filet)}
-.hero-img{height:clamp(380px,calc(100vh - var(--h) - 30px),660px)}
-.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:var(--r) 0 0 var(--r)}
+.hero-img{height:clamp(280px,50vh,420px)}
+.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
 
 /* sections */
 .bloc{padding:clamp(32px,7vh,76px) 0}
@@ -209,10 +211,9 @@ p{margin:0}
 .titre{display:flex;align-items:center;gap:clamp(16px,3.500vw,44px);margin-bottom:clamp(18px,4vh,36px)}
 .titre::before,.titre::after{content:"";flex:1;height:1px;background:var(--filet)}
 .titre h2{text-align:center}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.duo.large{grid-template-columns:1.15fr 1fr}
-.duo.rev .photo{order:2}
-.photo img{width:100%;height:clamp(300px,64vh,520px);object-fit:cover;border-radius:var(--r)}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.duo.rev{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.duo.rev .photo{order:2}
+.photo img{width:100%;height:clamp(230px,42vh,350px);object-fit:cover;border-radius:var(--r)}
 .txt{display:grid;gap:clamp(10px,2.200vh,20px);justify-items:start}
 .filet{border-top:1px solid var(--filet);padding-top:clamp(16px,3.500vh,32px)}
 .txt .brin{justify-self:center}
@@ -224,10 +225,10 @@ p{margin:0}
 .col .ic{width:72px;height:72px;color:var(--vert);stroke-width:1.4}
 .col h3{margin:.4rem 0 .5rem}
 .galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(20px,4.500vh,40px)}
-.galerie img{width:100%;height:clamp(130px,31vh,290px);object-fit:cover;border-radius:var(--r)}
+.galerie img{width:100%;height:clamp(120px,22vh,190px);object-fit:cover;border-radius:var(--r)}
 .cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .carte{background:var(--creme);border-radius:var(--r);overflow:hidden;text-align:center;text-decoration:none;display:block}
-.carte img{width:100%;height:clamp(170px,38vh,270px);object-fit:cover;transition:transform .6s}
+.carte img{width:100%;height:clamp(130px,24vh,200px);object-fit:cover;transition:transform .6s}
 .carte:hover img{transform:scale(1.03)}
 .carte span{display:block;padding:1.2rem 1rem 1.4rem;position:relative;background:var(--creme)}
 .carte strong{display:block;font:400 1.6rem/1.2 var(--serif);margin-bottom:.3rem}
@@ -245,6 +246,7 @@ p{margin:0}
 .sk-f{min-width:0}.sk-f:nth-child(5),.sk-form .btn{grid-column:1/-1}
 .sk-f label{display:block;margin-bottom:.2rem}
 .sk-f input,.sk-f select,.sk-f textarea{width:100%;min-height:50px;padding:.6rem 1rem;border:1px solid #8c988b;border-radius:12px;background:#fff;color:var(--encre);font:400 1.0625rem var(--sans)}
+.sk-f select{appearance:none;-webkit-appearance:none;padding-right:2.6rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f6150' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center/20px}
 .sk-f textarea{display:block;height:84px;resize:vertical}
 .sk-f [aria-invalid=true]{border-color:#a3262a}
 .sk-err{color:#a3262a;font-size:1rem}
@@ -264,7 +266,7 @@ p{margin:0}
 .pied li{display:flex;gap:1rem;align-items:center;line-height:1.45}
 .pied li .ic{width:26px;height:26px;flex:none}
 .pied a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.pied i{font-style:normal;white-space:pre}
-.branche{height:200px;width:auto;stroke-width:1.1;transform:rotate(8deg)}
+.branche{height:190px;width:auto;stroke-width:1.1}
 .cop{grid-column:1/-1;font-size:1rem;text-align:center;opacity:.9}
 
 @media(min-width:981px) and (max-height:760px){
@@ -276,34 +278,32 @@ p{margin:0}
 :root{--h:84px}
 html{scroll-padding-top:100px}
 .site-header{position:sticky;top:0;background:var(--fond)}
-.logo{align-self:center;margin:0}.logo img{height:74px}
+.logo img{height:70px}.site-header .wrap{grid-template-columns:1fr auto}
 .burger{display:inline-flex}.reserver{min-height:48px;padding:.4rem 1.4rem;font-size:1.1rem}
 .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--fond);border-bottom:1px solid var(--filet);flex-direction:column;align-items:stretch;padding:8px 24px 18px}
 .nav.open{display:flex}
 .nav .link{min-height:50px;font:400 1.3rem var(--serif)}.nav .link+.link{border-top:1px solid var(--filet)}.nav .link+.link::before{display:none}
-.hero{grid-template-columns:1fr;gap:20px;padding:0}
-.hero-txt{width:min(1180px,100% - 48px);margin-inline:auto;padding:26px 0 0;gap:14px}
-.hero-img{height:clamp(180px,36vh,430px);margin-left:24px}
-.duo,.duo.large{grid-template-columns:1fr;gap:20px}.duo.rev .photo{order:0}
-.photo img{height:clamp(130px,27vh,360px)}
+.hero,.duo,.duo.rev{gap:32px}.hero-img,.photo img{height:clamp(260px,34vh,330px)}
 .filet{border:0;padding:0}
-.galerie img{height:clamp(110px,22vh,230px)}
+.galerie img{height:clamp(100px,17vh,170px)}
 .branche{height:150px}.pied .wrap{gap:6px 28px;padding:20px 0 8px}.pied-logo img{height:130px}.pied ul{padding:0 0 0 28px;gap:.2rem}
 }
 @media(max-width:680px){
-.wrap,.hero-txt{width:calc(100% - 40px)}.hero-img{margin-left:20px}
+.wrap,.hero{width:calc(100% - 40px)}
 h1{font-size:clamp(1.95rem,8.600vw,2.5rem)}h2{font-size:1.85rem}
 body{line-height:1.55}.lead{font-size:1.0625rem}
 .sur{letter-spacing:.04em}
 .bloc{padding:26px 0}
+.hero,.duo,.duo.rev{grid-template-columns:minmax(0,1fr);gap:18px}.duo.rev .photo{order:0}.hero{padding:22px 0 6px}.hero-txt{gap:14px}
+.hero-img{height:clamp(150px,27vh,250px)}.photo img{height:clamp(140px,25vh,230px)}
 .titre{gap:14px;margin-bottom:14px}
 .trio{grid-template-columns:1fr}
 .col{display:grid;grid-template-columns:54px 1fr;column-gap:16px;text-align:left;padding:10px 0;align-items:center}
 .col+.col{border-left:0;border-top:1px solid var(--filet)}
 .col .ic{width:52px;height:52px;grid-row:span 2}.col h3{font-size:1.35rem;margin:0}.trio:not(.infos) br,.brin.mini{display:none}
-.galerie{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.galerie img{height:clamp(84px,15vh,140px);border-radius:14px}
+.galerie{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.galerie img{height:clamp(84px,13vh,116px);border-radius:14px}
 .cartes{grid-template-columns:1fr;gap:12px}
-.carte{display:grid;grid-template-columns:40% 1fr;align-items:center;text-align:left}.carte img{height:clamp(104px,20vh,170px)}.carte span{padding:.6rem 1rem}.carte strong{font-size:1.3rem}
+.carte{display:grid;grid-template-columns:36% 1fr;align-items:center;text-align:left}.carte img{height:clamp(96px,14vh,124px)}.carte span{padding:.6rem 1rem}.carte strong{font-size:1.3rem}
 .photo img{border-radius:16px}.liste li{padding:.35rem 0}
 .sk-card{padding:16px}.sk-f{margin:0}.sk-form{gap:.4rem .7rem}.sk-f:nth-child(1),.sk-f:nth-child(4){grid-column:1/-1}.sk-f input,.sk-f select{min-height:48px}.sk-f textarea{height:56px;min-height:56px}
 .envoi{grid-template-columns:1fr}
@@ -311,7 +311,7 @@ body{line-height:1.55}.lead{font-size:1.0625rem}
 .pied .wrap{grid-template-columns:1fr;padding:14px 0 6px;gap:2px}.pied .pied-logo,.branche,.pied i{display:none}.pied ul{border:0;padding:0;gap:0}.pied li{line-height:1.35;gap:.7rem}.pied li .ic{width:20px;height:20px}.cop{text-align:left}
 }
 @media(max-width:680px) and (max-height:760px){
-.bloc{padding:18px 0}.txt{gap:8px}.photo img{height:112px}.txt .brin{display:none}.hero-img{height:30vh}
+.bloc{padding:18px 0}.txt{gap:8px}.photo img{height:130px}.txt .brin{display:none}.hero-img{height:25vh}
 }
 @media(max-width:389px){.pied li .ic{display:none}.pied .wrap{padding:8px 0 2px;gap:0}.cop{line-height:1.3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
