@@ -489,3 +489,64 @@ header .logo .logo-img{display:block;height:60px;width:auto;max-width:none}
 .hf1 .hf-logo img{height:64px;width:auto}
 @media(max-width:620px){header .logo .logo-img{height:52px}}
 .checks li::before{background:#a0aa9f}
+
+/* sections limitées à 110vh ; boutons jamais recouverts par la section suivante */
+.mosaic img,.split .media img,.arch img{object-position:center}
+@media(min-width:900px){
+.hv5{padding:clamp(20px,5vh,64px) 0}
+.hv5 h1{font-size:clamp(2.2rem,min(5.2vw,8.4vh),4rem)}
+.hv5 .hv5-pic{width:min(100%,42vh);margin-inline:auto}
+.sv h2,.sec h2{font-size:clamp(1.7rem,min(4vw,6vh),3rem)}
+.sec h1{font-size:clamp(2.1rem,min(5.4vw,8.4vh),4.4rem)}
+.sv1,.sa1{padding:clamp(20px,5vh,72px) 0}
+.sv1-card figure{aspect-ratio:auto;height:clamp(130px,30vh,300px)}
+.sa1 .sa1-pic{width:min(100%,56vh);margin-inline:auto}
+}
+@media(min-width:981px){
+.sec{min-height:min(100svh,820px);padding-bottom:calc(clamp(1.4rem,5vh,5rem) + 2.5rem)}
+.sec+.sec{padding-top:clamp(1.8rem,6vh,5rem)}
+.sec.cta,.sec.contact-top,.sec.after{min-height:0}
+.mosaic{max-width:min(520px,66vh)}
+.arch{width:min(100%,430px,50vh)}
+.split .media img{aspect-ratio:auto;height:min(56vh,440px)}
+.split .media.tall img{aspect-ratio:auto;height:min(66vh,560px);object-fit:cover}
+}
+@media(max-width:980px){
+.sec{padding:2rem 0 3.1rem}
+.sec+.sec{margin-top:-1.5rem;border-radius:1.5rem 1.5rem 0 0;padding-top:2rem}
+.split .media img,.split .media.tall img,.arch img{aspect-ratio:auto!important;height:clamp(120px,24vh,300px);width:100%}
+.split{gap:1.2rem}
+.mosaic{aspect-ratio:auto;height:clamp(130px,26vh,320px);max-width:none}
+}
+@media(max-width:620px){
+.hv5 .hv5-pic{height:clamp(130px,24vh,230px);aspect-ratio:auto}
+.sa1 .sa1-pic{height:clamp(120px,22vh,230px);aspect-ratio:auto}
+}
+@media(max-width:620px) and (max-height:760px){
+.sec{padding:1.3rem 0 2.5rem}.sec+.sec{padding-top:1.4rem}
+.sec h1{font-size:1.75rem}.sec h2,.sv h2{font-size:1.5rem}
+.sec p,.sec li,.sec dd,.sec dt,.sv p,.sv li{line-height:1.42}
+.sec .actions{margin-top:.8rem;gap:.5rem}
+.split{gap:.8rem}.split .media img,.split .media.tall img,.arch img{height:110px}.mosaic{height:120px}
+.page-head .grid{gap:1rem}
+.checks{margin:.5rem 0 .8rem;gap:.15rem}
+.trio .step{padding:.7rem 1rem}
+.sv:not(.sk):not(.sc6):not(.sc3){padding-top:16px!important;padding-bottom:16px!important}
+.sa1 .hv-wrap{gap:12px}.sa1 .sa1-pic{height:105px}.sa1-pts{gap:6px;margin:8px 0 10px}
+.hv5 .hv5-pic{height:120px}.hv5{padding:16px 0}.hv5 .hv-cta{margin-top:12px;gap:8px}
+}
+@media(max-width:980px){
+.mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:8px;justify-self:stretch}
+.mosaic img,.mosaic img:first-child{grid-row:auto;min-height:0;height:100%;border-radius:var(--r-s)}
+}
+@media(min-width:981px) and (max-height:760px){
+.sk{padding:20px 0}.sk .sk-card{padding:18px 32px}.sk .sk-card h2{font-size:1.7rem;margin:0 0 .3em}.sk .sk-card h2::after{margin-top:8px}
+.sk .sk-intro{margin-bottom:8px!important}.sk .sk-f{margin-bottom:4px}
+.sk .sk-f input,.sk .sk-f select{min-height:48px;padding-block:8px}.sk .sk-f textarea{min-height:56px;height:56px;padding-block:8px}
+}
+@media(max-width:619px) and (max-height:760px){
+.sk{padding:14px 0}.sk .sk-form{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.sk .sk-form>*{grid-column:1/-1}.sk .sk-form>.sk-f:nth-child(2){grid-column:1}.sk .sk-form>.sk-f:nth-child(3){grid-column:2}
+.sk .sk-f{min-width:0;margin-bottom:4px}.sk .sk-f input,.sk .sk-f select{min-height:48px;padding-block:8px}
+.sk .sk-f input[name=tel],.sk .sk-f input[name=commune]{padding-left:12px;background-image:none}
+}
