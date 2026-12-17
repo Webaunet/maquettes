@@ -2,7 +2,7 @@
 """Génère la maquette mame-paillette (HTML + CSS). Usage : python3 outils/gen_mame_paillette.py (depuis la racine du dépôt). Images et js inchangés."""
 import math, os, re
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mame-paillette')
-V = 'elegance3'
+V = 'entetes1'
 TEL, TELH, MAIL = '06 64 52 22 13', '+33664522213', 'mamepaillette@gmail.com'
 
 # ---------- dessins
@@ -14,7 +14,7 @@ def brin(cls='brin'):
         p += feuille(x, y, a, 15, 5)
     p += '</g>'
     return f'<svg class="{cls}" viewBox="40 0 340 40" aria-hidden="true">{p}</svg>'
-def branche():
+def branche(cls='branche'):
     P = [(20, 290), (95, 235), (70, 120), (120, 14)]
     def b(t, k): return sum(c*q[k] for c, q in zip(((1-t)**3, 3*t*(1-t)**2, 3*t*t*(1-t), t**3), P))
     p = '<path d="M20 290C95 235 70 120 120 14"/>'
@@ -23,7 +23,7 @@ def branche():
         a = math.degrees(math.atan2(b(t+.01, 1)-y, b(t+.01, 0)-x)); l = 46-i*2.2
         p += feuille(x, y, a-48, l, l*.3)+feuille(x, y, a+48, l, l*.3)
     p += feuille(120, 14, -68, 26, 6)
-    return f'<svg class="branche" viewBox="0 -14 170 310" aria-hidden="true">{p}</svg>'
+    return f'<svg class="{cls}" viewBox="0 -14 170 310" aria-hidden="true">{p}</svg>'
 I = {
  'cloche': '<path d="M10 45H54M14 41a18 18 0 0 1 36 0ZM8 49H56"/><circle cx="32" cy="19" r="3"/><path d="M21 35a12 12 0 0 1 8-7"/>',
  'gateau': '<path d="M18 36 23 56H41L46 36M27 37 29 55M37 37 35 55"/><path d="M15 36c-3-5 1-9 4-9 0-6 5-8 8-7 2-5 9-5 10 0 4-1 8 2 8 7 4 0 7 5 4 9Z"/><circle cx="32" cy="13" r="3"/>',
@@ -39,6 +39,14 @@ def ic(n, c='ic'): return f'<svg class="{c}" viewBox="0 0 {"24 24" if n in ("lie
 
 # ---------- images : nom -> (largeur, hauteur, alt)
 A = {
+ 'entete-salon': "Salon au papier peint fleuri, fauteuils anciens et parquet",
+ 'entete-tasse': "Café servi dans une tasse en porcelaine fleurie",
+ 'entete-cafe': "Pot à lait, gâteau maison et serviette fleurie sur une table en bois",
+ 'entete-boisson': "Boisson violette et mousseuse servie dans un verre ballon",
+ 'entete-vaisselier': "Vaisselier ancien, table en bois et cadres anciens au mur",
+ 'entete-enseigne': "Enseigne verte Mamé Paillette parmi les plantes",
+ 'entete-jardin': "Jardin arboré avec fauteuils bleus et tables",
+ 'entete-fauteuils': "Fauteuils anciens devant un papier peint fleuri",
  'tasse-de-fruits': "Salade de fruits frais servie dans une tasse en porcelaine",
  'terrasse-jardin': "Terrasse en bois avec fauteuils et coussins, ouverte sur le jardin",
  'buffet-gourmand-jardin': "Madeleines, cakes, cookies et roulés à la cannelle servis sur une nappe brodée, face au jardin",
@@ -62,8 +70,8 @@ def img(n, lazy=True):
 # ---------- blocs
 def titre(t, id, sous=''):
     return f'<div class="titre"><h2 id="{id}">{t}</h2></div>'+(f'<p class="sous">{sous}</p>' if sous else '')
-def hero(sur, h1, p, btns, im, cls=''):
-    return f'''<section class="hero {cls}" aria-labelledby="t1"><div class="hero-txt"><p class="sur">{sur}</p><h1 id="t1">{h1}</h1>{f'<p class="lead">{p}</p>' if p else ''}<div class="actions">{btns}</div></div><figure class="hero-img">{img(im, False)}</figure></section>'''
+def hero(sur, h1, p, btns, im, petit, forme='arche'):
+    return f'''<section class="entete" aria-labelledby="t1"><div class="wrap entete-g"><div class="hero-txt"><p class="sur">{sur}</p><h1 id="t1">{h1}</h1>{f'<p class="lead">{p}</p>' if p else ''}<div class="actions">{btns}</div></div><div class="compo {forme}">{branche('rameau')}<figure class="cadre">{img(im, False)}</figure><figure class="medaillon">{img(petit, False)}</figure></div></div></section>'''
 def trio(items):
     return '<div class="trio">'+''.join(f'<div class="col">{ic(i)}<h3>{t}</h3><p>{p}</p>{brin("brin mini")}</div>' for i, t, p in items)+'</div>'
 def duo(id, sur, h2, corps, im, rev=False, fond=''):
@@ -74,7 +82,7 @@ def lien(h, t): return f'<a class="lien" href="{h}">{t}<span aria-hidden="true">
 def final(h2, p): return f'''<section class="bloc final" aria-labelledby="tf"><div class="wrap">{brin()}<h2 id="tf">{h2}</h2><p>{p}</p><div class="actions centre">{SMS}{lien('contact.html#kform','Préparer ma demande')}</div></div></section>'''
 
 PAGES = {}
-PAGES['index'] = hero('Salon de thé &amp; cantine · Veigné', 'Prendre le temps, <br>une douceur à la main', '', SMS+lien('prestations.html', 'Découvrir la carte'), 'salon-fauteuils') + f'''
+PAGES['index'] = hero('Salon de thé &amp; cantine · Veigné', 'Prendre le temps, <br><em>une douceur à la main</em>', '', SMS+lien('prestations.html', 'Découvrir la carte'), 'entete-salon', 'entete-tasse') + f'''
 <section class="bloc" aria-labelledby="t2"><div class="wrap duo"><figure class="photo">{img('terrasse-jardin')}</figure><div class="txt filet"><h2 id="t2">L'esprit du lieu</h2><p>Sylvie Paillet a imaginé un lieu tendre et nostalgique, entre salon de thé, cantine et café‑atelier.</p><p>Une cuisine maison, en circuits courts. Un salon aux meubles chinés et, derrière la maison, un jardin ombragé où rien ne presse.</p>{lien('a-propos.html','Découvrir la maison')}{brin()}</div></div></section>
 <section class="bloc" aria-labelledby="t3"><div class="wrap">{titre('À la carte','t3')}{trio([('cloche','Le midi','Plat du jour fait maison, <br>du mardi au vendredi'),('gateau','Les douceurs','Pâtisseries maison <br>et chocolats Nuttini'),('tasse','Thés &amp; fraîcheurs','Thés parfumés, tisanes <br>et kombuchas bio')])}<div class="galerie">{img('buffet-gourmand-jardin')}{img('roules-cannelle')}{img('cookies-chocolat')}{img('boisson-violette')}</div></div></section>
 <section class="bloc" aria-labelledby="t4"><div class="wrap">{titre('Ateliers &amp; rencontres','t4')}<div class="cartes">
@@ -82,19 +90,19 @@ PAGES['index'] = hero('Salon de thé &amp; cantine · Veigné', 'Prendre le temp
 <a class="carte" href="prestations.html#ateliers">{img('enseigne-jardin')}<span><strong>Céramique &amp; création</strong>Aquarelle, macramé, distillation</span></a>
 <a class="carte" href="prestations.html#ateliers">{img('salle-vaisselier')}<span><strong>Privatisation</strong>Pour vos fêtes et vos réunions</span></a>
 </div></div></section>'''
-PAGES['prestations'] = hero('La carte &amp; les ateliers', "Du plat du jour au goûter, et l'atelier en plus", 'La carte suit les saisons. Le menu du jour et le calendrier des ateliers sont annoncés sur Instagram et Facebook.', SMS+lien('#midi', 'Voir la carte'), 'cafe-vaisselle-fleurie') \
+PAGES['prestations'] = hero('La carte &amp; les ateliers', "Du plat du jour au goûter, <br><em>et l'atelier en plus</em>", 'La carte suit les saisons. Le menu du jour et le calendrier des ateliers sont annoncés sur Instagram et Facebook.', SMS+lien('#midi', 'Voir la carte'), 'entete-cafe', 'entete-boisson') \
  + duo('midi', 'Le midi', 'La cantine du midi', '<p>Du mardi au vendredi, de 12 h à 14 h 30, un plat du jour fait maison. Les plats peuvent être adaptés : signalez vos allergies et intolérances en réservant.</p>'+ul('À emporter, commande la veille', 'Brunchs ponctuels', "Soirées à thème, comme la cooki'clette")+lien('contact.html#kform', 'Réserver un déjeuner'), 'tasse-de-fruits') \
  + duo('gouter', 'Le goûter', 'Thés, boissons et douceurs', '<p>Thés noirs et verts parfumés, rooibos et tisanes accompagnent les pâtisseries maison. Côté frais : eaux de fruits infusées, kombuchas bio et jus de fruits bio.</p>'+ul('Madeleines, cookies et roulés à la cannelle', 'Glaces artisanales', 'Chocolats et oursons guimauve Nuttini', 'Café et bières sans alcool'), 'madeleines-roules', True, 'creme') \
  + duo('ateliers', 'Se retrouver', 'Ateliers et privatisation', "<p>Au salon ou au jardin, des ateliers créatifs et de bien-être rythment l'année. Le lieu se privatise aussi pour un séminaire en petit comité ou une fête de famille.</p>"+ul('Céramique, aquarelle, macramé, distillation', 'Yoga, cafés vitalité, soirées jeux et concerts', 'Anniversaires, après-cérémonies, ateliers privés')+lien('contact.html#kform', 'Parler de mon projet'), 'terrasse-jardin') \
  + final('Déjeuner, goûter ou atelier ?', 'Dites-nous ce qui vous tente : un SMS suffit pour réserver.')
-PAGES['a-propos'] = hero("L'esprit du lieu", 'Un nom tendre pour un lieu chaleureux', "Derrière « Paillette », il y a Sylvie Paillet, la fondatrice. Derrière « Mamé », l'envie d'un endroit familial où l'on se sent attendu.", SMS+lien('prestations.html', 'Voir la carte'), 'salle-vaisselier') + f'''
+PAGES['a-propos'] = hero("L'esprit du lieu", 'Un nom tendre <br><em>pour un lieu chaleureux</em>', "Derrière « Paillette », il y a Sylvie Paillet, la fondatrice. Derrière « Mamé », l'envie d'un endroit familial où l'on se sent attendu.", SMS+lien('prestations.html', 'Voir la carte'), 'entete-vaisselier', 'entete-enseigne', 'ovale') + f'''
 <section class="bloc" aria-labelledby="t2"><div class="wrap">{titre('Bien manger, se retrouver','t2')}{trio([('fauteuil','Un décor chiné','Vaisselier ancien, fauteuils dépareillés, cadres et papier peint fleuri composent un cocon bohème.'),('cloche','Une cuisine maison','Des recettes de saison, en circuits courts, avec des producteurs locaux et français.'),('livre','Un lieu de vie',"Expositions, contes, concerts acoustiques et marchés de saison rythment l'année.")])}</div></section>
 ''' + duo('histoire', "L'histoire", 'Une maison de bourg qui revit depuis juin 2025', '<p>La commune de Veigné a acquis cette maison en 2024 pour redynamiser son centre-bourg. Après sept mois de travaux menés avec des artisans locaux, le salon a ouvert ses portes le 13 juin 2025.</p>'+ul('Salon climatisé et jardin ombragé', 'Accessible aux personnes à mobilité réduite', 'Parking gratuit sur la place'), 'jardin-mame-paillette', True, 'creme') \
  + final('Passez nous voir', 'Pour un déjeuner, un goûter ou un atelier, un SMS ou un appel suffit.')
 
 def champ(id, lab, c): return f'<div class="sk-f"><label for="k-{id}">{lab}</label>{c}<p class="sk-err" id="k-{id}-e" role="alert"></p></div>'
 opts = ''.join(f'<option>{o}</option>' for o in ('Réserver une table', 'Commande à emporter', 'Atelier ou animation', 'Privatisation', 'Autre demande'))
-PAGES['contact'] = f'''<section class="bloc haut" aria-labelledby="t1"><div class="wrap centre"><p class="sur">Infos &amp; réservation</p><h1 id="t1">Réservez votre pause gourmande</h1><p class="lead">Une table, une commande à emporter, un atelier ou une privatisation : dites‑nous ce qui vous ferait plaisir.</p>{brin()}</div></section>
+PAGES['contact'] = f'''<section class="entete" aria-labelledby="t1"><div class="wrap entete-c"><div class="compo arche cote">{branche('rameau')}<figure class="cadre">{img('entete-jardin', False)}</figure></div><div class="hero-txt"><p class="sur">Infos &amp; réservation</p><h1 id="t1">Réservez votre <br><em>pause gourmande</em></h1><p class="lead">Une table, une commande à emporter, un atelier ou une privatisation : dites‑nous ce qui vous ferait plaisir.</p>{brin()}</div><div class="compo arche cote droite">{branche('rameau')}<figure class="cadre">{img('entete-fauteuils', False)}</figure></div></div></section>
 <section class="bloc form" aria-labelledby="sv-k"><div class="wrap form-g"><div class="sk-card"><h2 id="sv-k">Votre demande</h2><p class="sk-intro">Précisez la date, le nombre de personnes et vos éventuelles allergies.</p>
 <form class="sk-form" id="kform" novalidate data-email="{MAIL}" data-name="Mamé Paillette" data-sms="{TELH}" data-tel="{TELH}">
 {champ('nom','Nom','<input aria-describedby="k-nom-e" autocomplete="name" id="k-nom" name="nom" required type="text">')}
@@ -135,7 +143,7 @@ def page(k):
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:opsz,wght@8..60,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&amp;display=swap">
 <link rel="stylesheet" href="css/style.css?v={V}">
 </head>
 <body>
@@ -187,7 +195,7 @@ p{margin:0;text-wrap:pretty}.nw{white-space:nowrap}
 .brin.mini{width:170px;margin:1rem auto 0}
 
 /* en-tête */
-.site-header{position:relative;z-index:20;border-bottom:1px solid var(--filet);height:var(--h)}
+.site-header{position:relative;z-index:20;background:var(--creme);border-bottom:1px solid var(--filet);height:var(--h)}
 .site-header .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem}
 .logo{display:flex;align-items:center;justify-self:start}
 .logo img{height:92px;width:auto}
@@ -201,12 +209,36 @@ p{margin:0;text-wrap:pretty}.nw{white-space:nowrap}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
 .burger[aria-expanded=true] span{background:none}.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
 
-/* bandeau : texte à gauche, photo jusqu'au bord droit */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px);width:min(1180px,100% - 48px);margin-inline:auto;padding:clamp(40px,8vh,84px) 0 clamp(36px,7vh,76px)}
-.hero-txt{display:grid;gap:clamp(18px,3.500vh,32px);padding:0}
-.hero .sur{justify-self:start;padding-bottom:.9rem;border-bottom:1px solid var(--filet)}
-.hero-img{height:clamp(280px,50vh,420px)}
-.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+/* haut de page : fond crème, photo en arche ou en ovale, double filet, médaillon, rameau */
+.entete{background:var(--creme);border-radius:0 0 50% 50%/0 0 clamp(26px,4.500vw,64px) clamp(26px,4.500vw,64px);padding:clamp(40px,7.500vh,76px) 0 clamp(64px,11vh,112px);overflow:hidden}
+.entete-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,7vw,100px);align-items:center}
+.hero-txt{display:grid;gap:clamp(18px,3.500vh,32px);justify-items:start}
+.entete .sur{display:flex;align-items:center;gap:1rem;white-space:nowrap}
+.entete .sur::before{content:"";width:44px;height:1px;background:var(--vert)}
+.entete h1{font-size:clamp(2rem,min(4vw,7.6vh),3.4rem);line-height:1.14}
+.entete em{font-style:italic;color:#647663}
+.compo{--l:clamp(230px,min(41vh,25vw),336px);position:relative;width:var(--l);justify-self:center;margin:12px 0}
+.compo figure{position:relative}
+.compo img{width:100%;height:100%;object-fit:cover}
+.cadre{aspect-ratio:4/5;z-index:1}.cadre img{box-shadow:0 0 0 17px var(--creme)}
+.cadre::before,.cadre::after{content:"";position:absolute;border:1px solid var(--vert);pointer-events:none}
+.cadre::before{inset:-9px;opacity:.75}.cadre::after{inset:-16px;opacity:.3}
+.arche .cadre img{border-radius:999px 999px 14px 14px}
+.arche .cadre::before{border-radius:999px 999px 22px 22px}.arche .cadre::after{border-radius:999px 999px 28px 28px}
+.ovale .cadre img,.ovale .cadre::before,.ovale .cadre::after{border-radius:50%}
+.compo .medaillon{position:absolute;z-index:2;width:44%;aspect-ratio:1/1.12;left:-27%;bottom:-5%}
+.medaillon img{border-radius:50%;border:7px solid var(--creme);background:var(--creme)}
+.medaillon::after{content:"";position:absolute;inset:2px;border:1px solid var(--vert);border-radius:50%;opacity:.75}
+.rameau{position:absolute;height:84%;width:auto;right:-41%;bottom:-3%;color:var(--vert);stroke-width:1.1;opacity:.6;transform:rotate(6deg)}
+.entete-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(40px,6vw,90px);align-items:center;text-align:center}
+.entete-c .hero-txt{justify-items:center}
+.entete-c .sur::after{content:"";width:44px;height:1px;background:var(--vert)}
+.cote{--l:clamp(150px,min(27vh,16vw),214px);margin:16px}
+.cote .rameau{height:74%;right:auto;left:-44%;transform:scaleX(-1) rotate(6deg)}
+.cote.droite .rameau{left:auto;right:-44%;transform:rotate(6deg)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+.hero-txt>*,.cadre,.medaillon{animation:monte .8s cubic-bezier(.2,.7,.3,1) backwards}
+.hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.cadre{animation-delay:.12s}.medaillon{animation-delay:.4s}
 
 /* sections */
 .bloc{padding:clamp(54px,10vh,108px) 0}
@@ -236,7 +268,6 @@ p{margin:0;text-wrap:pretty}.nw{white-space:nowrap}
 .carte span{display:block;padding:1.2rem 1rem 1.4rem;position:relative;background:var(--creme)}
 .carte strong{display:block;font:400 1.6rem/1.2 var(--serif);margin-bottom:.3rem}
 .final{text-align:center}.final .wrap{display:grid;justify-items:center;gap:1.5rem}
-.haut{padding-bottom:0}.haut+.form{padding-top:clamp(36px,6vh,60px)}.haut .wrap{display:grid;justify-items:center;gap:1rem}
 
 /* formulaire */
 .form-g{max-width:860px}
@@ -276,28 +307,32 @@ p{margin:0;text-wrap:pretty}.nw{white-space:nowrap}
 .sk-intro{margin-bottom:.4rem}.sk-card{padding:16px 30px}.sk-f textarea{height:56px;min-height:56px}.sk-form{gap:.2rem 1.2rem}
 .txt{gap:12px}.liste li{padding:.35rem 0}
 }
+@media(max-width:1350px){.cote .rameau{display:none}.compo:not(.cote){left:-12px}.compo:not(.cote) .rameau{height:72%;right:-32%}}
 @media(max-width:980px){
 :root{--h:84px}
 html{scroll-padding-top:100px}
-.site-header{position:sticky;top:0;background:var(--fond)}
+.site-header{position:sticky;top:0}
 .logo img{height:70px}.site-header .wrap{grid-template-columns:1fr auto}
 .burger{display:inline-flex}.reserver{min-height:48px;padding:.4rem 1.4rem;font-size:1.1rem}
-.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--fond);border-bottom:1px solid var(--filet);flex-direction:column;align-items:stretch;padding:8px 24px 18px}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--creme);border-bottom:1px solid var(--filet);flex-direction:column;align-items:stretch;padding:8px 24px 18px}
 .nav.open{display:flex}
 .nav .link{min-height:50px;font:400 1.3rem var(--serif)}.nav .link+.link{border-top:1px solid var(--filet)}.nav .link+.link::before{display:none}
-.hero,.duo,.duo.rev{gap:32px}.hero-img,.photo img{height:clamp(260px,34vh,330px)}
+.duo,.duo.rev{gap:32px}.entete-g{gap:72px 88px}.entete-c{gap:56px}.compo:not(.cote){--l:clamp(200px,27vw,262px)}.entete .sur::before,.entete .sur::after{width:22px}.entete .sur{letter-spacing:.04em;gap:.7rem}.compo:not(.cote) .rameau{height:64%;right:-24%}.entete-c{gap:44px}.cote{--l:clamp(120px,17vw,160px);margin:16px 16px}.cote .rameau{display:none}.photo img{height:clamp(260px,34vh,330px)}
 .filet{border:0;padding:0}
 .galerie img{height:clamp(100px,17vh,170px)}
 .branche{height:150px}.pied .wrap{gap:6px 28px;padding:20px 0 8px}.pied-logo img{height:130px}.pied ul{padding:0 0 0 28px;gap:.2rem}
 }
 @media(max-width:680px){
-.wrap,.hero{width:calc(100% - 40px)}
+.wrap{width:calc(100% - 40px)}
 h1{font-size:clamp(1.95rem,8.600vw,2.5rem)}h2{font-size:1.85rem}
 body{line-height:1.55}.lead{font-size:1.0625rem}
 .sur{letter-spacing:.04em}
 .bloc{padding:46px 0}
-.hero,.duo,.duo.rev{grid-template-columns:minmax(0,1fr);gap:26px}.duo.rev .photo{order:0}.hero{padding:34px 0 30px}.hero-txt{gap:18px}
-.hero-img{height:clamp(150px,27vh,250px)}.photo img{height:clamp(140px,25vh,230px)}
+.duo,.duo.rev{grid-template-columns:minmax(0,1fr);gap:26px}.duo.rev .photo{order:0}
+.entete{padding:30px 0 52px}.entete-g{grid-template-columns:minmax(0,1fr);gap:38px}.hero-txt{gap:15px}.entete h1{font-size:clamp(1.9rem,8.400vw,2.5rem)}
+.compo:not(.cote){--l:clamp(168px,26vh,226px);margin:14px 0 4px;left:2px}.compo:not(.cote) .rameau{height:72%;right:-28%}.entete .medaillon{width:46%}
+.entete-c{grid-template-columns:minmax(0,1fr)}.cote{display:none}
+.photo img{height:clamp(140px,25vh,230px)}
 .titre{gap:14px;margin-bottom:24px}
 .trio{grid-template-columns:1fr}
 .col{display:grid;grid-template-columns:54px 1fr;column-gap:16px;text-align:left;padding:16px 0;align-items:center}
@@ -313,10 +348,10 @@ body{line-height:1.55}.lead{font-size:1.0625rem}
 .pied .wrap{grid-template-columns:1fr;padding:14px 0 6px;gap:2px}.pied .pied-logo,.branche,.pied i{display:none}.pied ul{border:0;padding:0;gap:0}.pied li{line-height:1.35;gap:.7rem}.pied li .ic{width:20px;height:20px}.cop{text-align:left}
 }
 @media(max-width:680px) and (max-height:760px){
-.bloc{padding:36px 0}.txt{gap:11px}.photo img{height:130px}.txt .brin{display:none}.hero-img{height:25vh}
+.bloc{padding:36px 0}.txt{gap:11px}.photo img{height:130px}.txt .brin{display:none}.entete{padding:22px 0 42px}.hero-txt{gap:11px}.entete-g{gap:28px}
 }
 @media(max-width:389px){.pied li .ic{display:none}.pied .wrap{padding:8px 0 2px;gap:0}.cop{line-height:1.3}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 '''
 if __name__ == '__main__':
     for k in PAGES: open(os.path.join(D, k+'.html'), 'w', encoding='utf-8').write(page(k))
