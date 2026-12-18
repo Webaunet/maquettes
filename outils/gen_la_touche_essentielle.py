@@ -1,7 +1,7 @@
 # Maquette La Touche Essentielle : source unique HTML + CSS + JS. Usage : python3 gen_la_touche_essentielle.py [dossier de sortie]
 import os,sys,math
 OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','la-touche-essentielle')
-V='3'
+V='4'
 TEL='07 45 15 19 32';TELH='tel:+33745151932'
 INSTA='https://www.instagram.com/la.touche.essentielle/'
 PLAN='https://www.google.com/maps/search/?api=1&amp;query=19+rue+Anatole+France+34120+P%C3%A9zenas'
@@ -28,7 +28,7 @@ I_LIEU='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fi
 I_H='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6.300l3.500 2"/></g></svg>'
 I_T='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M21.500 16.800v2.900a2 2 0 0 1-2.200 2A18 18 0 0 1 2.300 4.700a2 2 0 0 1 2-2.200h2.900a2 2 0 0 1 2 1.700l.7 2.800-1.900 2a15 15 0 0 0 7 7l2-1.900 2.800.7a2 2 0 0 1 1.700 2z"/></svg>'
 
-NAV=[('boutique.html','Notre boutique'),('ateliers.html','Les ateliers'),('artisans.html','Nos artisans'),('infos.html','Infos')]
+NAV=[('index.html','Accueil'),('boutique.html','Notre boutique'),('ateliers.html','Les ateliers'),('artisans.html','Nos artisans'),('infos.html','Infos')]
 def btn(h,t):return f'<a class="btn" href="{h}">{t} {FL}</a>'
 def img(n,alt,w,h,lazy=True):return f'<img src="images/{n}.jpg" alt="{alt}" width="{w}" height="{h}"{" loading=lazy" if lazy else " fetchpriority=high"}>'
 def puces(*a,c=''):return f'<ul class="puces {c}">'+''.join(f'<li>{PUCE}<span>{x}</span></li>' for x in a)+'</ul>'
@@ -208,7 +208,7 @@ footer{background:var(--vert);color:var(--clair)}
 .hero:before{left:0}.hero .txt,.infos,.legal{padding-top:28px}
 .quatre{grid-template-columns:1fr 1fr}.puces.deux{grid-template-columns:1fr}.duo,.duo.inv,.atel,.infos,.ecrire{gap:2rem}
 .pied{grid-template-columns:auto 1fr;gap:1.6rem;padding-top:1.2rem}.plogo img{width:130px}.pied .coord{padding:0 0 0 1.6rem;gap:.35rem}.sign{display:none}.pied .coord svg{width:26px}.bande .branche{display:none}.script{font-size:1.75rem}.duo .txt,.hero .txt{min-width:0}}
-@media(min-width:701px) and (max-width:980px){.tete nav,.tete nav ul{flex-direction:row}.tete nav{justify-content:space-between}.tete nav li+li{border-top:0}.tete nav .btn{flex:none}}
+@media(min-width:701px) and (max-width:980px){.tete nav,.tete nav ul{flex-direction:row}.tete nav{justify-content:space-between;gap:.6rem;padding:1.1rem}.tete nav ul{justify-content:space-between}.tete nav li{width:auto}.tete nav li a{white-space:nowrap}.tete nav .btn{padding-inline:1.1rem}.tete nav li+li{border-top:0}.tete nav .btn{flex:none}}
 @media(max-width:700px){
 body{font-size:1.12rem}main{padding-bottom:3.2rem}main>section+section,main>.filet{margin-top:3.2rem}
 .hero,.hero.haut,.duo,.duo.inv,.duo.haut,.duo.carre,.duo.haut.inv,.duo.carre.inv,.atel,.infos,.ecrire{grid-template-columns:1fr}.hero{gap:1.4rem}.hero .ph{order:-1;margin-top:18px}.hero .ph img,.atel .ph img{aspect-ratio:1/1}.hero.haut .ph img{aspect-ratio:1/1}.hero .txt{padding-top:0;gap:1rem}.rameau{display:none}

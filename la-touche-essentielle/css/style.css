@@ -78,7 +78,7 @@ footer{background:var(--vert);color:var(--clair)}
 .hero:before{left:0}.hero .txt,.infos,.legal{padding-top:28px}
 .quatre{grid-template-columns:1fr 1fr}.puces.deux{grid-template-columns:1fr}.duo,.duo.inv,.atel,.infos,.ecrire{gap:2rem}
 .pied{grid-template-columns:auto 1fr;gap:1.6rem;padding-top:1.2rem}.plogo img{width:130px}.pied .coord{padding:0 0 0 1.6rem;gap:.35rem}.sign{display:none}.pied .coord svg{width:26px}.bande .branche{display:none}.script{font-size:1.75rem}.duo .txt,.hero .txt{min-width:0}}
-@media(min-width:701px) and (max-width:980px){.tete nav,.tete nav ul{flex-direction:row}.tete nav{justify-content:space-between}.tete nav li+li{border-top:0}.tete nav .btn{flex:none}}
+@media(min-width:701px) and (max-width:980px){.tete nav,.tete nav ul{flex-direction:row}.tete nav{justify-content:space-between;gap:.6rem;padding:1.1rem}.tete nav ul{justify-content:space-between}.tete nav li{width:auto}.tete nav li a{white-space:nowrap}.tete nav .btn{padding-inline:1.1rem}.tete nav li+li{border-top:0}.tete nav .btn{flex:none}}
 @media(max-width:700px){
 body{font-size:1.12rem}main{padding-bottom:3.2rem}main>section+section,main>.filet{margin-top:3.2rem}
 .hero,.hero.haut,.duo,.duo.inv,.duo.haut,.duo.carre,.duo.haut.inv,.duo.carre.inv,.atel,.infos,.ecrire{grid-template-columns:1fr}.hero{gap:1.4rem}.hero .ph{order:-1;margin-top:18px}.hero .ph img,.atel .ph img{aspect-ratio:1/1}.hero.haut .ph img{aspect-ratio:1/1}.hero .txt{padding-top:0;gap:1rem}.rameau{display:none}
