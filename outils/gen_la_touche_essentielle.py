@@ -1,7 +1,7 @@
 # Maquette La Touche Essentielle : source unique HTML + CSS + JS. Usage : python3 gen_la_touche_essentielle.py [dossier de sortie]
 import os,sys,math
 OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','la-touche-essentielle')
-V='1'
+V='2'
 TEL='07 45 15 19 32';TELH='tel:+33745151932'
 INSTA='https://www.instagram.com/la.touche.essentielle/'
 PLAN='https://www.google.com/maps/search/?api=1&amp;query=19+rue+Anatole+France+34120+P%C3%A9zenas'
@@ -28,7 +28,7 @@ I_LIEU='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fi
 I_H='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6.300l3.500 2"/></g></svg>'
 I_T='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M21.500 16.800v2.900a2 2 0 0 1-2.200 2A18 18 0 0 1 2.300 4.700a2 2 0 0 1 2-2.200h2.900a2 2 0 0 1 2 1.700l.7 2.800-1.900 2a15 15 0 0 0 7 7l2-1.900 2.800.7a2 2 0 0 1 1.700 2z"/></svg>'
 
-NAV=[('boutique.html','La boutique'),('ateliers.html','Les ateliers'),('artisans.html','Nos artisans'),('infos.html','Infos')]
+NAV=[('boutique.html','Notre boutique'),('ateliers.html','Les ateliers'),('artisans.html','Nos artisans'),('infos.html','Infos')]
 def btn(h,t):return f'<a class="btn" href="{h}">{t} {FL}</a>'
 def img(n,alt,w,h,lazy=True):return f'<img src="images/{n}.jpg" alt="{alt}" width="{w}" height="{h}"{" loading=lazy" if lazy else " fetchpriority=high"}>'
 def puces(*a,c=''):return f'<ul class="puces {c}">'+''.join(f'<li>{PUCE}<span>{x}</span></li>' for x in a)+'</ul>'
@@ -57,10 +57,10 @@ def page(f,title,desc,main):
 </main>
 <footer><div class="cadre pied"><a class="plogo" href="index.html" aria-label="La Touche Essentielle, accueil"><img src="images/logo-clair.png" alt="La Touche Essentielle" width="600" height="518" loading="lazy"></a>
 <ul class="coord"><li>{I_LIEU}<span>19 rue Anatole France<br>34120 Pézenas</span></li>
-<li>{I_H}<span>Du mardi au samedi, 10h – 19h<br>Lun. 14h30 – 18h, dim. 11h – 17h</span></li>
+<li>{I_H}<span><span class="nb">Mar. au sam. 10h – 19h</span><br><span class="nb">Lun. 14h30 – 18h</span><span class="sep">, </span><span class="nb">dim. 11h – 17h</span></span></li>
 <li>{I_T}<a href="{TELH}">{TEL}</a></li></ul>
 <div class="sign">{BRANCHE("")}<p class="script">Fait main<br>&amp; ancrage local</p></div></div>
-<p class="cadre bas"><a href="mentions-legales.html">Mentions légales</a><span>Maquette de site, non contractuelle</span></p></footer>
+<p class="cadre bas"><a href="mentions-legales.html">Mentions légales</a><span>Maquette non contractuelle</span></p></footer>
 <script src="js/main.js?v={V}" defer></script></body></html>'''
     open(os.path.join(OUT,f),'w',encoding='utf8').write(html)
 
@@ -70,39 +70,37 @@ AFF='Affiche des ateliers créatifs, fleurs séchées et objets en bois dans la 
 
 for x in('css','js'):os.makedirs(os.path.join(OUT,x),exist_ok=True)
 
-page('index.html','La Touche Essentielle, boutique de créateurs et ateliers à Pézenas','Concept store artisanal au cœur de Pézenas : décoration, cosmétiques naturels, accessoires, univers enfant et ateliers créatifs.',
-hero('La Touche Essentielle, une boutique de créateurs au cœur de Pézenas','Un concept store chaleureux où se mêlent artisanat local, créations uniques et ateliers à partager.',btn('boutique.html','Découvrir la boutique'),'vitrine',VIT,1080,1000)
-+duo('etageres','Céramiques claires et créations sur les étagères en bois de la vitrine',1000,768,f'''{RAMEAU}<h2>Notre univers</h2>
-<p><strong>La Touche Essentielle</strong> réunit des <strong>créateurs locaux</strong> et un atelier participatif : objets en grès et en bois, fleurs séchées, bougies, cosmétiques naturels, accessoires textiles, zéro déchet et cadeaux pour enfants.</p>
+page('index.html','La Touche Essentielle, boutique de créateurs et ateliers à Pézenas','Concept store artisanal au cœur de Pézenas : une boutique de créateurs locaux et un atelier participatif réunis dans un même lieu.',
+hero('La Touche Essentielle, une boutique de créateurs au cœur de Pézenas','Un concept store chaleureux où se mêlent artisanat local, créations uniques et ateliers à partager.',btn('boutique.html','Découvrir notre boutique'),'vitrine',VIT,1080,1000)
++duo('etageres','Étagères en bois clair de la boutique, vues à travers la vitrine',1000,768,f'''{RAMEAU}<h2>Notre concept</h2>
+<p><strong>La Touche Essentielle</strong> réunit dans un même espace une <strong>boutique de créateurs locaux</strong> et un <strong>atelier participatif</strong>. On y vient pour flâner, offrir, apprendre un savoir-faire ou simplement échanger.</p>
 <p class="script">Du fait-main, du local,<br>et beaucoup d’inspiration !</p>{BRANCHE("deco")}''','univers')
-+'<section>'+titre('Nos collections')+'<ul class="cartes">'
-+carte('boutique.html#decoration','decoration','Vases et tasses en céramique claire','Décoration','Grès, bois et fleurs séchées')
-+carte('boutique.html#bien-etre','bien-etre','Savon, sachet parfumé et flacon sur une étagère','Bien-être','Bougies et cosmétiques naturels')
-+carte('boutique.html#accessoires','accessoires','Pochette brodée et trousse violette','Accessoires','Textiles et zéro déchet')
-+carte('boutique.html#enfant','enfant','Ours en peluche et créations textiles','Univers enfant','Cadeaux et puériculture')+'</ul></section>\n'
++'<section>'+titre('Un lieu à vivre')+'<ul class="cartes">'
++carte('boutique.html','rayonnages','Étagères en bois de la boutique vues depuis la rue','Notre boutique','Un lieu dédié aux créateurs')
++carte('ateliers.html','affiche','Affiche des ateliers créatifs dans la vitrine','Les ateliers','Apprendre en petit comité')
++carte('artisans.html','fleurs','Créations suspendues dans la vitrine','Nos artisans','Du fait-main et du local')
++carte('boutique.html#services','carte-cadeau','Carte cadeau de La Touche Essentielle','Offrir','Cartes cadeaux et fidélité')+'</ul></section>\n'
 +'<section>'+titre('Ateliers &amp; Créations')+'<div class="atel"><div><p class="chapo">Partagez, créez, apprenez… avec nos ateliers créatifs !</p>'
-+puces('Création de bougies','Punch needle et crochet','Art floral et terrariums','Couture, broderie et tissage')+btn('ateliers.html','Voir les ateliers')+'</div><div class="ph">'+img('ateliers',AFF,1100,658)+'</div></div></section>')
++puces('Pour petits et grands, dès 10 ans selon les sessions','Animés par Julie et des artisans partenaires','Privatisables pour vos événements')+btn('ateliers.html','Voir les ateliers')+'</div><div class="ph">'+img('ateliers',AFF,1100,658)+'</div></div></section>')
 
-page('boutique.html','La boutique | La Touche Essentielle, Pézenas','Décoration, art floral, bougies, cosmétiques naturels, accessoires textiles, univers enfant et zéro déchet à Pézenas.',
-hero('La boutique, des pièces uniques faites à la main','Chaque création est choisie pour son ancrage local, son esthétique soignée ou son approche écologique.',btn('infos.html','Venir à la boutique'),'etageres','Céramiques claires et créations sur les étagères en bois',1000,768)
-+titre('Nos collections')
-+duo('decoration','Vases et tasses en céramique claire',800,640,'<h2>Décoration et art floral</h2><p>Des objets faits main pour réchauffer la maison et des compositions végétales à poser ou à suspendre.</p>'+puces('Couronnes de fleurs séchées','Suspensions en macramé','Objets en bois ou en grès','Tissages muraux','Terrariums sous verre',c='deux'),'','decoration')
-+duo('bien-etre','Savon, sachet parfumé et flacon sur une étagère',560,419,'<h2>Senteurs et cosmétiques naturels</h2><p>Avec notamment des produits de La Cigalière, dont le lavandin est cultivé en garrigue à Aumes.</p>'+puces('Bougies artisanales','Bougies d’intentions','Savons saponifiés à froid','Huiles essentielles','Eaux florales','Sachets parfumés',c='deux'),'inv','bien-etre')
-+duo('accessoires','Pochette brodée et trousse violette',560,448,'<h2>Accessoires et zéro déchet</h2><p>Des pièces à porter et des alternatives durables, avec une sélection ponctuelle de matériel d’occasion.</p>'+puces('Foulards et chapeaux','Pochettes et chouchous','Bijoux','Lingettes lavables','Bouillottes sèches','Accessoires réutilisables',c='deux'),'','accessoires')
-+duo('enfant','Ours en peluche et créations textiles sur une étagère',580,376,'<h2>Univers enfant</h2><p>Des créations dédiées aux enfants et à la puériculture, à offrir pour une naissance, un anniversaire ou sans raison.</p><p class="script">Un cadeau fait main,<br>ça ne s’oublie pas.</p>','inv','enfant')
-+'<section>'+titre('Les petits plus')+blocs('trois',[('Carte cadeau','Pour laisser choisir une création de la boutique.'),('Programme de fidélité','Renseignez-vous lors de votre passage en boutique.'),('Point relais colis','Le magasin fait aussi office de point relais.')])+'</section>')
+page('boutique.html','Notre boutique | La Touche Essentielle, Pézenas','Un concept store artisanal à Pézenas : bois clair, créateurs locaux, sélection renouvelée et démarche durable.',
+hero('Notre boutique, un lieu chaleureux dédié au fait-main','Au cœur du centre historique de Pézenas, une adresse où l’on prend le temps de regarder, de toucher et de choisir.',btn('infos.html','Nous rendre visite'),'etageres','Étagères en bois clair de la boutique, vues à travers la vitrine',1000,768)
++duo('rayonnages','Étagères en bois de la boutique vues depuis la rue',1000,560,f'''{RAMEAU}<h2>L’esprit du lieu</h2><p>Bois clair, étagères compartimentées, portants en matériaux naturels : l’aménagement laisse toute la place au travail de la main.</p><p class="script">Le rendez-vous des créations<br>réalisées avec passion</p>''')
++duo('fleurs','Fleurs en papier et créations suspendues dans la vitrine',900,538,'<h2>Une sélection qui se renouvelle</h2><p>Décoration, accessoires, cosmétiques naturels, univers enfant : les créations changent régulièrement, au fil des rencontres avec les artisans. Chaque visite réserve ses découvertes.</p>'+btn('artisans.html','Découvrir nos artisans'),'inv')
++'<section>'+titre('Ce qui nous tient à cœur')+blocs('trois',[('Des pièces uniques','Fabriquées à la main et choisies pour leur esthétique soignée.'),('Des créateurs d’ici','Une sélection tournée vers l’artisanat local.'),('Une démarche durable','Une place faite au zéro déchet et à la seconde main choisie.')])+'</section>\n'
++'<section id="services">'+titre('Les petits plus')+blocs('trois',[('Carte cadeau','Pour laisser le plaisir de choisir.'),('Programme de fidélité','Renseignez-vous lors de votre passage en boutique.'),('Point relais colis','La boutique fait aussi office de point relais.')])+'</section>')
 
 page('ateliers.html','Les ateliers créatifs | La Touche Essentielle, Pézenas','Punch needle, couture, macramé, crochet, bougies, art floral, poterie : ateliers créatifs en petit comité à Pézenas.',
-hero('Les ateliers créatifs, pour apprendre en petit comité','Un espace dédié, animé par Julie et des artisans partenaires, où petits et grands s’initient aux savoir-faire manuels.',btn('infos.html#message','Réserver un atelier'),'crochet','Abeille au crochet, pochettes et trousses sur les étagères',840,600)
+hero('Les ateliers créatifs, pour apprendre en petit comité','Un espace dédié, animé par Julie et des artisans partenaires, où petits et grands s’initient aux savoir-faire manuels.',btn('infos.html#message','Réserver un atelier'),'ateliers-haut',AFF,1060,868)
 +'<section>'+titre('Les techniques proposées')+blocs('quatre',[('Fil et aiguille','Punch needle, couture, broderie sur tote-bag'),('Nœuds et mailles','Macramé, crochet et tissage mural'),('Fleurs et végétal','Art floral et composition de terrariums'),('Autres matières','Création de bougies, poterie, maquillage')],PUCE)+'</section>\n'
-+duo('ateliers',AFF,1100,658,'<h2>Comment ça se passe</h2>'+puces('Un calendrier mensuel des séances, en ligne','Dès 10 ans selon les sessions','Jusqu’à 6 participants pour les ateliers textiles','Autour de 35 à 45 € par personne selon la thématique')+'<p class="script">Une technique, une création,<br>un moment à partager.</p>')
++duo('crochet','Créations au crochet et textiles sur les étagères',840,600,'<h2>Comment ça se passe</h2>'+puces('Un calendrier mensuel des séances, en ligne','Dès 10 ans selon les sessions','Jusqu’à 6 participants pour les ateliers textiles','Autour de 35 à 45 € par personne selon la thématique')+'<p class="script">Une technique, une création,<br>un moment à partager.</p>')
 +'<section>'+titre('Privatiser un atelier')+blocs('trois',[('En famille','Anniversaire ou baby shower, autour d’une technique choisie ensemble.'),('Entre amis','Un EVJF créatif, pour garder un souvenir fait de ses mains.'),('Entre collègues','Team building ou afterwork, à la demande.')])+'</section>\n'
 +f'<section class="bande">{BRANCHE("g")}<div><h2>Envie de participer ?</h2><p>Réservation sur la plateforme SimplyBook de la boutique, par téléphone ou sur Instagram.</p><p class="actions"><a class="btn" href="{TELH}">Appeler le {TEL}</a><a class="btn clair" href="{INSTA}" target="_blank" rel="noopener">Instagram</a></p></div>{BRANCHE("d")}</section>')
 
 page('artisans.html','Nos artisans | La Touche Essentielle, Pézenas','Créateurs locaux, fait-main et démarche durable : la sélection de La Touche Essentielle, boutique de créateurs à Pézenas.',
-hero('Nos artisans, le <span class="nb">rendez-vous</span> des créations réalisées avec passion','La boutique ouvre ses étagères aux créateurs locaux, au cœur de Pézenas, labellisée Ville et Métiers d’Art.',btn('boutique.html','Voir leurs créations'),'fleurs','Fleurs en papier et créations suspendues dans la vitrine',900,538)
-+'<section>'+titre('Ce qui guide notre choix')+blocs('trois',[('Fait main','Des pièces uniques, en bois, en grès, en textile ou en fleurs séchées.'),('Ancrage local','Des créateurs d’ici, et des artisans partenaires qui animent les ateliers.'),('Démarche durable','Du zéro déchet et une seconde main choisie.')])+'</section>\n'
-+duo('bien-etre','Savon, sachet parfumé et flacon sur une étagère',560,419,f'{RAMEAU}<h2>La Cigalière, à Aumes</h2><p>Ce producteur local cultive son lavandin en garrigue. Ses produits sont à retrouver dans le rayon senteurs et cosmétiques naturels.</p>'+btn('boutique.html#bien-etre','Voir le rayon'))
+hero('Nos artisans, le <span class="nb">rendez-vous</span> des créations réalisées avec passion','La boutique ouvre ses étagères aux créateurs locaux, au cœur de Pézenas, labellisée Ville et Métiers d’Art.',btn('boutique.html','Découvrir notre boutique'),'fleurs','Fleurs en papier et créations suspendues dans la vitrine',900,538)
++'<section>'+titre('Ce qui guide notre choix')+blocs('trois',[('Fait main','Des pièces uniques, nées d’un savoir-faire et d’un geste.'),('Ancrage local','Des créateurs d’ici, et des artisans partenaires qui animent les ateliers.'),('Démarche durable','Du zéro déchet et une seconde main choisie.')])+'</section>\n'
++duo('etageres','Créations exposées sur les étagères de la vitrine',1000,768,f'{RAMEAU}<h2>Des rencontres avant tout</h2><p>La boutique fait le lien entre des artisans locaux et celles et ceux qui aiment les objets porteurs d’histoire. Les créateurs présents et leurs pièces évoluent au fil des saisons.</p>'+btn('boutique.html','Découvrir notre boutique'))
 +duo('vitrine',VIT,1080,1000,'<h2>Julie et l’atelier</h2><p>Dans l’espace dédié de la boutique, Julie anime l’atelier participatif avec des artisans partenaires, pour transmettre le goût du fait-main.</p>'+btn('ateliers.html','Voir les ateliers'),'inv'))
 
 page('infos.html','Infos pratiques et contact | La Touche Essentielle, Pézenas',f'Adresse, horaires et réservation : La Touche Essentielle, 19 rue Anatole France à Pézenas, {TEL}.',
@@ -110,7 +108,7 @@ f'''<section class="infos"><div><h1>Nous rendre visite au centre de Pézenas</h1
 <ul class="coord"><li>{I_LIEU}<span>19 rue Anatole France<br>34120 Pézenas</span></li><li>{I_T}<a href="{TELH}">{TEL}</a></li></ul>
 <p class="actions"><a class="btn" href="{PLAN}" target="_blank" rel="noopener">Voir le plan {FL}</a><a class="btn clair" href="{INSTA}" target="_blank" rel="noopener">Instagram</a></p>{RAMEAU}</div>
 <div class="carton"><h2>Horaires habituels</h2><dl><div><dt>Lundi</dt><dd>14h30 – 18h</dd></div><div><dt>Mardi au samedi</dt><dd>10h – 19h</dd></div><div><dt>Dimanche</dt><dd>11h – 17h</dd></div></dl>
-<p>Ouvertures élargies pendant les fêtes, fermeture les 25 décembre et 1<sup>er</sup> janvier. Les horaires peuvent évoluer selon la saison.</p></div></section>
+<p>Ouvertures élargies pendant les fêtes, fermeture les 25 décembre et 1er janvier. Les horaires peuvent évoluer selon la saison.</p></div></section>
 <section id="message">{titre('Nous écrire')}<div class="ecrire"><form novalidate data-sms="+33745151932">
 <p><label for="nom">Nom *</label><input id="nom" name="nom" autocomplete="name" required><span class="err" id="e-nom"></span></p>
 <p><label for="tel">Téléphone *</label><input id="tel" name="tel" type="tel" autocomplete="tel" required><span class="err" id="e-tel"></span></p>
@@ -154,7 +152,7 @@ h1{font-size:clamp(2rem,3.7vw,3rem)}h2{font-size:clamp(1.75rem,2.9vw,2.4rem)}h3{
 .tete nav li{display:flex;align-items:center}.tete nav li a{display:flex;align-items:center;min-height:44px;color:var(--brun);text-decoration:none;padding:0 .2rem;min-width:48px;justify-content:center}
 .tete nav li+li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brun);margin:0 1.1rem}
 .tete nav li a:hover,.tete nav li a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
-.burger{display:none}
+.burger{display:none}.sep{margin-right:.25em}
 /* sections */
 main{padding-bottom:5rem}main>section+section,main>.filet{margin-top:5rem}main>.filet+section{margin-top:2.6rem}
 .hero{position:relative;display:grid;grid-template-columns:45fr 55fr;gap:2rem;align-items:center}
@@ -180,7 +178,7 @@ main{padding-bottom:5rem}main>section+section,main>.filet{margin-top:5rem}main>.
 /* infos */
 .infos{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;padding-top:130px}.infos>div:first-child{display:grid;gap:1.4rem;justify-items:start}
 .coord{display:grid;gap:1.1rem}.coord li{display:flex;gap:1.1rem;align-items:center;line-height:1.35}.coord svg{width:38px;flex:none}.coord a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.coord a:hover{text-decoration:underline}.infos .coord svg{color:var(--brun)}
-.carton{background:var(--carte);border-radius:var(--r);padding:2.4rem;display:grid;gap:1.3rem}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--filet)}dd{margin:0;font-weight:700}sup{line-height:0;font-size:1rem}
+.carton{background:var(--carte);border-radius:var(--r);padding:2.4rem;display:grid;gap:1.3rem}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--filet)}dd{margin:0;font-weight:700}
 .ecrire{display:grid;grid-template-columns:64fr 36fr;gap:3rem;margin-top:2.2rem;align-items:start}.plus{display:grid;gap:1.2rem}
 form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.3rem}form>p{display:grid;gap:.35rem;align-content:start}.large{grid-column:1/-1}form .btn{justify-self:start}
 input,select,textarea{width:100%;min-height:48px;border:1px solid #a58a6b;border-radius:12px;background:#fff;color:var(--texte);font:400 1.15rem/1.4 Aleg,sans-serif;padding:.6rem .9rem}textarea{resize:vertical}
@@ -190,24 +188,27 @@ input,select,textarea{width:100%;min-height:48px;border:1px solid #a58a6b;border
 footer{background:var(--vert);color:var(--clair)}
 .pied{display:grid;grid-template-columns:auto 1fr auto;gap:3.4rem;align-items:center;padding-top:2rem}.plogo img{width:232px}
 .pied .coord{border-left:1px solid #f7e8d688;padding:.6rem 0 .6rem 3.4rem}.sign{display:grid;justify-items:end;gap:.4rem}.sign .branche{width:92px;color:var(--clair)}.sign .script{color:var(--clair);text-align:center}
-.bas{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;font-size:1rem}.bas a{display:inline-flex;align-items:center;min-height:44px}
+.bas{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;font-size:1rem}.bas a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:1300px){.deco{display:none}}
+@media(max-width:1160px){.hero .ph,.duo .ph,.duo.inv .ph,.atel .ph{height:auto}.ph img{height:auto}}
 @media(min-width:981px) and (max-width:1160px){.tete nav{gap:1.2rem}.tete nav li+li:before{margin:0 .6rem}.logo{width:200px}.pied{gap:2rem}.pied .coord{padding-left:2rem}}
 @media(max-width:980px){
-.tete{height:104px;justify-content:space-between}.logo{position:static;width:104px}
-.burger{display:grid;gap:6px;place-content:center;width:48px;height:48px;border:1px solid var(--filet);border-radius:50%;background:var(--carte);cursor:pointer}.burger span{width:20px;height:2px;background:var(--brun)}
+.tete{height:120px;justify-content:space-between}.logo{position:static;width:126px}
+.burger{display:grid;gap:6px;place-content:center;width:48px;height:48px;border:1px solid var(--filet);border-radius:50%;background:var(--carte);cursor:pointer}.burger span{width:20px;height:2px;background:var(--brun);transition:transform .2s}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .tete nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:1rem;background:#fff;border:1px solid var(--filet);border-radius:var(--r);padding:1.2rem;box-shadow:0 18px 40px #6a3e1d2e}.tete nav.ouvert{display:flex}.tete nav ul{flex-direction:column;width:100%}.tete nav li{width:100%;justify-content:center}.tete nav li+li{border-top:1px solid var(--carte)}.tete nav li+li:before{display:none}.tete nav li a{width:100%;justify-content:center;min-height:48px}
 .hero:before{left:0}.hero .txt,.infos,.legal{padding-top:28px}
 .cartes,.quatre{grid-template-columns:1fr 1fr}.puces.deux{grid-template-columns:1fr}.duo,.duo.inv,.atel,.infos,.ecrire{gap:2rem}
-.pied{grid-template-columns:auto 1fr;gap:1.6rem;padding-top:1.2rem}.plogo img{width:130px}.pied .coord{padding:0 0 0 1.6rem;gap:.35rem}.sign{display:none}.pied .coord svg{width:26px}.bande .branche{display:none}}
+.pied{grid-template-columns:auto 1fr;gap:1.6rem;padding-top:1.2rem}.plogo img{width:130px}.pied .coord{padding:0 0 0 1.6rem;gap:.35rem}.sign{display:none}.pied .coord svg{width:26px}.bande .branche{display:none}.script{font-size:1.75rem}.duo .txt,.hero .txt{min-width:0}}
+@media(min-width:701px) and (max-width:980px){.tete nav,.tete nav ul{flex-direction:row}.tete nav{justify-content:space-between}.tete nav li+li{border-top:0}.tete nav .btn{flex:none}}
+@media(min-width:821px) and (max-width:980px){.cartes{grid-template-columns:repeat(4,1fr);gap:.9rem}.leg strong{font-size:1.3rem}.leg span{font-size:1rem}}
 @media(max-width:700px){
 body{font-size:1.12rem}main{padding-bottom:3.2rem}main>section+section,main>.filet{margin-top:3.2rem}
-.hero,.duo,.duo.inv,.atel,.infos,.ecrire{grid-template-columns:1fr}.hero{gap:1.4rem}.hero .ph{order:-1;height:250px;margin-top:18px}.hero .txt{padding-top:0;gap:1rem}.rameau{display:none}
-.duo{gap:1.3rem}.duo .ph,.duo.inv .ph{order:0;height:220px}.atel .ph{height:210px}.duo .txt{gap:.9rem}.puces,.puces.deux{gap:.45rem}
+.hero,.duo,.duo.inv,.atel,.infos,.ecrire{grid-template-columns:1fr}.hero{gap:1.4rem}.hero .ph{order:-1;height:clamp(230px,62vw,400px);margin-top:18px}.hero .ph img{height:100%}.hero .txt{padding-top:0;gap:1rem}.rameau{display:none}
+.duo{gap:1.3rem}.duo .ph,.duo.inv .ph{order:0}.duo .txt{gap:.9rem}.puces,.puces.deux{gap:.45rem}
 .cartes{gap:.8rem;margin-top:1.4rem}.leg{padding:.7rem .4rem .9rem}.leg strong{font-size:1.25rem}.leg span{font-size:1rem}
 .trois,.quatre,.atel,.ecrire{margin-top:1.4rem}.trois{grid-template-columns:1fr;gap:.8rem}.trois li,.quatre li{padding:1rem}.quatre{gap:.8rem}.quatre h3{font-size:1.2rem}.chapo{font-size:1.45rem}.script{font-size:1.75rem}
-.filet{gap:.8rem}.carton{padding:1.4rem}form{grid-template-columns:1fr}.bande{padding:1.8rem 1.2rem}
-.pied{gap:.9rem;padding-top:.2rem}.plogo img{width:88px}.pied .coord{padding-left:.9rem;gap:.1rem;font-size:1rem}.pied .coord li{gap:.6rem;line-height:1.2}.pied .coord svg{width:20px}.bas{padding:0}}
+.filet{gap:.8rem;font-size:1.55rem}.filet:before,.filet:after{min-width:18px}.sep{display:block;height:0;overflow:hidden}.carton{padding:1.4rem}form{grid-template-columns:1fr}.bande{padding:1.8rem 1.2rem}
+.pied{gap:.9rem;padding-top:.4rem}.plogo img{width:88px}.pied .coord{padding-left:.9rem;gap:.1rem;font-size:1rem}.bas{font-size:1rem}.pied .coord li{gap:.6rem;line-height:1.2}.pied .coord svg{width:20px}.bas{padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 '''
 JS=r'''(function(){
