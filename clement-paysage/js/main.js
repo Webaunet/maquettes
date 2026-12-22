@@ -45,7 +45,7 @@
     Object.keys(rules).forEach(function (n) { if (!check(n) && !first) first = form.elements[n]; });
     if (first) { first.focus(); return; }
     var f = form.elements;
-    var txt = 'Demande de contact pour Clément Paysage\nNom : ' + f.nom.value.trim() + '\nTéléphone : ' + f.tel.value.trim() + '\nCommune : ' + f.commune.value.trim() + '\nBesoin : ' + f.besoin.value;
+    var txt = 'Demande de contact pour Clement Paysage\nNom : ' + f.nom.value.trim() + '\nTéléphone : ' + f.tel.value.trim() + '\nCommune : ' + f.commune.value.trim() + '\nBesoin : ' + f.besoin.value;
     if (f.message.value.trim()) txt += '\nMessage : ' + f.message.value.trim();
     out.value = txt;
     document.getElementById('btn-sms').href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(txt);
