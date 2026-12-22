@@ -135,13 +135,19 @@ function smtpSend(array $c, string $data): bool {
     return $ok;
 }
 
-$data = buildMessage($cfg, $subject, $body, $html, $mailOk ? $mail : '');
-if (!empty($cfg['smtp_host']) && !empty($cfg['smtp_pass'])) {
-    $sent = smtpSend($cfg, $data);
-} else {
+function sendOne(array $c, string $subject, string $body, string $html, string $replyTo): bool {
+    $data = buildMessage($c, $subject, $body, $html, $replyTo);
+    if (!empty($c['smtp_host']) && !empty($c['smtp_pass'])) return smtpSend($c, $data);
     [$headers, $raw] = explode("\r\n\r\n", $data, 2);
     $headers = preg_replace('/^(To|Subject): .*\r\n/m', '', $headers);
-    $sent = mail($cfg['to'], encHeader($subject), $raw, $headers, '-f' . $cfg['from']);
+    return mail($c['to'], encHeader($subject), $raw, $headers, '-f' . $c['from']);
+}
+// Envoi principal, puis copie séparée (si 'copie' est renseignée) : l'échec de la copie ne bloque pas.
+$sent = sendOne($cfg, $subject, $body, $html, $mailOk ? $mail : '');
+$copie = trim((string)($cfg['copie'] ?? ''));
+if ($sent && $copie !== '' && filter_var($copie, FILTER_VALIDATE_EMAIL) && strcasecmp($copie, $cfg['to']) !== 0) {
+    $c2 = $cfg; $c2['to'] = $copie;
+    @sendOne($c2, $subject, $body, $html, $mailOk ? $mail : '');
 }
 if ($sent) { $hits[] = $now; @file_put_contents($rlFile, json_encode($hits), LOCK_EX); }
 finish($sent, $sent ? 200 : 502, $wantsJson);
@@ -151,8 +157,9 @@ CONFIG_SAMPLE = r'''<?php
 // Copier ce fichier en « contact-config.php » SUR L'HÉBERGEMENT et le compléter.
 // Ne jamais l'envoyer par e-mail ni le publier (il contient un mot de passe).
 return [
-    'to'          => 'webaunet@gmail.com',   // PHASE DE TEST. À la mise en ligne : 'info@msi-prs.fr'
-    'from'        => 'contact@webaunet.com', // adresse e-mail OVH qui envoie (doit être la même que smtp_user)
+    'to'          => 'info@msi-prs.fr',      // destinataire principal (MSI)
+    'copie'       => 'webaunet@gmail.com',   // copie séparée pour Web au Net ('' pour la supprimer)
+    'from'       => 'contact@webaunet.com', // adresse e-mail OVH qui envoie (doit être la même que smtp_user)
     'from_name'   => 'Site MSI',
     'smtp_host'   => 'ssl0.ovh.net',         // serveur d'envoi OVH (SSL)
     'smtp_port'   => 465,
