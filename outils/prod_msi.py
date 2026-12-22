@@ -62,8 +62,38 @@ $body = "Nouvelle demande de devis depuis le site MSI\n\n"
     . "\nTrajet / besoin : $besoin\n\nMessage :\n" . ($msg ?: '-') . "\n\n-- \nEnvoyé le " . date('d/m/Y H:i') . " depuis " . ($_SERVER['HTTP_HOST'] ?? '');
 $subject = 'Demande de devis - ' . $nom;
 
+$e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$telHref = preg_replace('/[^\d+]/', '', $tel);
+$site = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? '');
+$when = date('d/m/Y') . ' à ' . date('H:i');
+$cell = 'padding:9px 0;border-bottom:1px solid #D5E0EF';
+$link = 'color:#1A56C7;text-decoration:none';
+$row = fn(string $k, string $v): string => '<tr><td style="' . $cell . ';color:#4A5B73;width:120px">' . $k . '</td><td style="' . $cell . '">' . $v . '</td></tr>';
+$rows = $row('Nom', '<strong>' . $e($nom) . '</strong>')
+    . ($soc !== '' ? $row('Société', $e($soc)) : '')
+    . ($tel !== '' ? $row('Téléphone', '<a href="tel:' . $e($telHref) . '" style="' . $link . '">' . $e($tel) . '</a>') : '')
+    . ($mail !== '' ? $row('E-mail', '<a href="mailto:' . $e($mail) . '" style="' . $link . '">' . $e($mail) . '</a>') : '');
+$btn = 'display:inline-block;text-decoration:none;font-weight:bold;font-size:15px;border-radius:999px;margin:0 8px 8px 0;';
+$btns = ($mail !== '' ? '<a href="mailto:' . $e($mail) . '?subject=' . rawurlencode('Votre demande de devis MSI') . '" style="' . $btn . 'background:#1A56C7;color:#ffffff;padding:12px 22px">Répondre par e-mail</a>' : '')
+    . ($tel !== '' ? '<a href="tel:' . $e($telHref) . '" style="' . $btn . 'background:#ffffff;color:#1A56C7;border:1px solid #1A56C7;padding:11px 21px">Appeler</a>' : '');
+$lbl = 'font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#4A5B73;font-weight:bold';
+$html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demande de devis</title></head>'
+    . '<body style="margin:0;padding:0;background:#EEF4FC;font-family:Arial,Helvetica,sans-serif;color:#14233B">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF4FC;padding:24px 12px"><tr><td align="center">'
+    . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #D5E0EF">'
+    . '<tr><td style="background:#0B2A55;padding:22px 28px"><div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#8DB8FF;font-weight:bold">Site MSI · msi-prs.fr</div>'
+    . '<div style="font-size:22px;color:#ffffff;font-weight:bold;margin-top:6px">Nouvelle demande de devis</div></td></tr>'
+    . '<tr><td style="height:4px;background:#1A56C7;line-height:4px;font-size:0">&nbsp;</td></tr>'
+    . '<tr><td style="padding:24px 28px 8px"><div style="' . $lbl . '">Trajet ou besoin</div><div style="font-size:19px;font-weight:bold;color:#0B2A55;margin-top:6px">' . $e($besoin) . '</div></td></tr>'
+    . '<tr><td style="padding:12px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px">' . $rows . '</table></td></tr>'
+    . ($msg !== '' ? '<tr><td style="padding:12px 28px 4px"><div style="' . $lbl . '">Message</div><div style="margin-top:8px;background:#EEF4FC;border-left:4px solid #1A56C7;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.5">' . nl2br($e($msg)) . '</div></td></tr>' : '')
+    . ($btns !== '' ? '<tr><td style="padding:22px 28px 26px">' . $btns . '</td></tr>' : '')
+    . '<tr><td style="background:#F6F9FD;border-top:1px solid #D5E0EF;padding:14px 28px;font-size:12px;color:#4A5B73">Reçu le ' . $when . ' via le formulaire de ' . $e($site) . '. '
+    . ($mail !== '' ? 'Vous pouvez répondre directement à ce mail : la réponse ira au client.' : 'Le client n\'a pas laissé d\'e-mail : rappelez-le au numéro indiqué.')
+    . '</td></tr></table></td></tr></table></body></html>';
+
 function encHeader(string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; }
-function buildMessage(array $cfg, string $subject, string $body, string $replyTo): string {
+function buildMessage(array $cfg, string $subject, string $body, string $html, string $replyTo): string {
     $host = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
     $h = [
         'Date: ' . date(DATE_RFC2822),
@@ -72,11 +102,12 @@ function buildMessage(array $cfg, string $subject, string $body, string $replyTo
         'Subject: ' . encHeader($subject),
         'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $host . '>',
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
     ];
+    $b = 'msi-' . bin2hex(random_bytes(12));
+    $h[] = 'Content-Type: multipart/alternative; boundary="' . $b . '"';
     if ($replyTo !== '') $h[] = 'Reply-To: <' . $replyTo . '>';
-    return implode("\r\n", $h) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
+    $part = fn(string $type, string $s): string => '--' . $b . "\r\nContent-Type: " . $type . "; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . rtrim(chunk_split(base64_encode($s), 76, "\r\n")) . "\r\n";
+    return implode("\r\n", $h) . "\r\n\r\n" . $part('text/plain', $body) . $part('text/html', $html) . '--' . $b . '--';
 }
 
 function smtpSend(array $c, string $data): bool {
@@ -104,7 +135,7 @@ function smtpSend(array $c, string $data): bool {
     return $ok;
 }
 
-$data = buildMessage($cfg, $subject, $body, $mailOk ? $mail : '');
+$data = buildMessage($cfg, $subject, $body, $html, $mailOk ? $mail : '');
 if (!empty($cfg['smtp_host']) && !empty($cfg['smtp_pass'])) {
     $sent = smtpSend($cfg, $data);
 } else {
