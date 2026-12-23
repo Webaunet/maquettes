@@ -97,7 +97,7 @@ $html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="
     . '<body style="margin:0;padding:0;background:#EEF4FC;font-family:Arial,Helvetica,sans-serif;color:#14233B">'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF4FC;padding:24px 12px"><tr><td align="center">'
     . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #D5E0EF">'
-    . '<tr><td style="background:#0B2A55;padding:22px 28px"><div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#8DB8FF;font-weight:bold">Site MSI · msi-prs.fr</div>'
+    . '<tr><td style="background:#0B2A55;padding:22px 28px"><div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#8DB8FF;font-weight:bold">Site MSI · <a href="https://www.msi-prs.fr" style="color:#8DB8FF;text-decoration:none">msi-prs.fr</a></div>'
     . '<div style="font-size:22px;color:#ffffff;font-weight:bold;margin-top:6px">Nouvelle demande de devis</div></td></tr>'
     . '<tr><td style="height:4px;background:#1A56C7;line-height:4px;font-size:0">&nbsp;</td></tr>'
     . '<tr><td style="padding:24px 28px 8px"><div style="' . $lbl . '">Trajet ou besoin</div><div style="font-size:19px;font-weight:bold;color:#0B2A55;margin-top:6px">' . $e($besoin) . '</div></td></tr>'
