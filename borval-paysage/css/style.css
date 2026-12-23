@@ -449,3 +449,4 @@ main>.section:last-child{padding-bottom:var(--sp)}
 .sk-ct p{font-weight:700;line-height:1.35}
 @media(max-width:620px){.sk-ct{border-radius:22px;width:100%}}
 .sk8 .sk-side{padding-top:22px}
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}

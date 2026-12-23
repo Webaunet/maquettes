@@ -439,3 +439,6 @@ em{font-style:italic;color:inherit}
 @media(max-width:899px){.sk5 .sk5-pic{height:150px}.sk5 .sk-side{display:none}}
 @media(max-width:899px){.sk5 .sk5-pic{min-height:0;height:140px}}
 @media(max-width:619px){.sk5 .sk5-pic{height:100px}}
+header :is(.logo,.brand),header :is(.logo,.brand) *{text-decoration:none!important}
+
+/*bande*/@media(max-width:820px){.hf.hf8{padding:0!important}}

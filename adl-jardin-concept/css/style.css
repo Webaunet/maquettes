@@ -295,3 +295,4 @@ html body header nav a::before{margin-right:4px!important}
 }
 @media(min-width:981px) and (max-width:1180px){html body header nav a::before{content:none!important}}
 @media(min-width:1181px) and (max-width:1400px){html body header nav a{padding-left:9px!important;padding-right:9px!important}html body header nav a::before{margin-right:4px!important}}
+.mosaic{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.mosaic img{min-height:0}

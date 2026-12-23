@@ -9,10 +9,7 @@
 --f-body:"Manrope","Segoe UI",system-ui,sans-serif;
 --hh:76px; --lift:44px; --pad:clamp(40px,6vh,72px); --r:30px 6px 30px 6px;
 }
-@media (prefers-color-scheme:dark){:root{
---bg:#171910; --bg2:#20231a; --card:#2a2d20; --ink:#ecebd9; --muted:#bcbea3; --line:#3a3e2a;
---band:#3b4a1f; --band-ink:#f6f3e8; --band-muted:#d3d6b8; --link:#e6c36a;
---c1:#3a3e1f; --c2:#2b3a22; --c3:#4a3a16; --c4:#2c3a38; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}}
+
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 8px)}
@@ -225,7 +222,7 @@ p{margin:0}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px;border-color:var(--leaf)}
 .field [aria-invalid="true"]{border-color:#c0392b}
 .err{margin-top:6px;color:#b3261e;font-weight:600;font-size:1rem}
-@media (prefers-color-scheme:dark){.err{color:#ff9a8f}}
+
 .btn--block{width:100%}
 @media (min-width:700px){.btn--block{width:auto}}
 .recap .ok{font-weight:700}
@@ -349,3 +346,5 @@ p{margin:0}
 /* DM Serif Display : une seule graisse ; logo texte */
 h1,h2,h3,h4,.logo,.sa5-n,.step .n{font-weight:400}
 .logo{font-size:1.375rem}
+:root{color-scheme:only light}
+.callcard[href^="tel:"] b{white-space:nowrap}@media (max-width:1100px){.callcards{grid-template-columns:1fr}}

@@ -445,3 +445,4 @@ html body header nav a:hover::before,html body header nav a[aria-current=page]::
 }
 @media(min-width:1181px) and (max-width:1400px){html body header nav a{letter-spacing:.05em!important;padding-left:9px!important;padding-right:9px!important}}
 @media(min-width:981px) and (max-width:1180px){html body header nav a{text-transform:none!important;letter-spacing:0!important;padding-left:8px!important;padding-right:8px!important}}
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}

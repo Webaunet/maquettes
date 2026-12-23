@@ -7,9 +7,7 @@
   --serif:'DM Serif Display',Georgia,"Times New Roman",serif;--sans:'Manrope',system-ui,-apple-system,"Segoe UI",sans-serif;
   --h:76px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#121a15;--bg-alt:#18231c;--carte:#1f2d25;--texte:#dfe6dc;--encre:#f1f4ee;--ligne:rgba(223,231,216,.16);--sauge-clair:#2a3d31;--pierre:#18231c;--pierre-2:#223128;--blanc:#121a15;--ombre:0 14px 34px -18px rgba(0,0,0,.7)}
-}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--h) + 8px)}
 body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--texte);background:var(--bg)}
@@ -178,7 +176,7 @@ h3{font-size:1.35rem}
 .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--terre);outline-offset:1px;border-color:var(--terre)}
 .field[data-bad] input,.field[data-bad] select{border-color:#c0392b}
 .err{color:#b3261e;font-size:1rem;margin-top:6px;min-height:0}
-@media (prefers-color-scheme:dark){.err{color:#ffb4a8}.field[data-bad] input,.field[data-bad] select{border-color:#ff8a7a}}
+
 .formcard .btn{width:100%}
 .side{background:var(--foret);color:#e6ede1;border-radius:28px;padding:clamp(24px,4vw,36px);display:grid;gap:16px}
 .side h2{color:#fff;font-size:1.6rem}
@@ -403,3 +401,5 @@ html body header nav a:hover::before,html body header nav a[aria-current=page]::
 html body header nav a{padding-left:8px!important;padding-right:8px!important;letter-spacing:.03em!important}
 html body header nav a::before{margin-right:4px!important}
 }
+:root{color-scheme:only light}
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}

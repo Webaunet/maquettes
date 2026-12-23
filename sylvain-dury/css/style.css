@@ -9,10 +9,7 @@
 --f-body:'Inter',"Segoe UI",system-ui,sans-serif;
 --hh:76px; --lift:44px; --pad:clamp(40px,6vh,72px); --r:30px 6px 30px 6px;
 }
-@media (prefers-color-scheme:dark){:root{
---bg:#12170f; --bg2:#1a2116; --card:#212a1c; --ink:#ebeee1; --muted:#b0baa4; --line:#303b29;
---band:#2e3c29; --band-ink:#f1f2e6; --band-muted:#c6cfb8; --link:#d7e58a;
---c1:#3a4416; --c2:#26382a; --c3:#4a3718; --c4:#27363b; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}}
+
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 8px)}
@@ -225,7 +222,7 @@ p{margin:0}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px;border-color:var(--leaf)}
 .field [aria-invalid="true"]{border-color:#c0392b}
 .err{margin-top:6px;color:#b3261e;font-weight:600;font-size:1rem}
-@media (prefers-color-scheme:dark){.err{color:#ff9a8f}}
+
 .btn--block{width:100%}
 @media (min-width:700px){.btn--block{width:auto}}
 .recap .ok{font-weight:700}
@@ -416,3 +413,5 @@ html body header nav a:hover::before,html body header nav a[aria-current=page]::
 html body header nav a{padding-left:8px!important;padding-right:8px!important;letter-spacing:.03em!important}
 html body header nav a::before{margin-right:4px!important}
 }
+:root{color-scheme:only light}
+.callcard[href^="tel:"] b{white-space:nowrap}@media (max-width:1100px){.callcards{grid-template-columns:1fr}}

@@ -389,3 +389,5 @@ h3{font-size:1.5rem}
 @media(min-width:900px){.sk6-ban{max-height:110px}.sk6 .sk-card h2{font-size:clamp(1.5rem,2.2vw,2rem)}.sk6 .sk-card{padding-top:20px;padding-bottom:20px}}
 @media(max-width:619px){.sk6 .sk-side li:nth-child(3){display:none}}@media(min-width:620px){.sk6 .sk-side ul{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:619px){.sk6 .sk-card h2{font-size:1.45rem}.sk6 .sk-f textarea{min-height:60px}}
+
+/*bande*/@media(max-width:820px){.hf.hf8{padding:0!important}}

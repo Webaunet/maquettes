@@ -279,3 +279,4 @@ footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:
 
 /* maquette.py : lisibilité */
 small,.eyebrow{font-size:1rem!important}header nav a{font-size:max(1rem,1em)!important}@media(max-width:620px){main>section:first-child:not(.hv){min-height:0!important}}
+.mosaic{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.mosaic img{min-height:0}

@@ -480,3 +480,8 @@ html body header nav a[aria-current=page]{background:var(--nv-fill)!important;bo
 html body header nav a{padding-left:8px!important;padding-right:8px!important;letter-spacing:.03em!important}
 html body header nav a::before{margin-right:4px!important}
 }
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}
+
+/*logo981*/@media(min-width:981px) and (max-width:1023px){header a small{letter-spacing:.03em!important;white-space:nowrap!important}}
+
+/*bande*/@media(max-width:820px){.hf.hf5{padding:0!important}}

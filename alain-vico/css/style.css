@@ -462,3 +462,5 @@ a.tile:hover{transform:translateY(-3px);box-shadow:var(--ombre)}
 @media(min-width:620px){.sk2 .sk-intro{display:none}}@media(min-width:900px){.sk2 .sk-card h2{font-size:clamp(1.5rem,2vw,1.9rem)}.sk2 .sk-side li{padding-top:10px;padding-bottom:10px}}
 @media(min-width:900px){.sk2 .sk-side ul{gap:8px}.sk2 .sk-side li{min-height:0}}
 @media(min-width:900px){.sk2 .sk-f{margin-bottom:8px}.sk2 .sk-f textarea{min-height:60px}}
+
+/*logo981*/@media(min-width:981px) and (max-width:1023px){header a small{letter-spacing:.03em!important;white-space:nowrap!important}}

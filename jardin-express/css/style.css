@@ -507,3 +507,4 @@ html body header nav a[aria-current=page]{border-left-color:var(--nv-acc)!import
 html body header nav a{padding-left:8px!important;padding-right:8px!important;letter-spacing:.03em!important}
 html body header nav a::before{margin-right:4px!important}
 }
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}

@@ -566,3 +566,4 @@ section.bg-limestone .btn--ghost{color:var(--forest);border-color:var(--forest)}
 .sk8 .sk-side a{color:var(--hv-main)}
 @media(min-width:900px){.sk8 .sk-form{grid-template-columns:repeat(4,1fr)}.sk8 .sk-form .sk-f:nth-child(5),.sk8 .sk-form .sk-go{grid-column:1/-1}.sk8 .sk-go{width:auto;justify-self:center;min-width:320px}}
 @media(max-width:899px){.sk8-h .hv-kick,.sk8-h .sk-intro,.sk8 .sk-side{display:none}.sk8-h h2{margin:0 0 10px;font-size:1.6rem}}
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}

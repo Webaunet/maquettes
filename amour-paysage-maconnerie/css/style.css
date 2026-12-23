@@ -303,3 +303,5 @@ html body header nav a[aria-current=page]{border-left-color:var(--nv-acc)!import
 html body header nav a{padding-left:8px!important;padding-right:8px!important;letter-spacing:.03em!important}
 html body header nav a::before{margin-right:4px!important}
 }
+
+/*bande*/@media(max-width:820px){.hf.hf5{padding:0!important}}

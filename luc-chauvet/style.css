@@ -250,7 +250,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px soli
 .hv6{padding:0;background:var(--hv-main);color:#fff;overflow:hidden}
 .hv6 .hv-kick,.hv6 .hv-lead{color:#fff}
 .hv6-pic{aspect-ratio:16/10;clip-path:polygon(0 0,100% 0,100% 90%,0 100%)}
-.hv6-in{padding:34px 0 clamp(40px,6vw,72px)}
+.hv6-in{padding:34px var(--hv-gut,20px) clamp(40px,6vw,72px)}
 .hv6 .hv-btn-p{background:var(--hv-acc);color:var(--hv-acc-ink)}
 @media(min-width:900px){.hv6{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(80svh,720px);align-items:stretch}
 .hv6-pic{order:2;aspect-ratio:auto;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
@@ -321,3 +321,4 @@ html body header nav a:hover::before,html body header nav a[aria-current=page]::
 }
 @media(min-width:1181px) and (max-width:1400px){html body header nav a{letter-spacing:.05em!important;padding-left:9px!important;padding-right:9px!important}}
 @media(min-width:981px) and (max-width:1180px){html body header nav a{text-transform:none!important;letter-spacing:0!important;padding-left:8px!important;padding-right:8px!important}}
+header :is(.logo,.brand),header :is(.logo,.brand) *{text-decoration:none!important}

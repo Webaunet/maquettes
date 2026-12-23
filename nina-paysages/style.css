@@ -322,3 +322,4 @@ html body header nav a[aria-current=page]{background:var(--nv-fill)!important;co
 html body header nav a{padding-left:8px!important;padding-right:8px!important;letter-spacing:.03em!important}
 html body header nav a::before{margin-right:4px!important}
 }
+header :is(.logo,.brand),header :is(.logo,.brand) *{text-decoration:none!important}

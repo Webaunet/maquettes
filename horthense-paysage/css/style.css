@@ -438,3 +438,5 @@ em{font-style:italic;color:inherit}
 @media(min-width:620px){.sk2 .sk-intro{display:none}}@media(min-width:900px){.sk2 .sk-card h2{font-size:clamp(1.5rem,2vw,1.9rem)}.sk2 .sk-side li{padding-top:10px;padding-bottom:10px}}
 @media(min-width:900px){.sk2 .sk-side ul{gap:8px}.sk2 .sk-side li{min-height:0}}
 @media(min-width:900px){.sk2 .sk-f{margin-bottom:8px}.sk2 .sk-f textarea{min-height:60px}}
+header :is(.logo,.brand),header :is(.logo,.brand) *{text-decoration:none!important}
+.sc5-tel{white-space:nowrap}@media(min-width:900px){.sc5-tel{font-size:clamp(2rem,4vw,3.4rem)}}

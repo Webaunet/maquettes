@@ -4,9 +4,7 @@
   --r:28px;--ombre:0 14px 40px rgba(31,58,46,.14);--h-head:76px;
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;
 }
-@media(prefers-color-scheme:dark){
-  :root{--creme:#16221b;--pierre:#1c2b22;--sauge:#22362b;--blanc:#1b2a21;--encre:#f1ede2;--texte:#d4dccf;--ombre:0 14px 40px rgba(0,0,0,.4);--or:#e3b658}
-}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--h-head) + 12px)}
 body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--texte);background:var(--creme)}
@@ -26,7 +24,7 @@ a{color:inherit}
 
 /* header */
 .head{position:sticky;top:0;z-index:50;background:rgba(246,241,230,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(31,58,46,.1)}
-@media(prefers-color-scheme:dark){.head{background:rgba(22,34,27,.94)}}
+
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--h-head)}
 .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .logo svg{width:40px;height:40px;flex:none}
@@ -167,7 +165,7 @@ section{position:relative}
 .champ input,.champ select,.champ textarea{width:100%;min-height:48px;font:inherit;font-size:1rem;color:var(--encre);background:var(--creme);border:2px solid rgba(31,58,46,.25);border-radius:16px;padding:.7rem 1rem}
 .champ [aria-invalid=true]{border-color:#b3261e}
 .err{color:#b3261e;font-weight:600;margin:.3rem 0 0;font-size:1rem;min-height:0}
-@media(prefers-color-scheme:dark){.err{color:#ff9b93}.champ [aria-invalid=true]{border-color:#ff9b93}}
+
 .plein{width:100%}
 .recap{margin-top:1.6rem;padding:1.4rem;border-radius:20px;background:var(--sauge)}
 .recap .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
@@ -328,3 +326,4 @@ section{position:relative}
 @media(min-width:900px){.sk1 .sk-grid{grid-template-columns:1.35fr .65fr;gap:28px}}
 @media(min-width:620px) and (max-width:899px){.sk1 .sk-side ul{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:620px) and (max-width:899px){.sk1 .sk-intro{display:none}}
+:root{color-scheme:only light}
