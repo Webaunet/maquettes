@@ -31,14 +31,28 @@ if (trim((string)($_POST['site_web'] ?? '')) !== '') finish(true, 200, $wantsJso
 $ts = (int)($_POST['ts'] ?? 0);
 if ($ts > 0 && (time() - $ts) < 3) finish(true, 200, $wantsJson);
 
-// Limite : 1 envoi / 30 s et 10 / heure par adresse IP.
+// Limites : 1 envoi / 30 s et 10 / heure par adresse IP ; 30 / heure et 100 / jour au total.
+// Un seul journal, sans adresse IP en clair, purgé des entrées de plus de 24 h à chaque envoi.
 $rlDir = __DIR__ . '/.contact-rl';
 if (!is_dir($rlDir)) @mkdir($rlDir, 0700);
-$rlFile = $rlDir . '/' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|msi') . '.json';
+$rlFile = $rlDir . '/envois.json';
+foreach (glob($rlDir . '/*.json') ?: [] as $old) if ($old !== $rlFile) @unlink($old);
+function rlUpdate(string $file, callable $fn): bool {
+    $fp = @fopen($file, 'c+');
+    if (!$fp) return true;
+    flock($fp, LOCK_EX);
+    $log = json_decode((string)stream_get_contents($fp), true);
+    $log = array_values(array_filter(is_array($log) ? $log : [], fn($r) => is_array($r) && count($r) === 3 && is_int($r[0]) && $r[0] > time() - 86400));
+    [$log, $ok] = $fn($log);
+    ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode(array_values($log))); fflush($fp);
+    flock($fp, LOCK_UN); fclose($fp);
+    return $ok;
+}
+$ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+$bin = @inet_pton($ip);
+if ($bin !== false && strlen($bin) === 16) $ip = bin2hex(substr($bin, 0, 8)); // IPv6 : un même réseau (/64) compte pour un
+$ipKey = hash('sha256', $ip . '|msi');
 $now = time();
-$hits = is_file($rlFile) ? (json_decode((string)@file_get_contents($rlFile), true) ?: []) : [];
-$hits = array_values(array_filter($hits, fn($t) => is_int($t) && $t > $now - 3600));
-if (count($hits) >= 10 || ($hits && max($hits) > $now - 30)) finish(false, 429, $wantsJson);
 
 function field(string $k, int $max, bool $multi = false): string {
     $v = (string)($_POST[$k] ?? '');
@@ -54,7 +68,8 @@ $besoin = field('besoin', 200);
 $msg = field('message', 3000, true);
 
 $telOk = $tel === '' || preg_match('/^(\+|00)?\d{8,15}$/', preg_replace('/[\s.\-()]/', '', $tel));
-$mailOk = $mail === '' || filter_var($mail, FILTER_VALIDATE_EMAIL) !== false;
+// Caractères courants seulement : refuse « ? », « & », « = », guillemets (ajout de destinataire caché dans un lien mailto).
+$mailOk = $mail === '' || (filter_var($mail, FILTER_VALIDATE_EMAIL) !== false && preg_match('/^[A-Za-z0-9._%+\'\-]+@[A-Za-z0-9.\-]+$/D', $mail) === 1);
 if ($nom === '' || $besoin === '' || ($tel === '' && $mail === '') || !$telOk || !$mailOk) finish(false, 422, $wantsJson);
 
 $body = "Nouvelle demande de devis depuis le site MSI\n\n"
@@ -63,6 +78,7 @@ $body = "Nouvelle demande de devis depuis le site MSI\n\n"
 $subject = 'Demande de devis - ' . $nom;
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$mailHref = $e(str_replace('%40', '@', rawurlencode($mail)));
 $telHref = preg_replace('/[^\d+]/', '', $tel);
 $site = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? '');
 $when = date('d/m/Y') . ' à ' . date('H:i');
@@ -72,9 +88,9 @@ $row = fn(string $k, string $v): string => '<tr><td style="' . $cell . ';color:#
 $rows = $row('Nom', '<strong>' . $e($nom) . '</strong>')
     . ($soc !== '' ? $row('Société', $e($soc)) : '')
     . ($tel !== '' ? $row('Téléphone', '<a href="tel:' . $e($telHref) . '" style="' . $link . '">' . $e($tel) . '</a>') : '')
-    . ($mail !== '' ? $row('E-mail', '<a href="mailto:' . $e($mail) . '" style="' . $link . '">' . $e($mail) . '</a>') : '');
+    . ($mail !== '' ? $row('E-mail', '<a href="mailto:' . $mailHref . '" style="' . $link . '">' . $e($mail) . '</a>') : '');
 $btn = 'display:inline-block;text-decoration:none;font-weight:bold;font-size:15px;border-radius:999px;margin:0 8px 8px 0;';
-$btns = ($mail !== '' ? '<a href="mailto:' . $e($mail) . '?subject=' . rawurlencode('Votre demande de devis MSI') . '" style="' . $btn . 'background:#1A56C7;color:#ffffff;padding:12px 22px">Répondre par e-mail</a>' : '')
+$btns = ($mail !== '' ? '<a href="mailto:' . $mailHref . '?subject=' . rawurlencode('Votre demande de devis MSI') . '" style="' . $btn . 'background:#1A56C7;color:#ffffff;padding:12px 22px">Répondre par e-mail</a>' : '')
     . ($tel !== '' ? '<a href="tel:' . $e($telHref) . '" style="' . $btn . 'background:#ffffff;color:#1A56C7;border:1px solid #1A56C7;padding:11px 21px">Appeler</a>' : '');
 $lbl = 'font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#4A5B73;font-weight:bold';
 $html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demande de devis</title></head>'
@@ -142,6 +158,17 @@ function sendOne(array $c, string $subject, string $body, string $html, string $
     $headers = preg_replace('/^(To|Subject): .*\r\n/m', '', $headers);
     return mail($c['to'], encHeader($subject), $raw, $headers, '-f' . $c['from']);
 }
+$id = bin2hex(random_bytes(6));
+$allowed = rlUpdate($rlFile, function (array $log) use ($now, $ipKey, $id): array {
+    $hour = array_filter($log, fn($r) => $r[0] > $now - 3600);
+    $mine = array_filter($hour, fn($r) => $r[1] === $ipKey);
+    $last = $mine ? max(array_column($mine, 0)) : 0;
+    if (count($log) >= 100 || count($hour) >= 30 || count($mine) >= 10 || $last > $now - 30) return [$log, false];
+    $log[] = [$now, $ipKey, $id];
+    return [$log, true];
+});
+if (!$allowed) finish(false, 429, $wantsJson);
+
 // Envoi principal, puis copie séparée (si 'copie' est renseignée) : l'échec de la copie ne bloque pas.
 $sent = sendOne($cfg, $subject, $body, $html, $mailOk ? $mail : '');
 $copie = trim((string)($cfg['copie'] ?? ''));
@@ -149,7 +176,7 @@ if ($sent && $copie !== '' && filter_var($copie, FILTER_VALIDATE_EMAIL) && strca
     $c2 = $cfg; $c2['to'] = $copie;
     @sendOne($c2, $subject, $body, $html, $mailOk ? $mail : '');
 }
-if ($sent) { $hits[] = $now; @file_put_contents($rlFile, json_encode($hits), LOCK_EX); }
+if (!$sent) rlUpdate($rlFile, fn(array $log): array => [array_filter($log, fn($r) => $r[2] !== $id), true]);
 finish($sent, $sent ? 200 : 502, $wantsJson);
 '''
 
@@ -174,9 +201,11 @@ DirectoryIndex index.html
 AddDefaultCharset UTF-8
 
 RewriteEngine On
-# Adresse unique https://www.msi-prs.fr (ne s'applique pas à l'adresse de test)
-RewriteCond %{HTTP_HOST} ^msi-prs\.fr$ [NC]
+# Adresse unique https://www.msi-prs.fr (y compris depuis l'ancienne adresse de test)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^(msi-prs\.fr|msi\.webaunet\.com)$ [NC]
 RewriteRule ^ https://www.msi-prs.fr%{REQUEST_URI} [L,R=301]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTP_HOST} ^www\.msi-prs\.fr$ [NC]
 RewriteCond %{SERVER_PORT} ^80$
 RewriteRule ^ https://www.msi-prs.fr%{REQUEST_URI} [L,R=301]
@@ -194,6 +223,9 @@ RedirectMatch 404 /\.(?!well-known)
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
 </IfModule>
 
 <IfModule mod_expires.c>
