@@ -280,3 +280,159 @@ figcaption{margin-top:8px;font-size:1rem;color:var(--doux)}
 @media(max-width:820px){.parfums,.vedette .parfums,.parfums.petit{grid-template-columns:repeat(4,minmax(0,1fr))}#f-autre .parfums,#f-exo .parfums{grid-template-columns:repeat(3,minmax(0,1fr))}#f-autre img,#f-exo img{max-width:104px}}
 @media(min-width:981px) and (max-width:1060px){.logo img:last-child{width:158px}nav a{padding:0 7px}}
 @media(max-width:380px){.logo img:last-child{width:150px}}
+
+/* ===== Finitions : étiquettes de bocal, store festonné, papier imprimé et berlingots détourés ===== */
+@font-face{font-family:"Dancing Script";src:url(../polices/dancing-script-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --main:"Dancing Script","Segoe Script",cursive;
+  --semis:url(../images/semis.webp);--coin:url(../images/semis-coin.webp);
+  --papier:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='none' stroke='%234b2a86' stroke-opacity='.09' stroke-width='1.4'%3E%3Cg id='b'%3E%3Cg transform='translate(38 34) rotate(-28)'%3E%3Crect x='-19' y='-8' width='38' height='16' rx='8'/%3E%3Cpath d='M-6-8l-2 16M0-8l-2 16M9-8L7 8'/%3E%3C/g%3E%3Cg transform='translate(112 108) rotate(24)'%3E%3Crect x='-19' y='-8' width='38' height='16' rx='8'/%3E%3Cpath d='M-7-8l-2 16M5-8L3 8M10-8L8 8'/%3E%3C/g%3E%3C/g%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M112 26v8M108 30h8M36 106v8M32 110h8'/%3E%3C/g%3E%3C/svg%3E");
+  --papier-nuit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1.4'%3E%3Cg transform='translate(38 34) rotate(-28)'%3E%3Crect x='-19' y='-8' width='38' height='16' rx='8'/%3E%3Cpath d='M-6-8l-2 16M0-8l-2 16M9-8L7 8'/%3E%3C/g%3E%3Cg transform='translate(112 108) rotate(24)'%3E%3Crect x='-19' y='-8' width='38' height='16' rx='8'/%3E%3Cpath d='M-7-8l-2 16M5-8L3 8M10-8L8 8'/%3E%3C/g%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M112 26v8M108 30h8M36 106v8M32 110h8'/%3E%3C/g%3E%3C/svg%3E");
+  --coins:radial-gradient(circle 20px at 0 0,#0000 19.5px,#000 20px) 0 0/51% 51% no-repeat,radial-gradient(circle 20px at 100% 0,#0000 19.5px,#000 20px) 100% 0/51% 51% no-repeat,radial-gradient(circle 20px at 0 100%,#0000 19.5px,#000 20px) 0 100%/51% 51% no-repeat,radial-gradient(circle 20px at 100% 100%,#0000 19.5px,#000 20px) 100% 100%/51% 51% no-repeat;
+  --coins-p:radial-gradient(circle 11px at 0 0,#0000 10.5px,#000 11px) 0 0/51% 51% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 10.5px,#000 11px) 100% 0/51% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 10.5px,#000 11px) 0 100%/51% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 10.5px,#000 11px) 100% 100%/51% 51% no-repeat;
+  --cadre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M21 1H69A20 20 0 0 0 89 21V69A20 20 0 0 0 69 89H21A20 20 0 0 0 1 69V21A20 20 0 0 0 21 1Z' fill='none' stroke='%234b2a86' stroke-width='1.6'/%3E%3C/svg%3E")
+}
+.p-chocolats{--semis:url(../images/semis-chocolat.webp);--coin:url(../images/semis-coin-chocolat.webp)}
+
+/* store de la boutique, sous l'en-tête */
+.entete{box-shadow:0 1px 0 #e4d9ef}
+.entete::after{position:absolute;left:0;right:0;top:100%;height:23px;pointer-events:none;
+  background:radial-gradient(circle at 14px 8px,#fff 13.4px,#0000 14px) 0 0/56px 23px,radial-gradient(circle at 42px 8px,var(--filet) 13.4px,#0000 14px) 0 0/56px 23px;
+  filter:drop-shadow(0 3px 3px rgba(32,0,59,.28))}
+nav{z-index:2}
+@media(max-width:980px){nav{top:68px}}
+@media(min-width:821px){.accueil{height:min(calc(100svh - 84px),800px)}}
+.tete{padding-top:clamp(40px,4vw,62px)}
+.titre-contact.s{padding-top:clamp(46px,4.4vw,66px)}
+
+/* bords festonnés : chaque section pose sa dentelle sur la précédente */
+main>section{--fond:#fff;position:relative}
+main>.s-lilas,main>.tete,.p-contact main>.sk{--fond:var(--lilas)}
+main>.atelier{--fond:var(--aubergine)}main>.commander{--fond:var(--citron)}
+main>section+section::before,.pied::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - 1px);height:13px;pointer-events:none;background:radial-gradient(circle at 13px 13px,var(--fond) 12.4px,#0000 13px) 50% 100%/26px 13px repeat-x}
+.pied{--fond:var(--aubergine);position:relative}
+.s-lilas,.tete{background:var(--papier) var(--lilas)}
+.atelier,.pied{background:var(--papier-nuit) var(--aubergine)}
+.p-contact .sk{background:var(--papier) var(--lilas)}
+.p-contact #boutiques{background:#fff;--fond:#fff}
+
+/* étiquette enrichie */
+.etiquette{border-width:42px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M20 0H130A20 20 0 0 0 150 20V130A20 20 0 0 0 130 150H20A20 20 0 0 0 0 130V20A20 20 0 0 0 20 0Z' fill='%23fff'/%3E%3Cg fill='none' stroke='%234b2a86'%3E%3Cpath d='M28 8H122A20 20 0 0 0 142 28V122A20 20 0 0 0 122 142H28A20 20 0 0 0 8 122V28A20 20 0 0 0 28 8Z' stroke-width='2'/%3E%3Cg id='c' stroke-width='1.2'%3E%3Cpath d='M75 15H42C33 15 32 27 40.500 27.500C46.500 27.500 46.500 20 41.500 20M15 75V42C15 33 27 32 27.500 40.500C27.500 46.500 20 46.500 20 41.500'/%3E%3C/g%3E%3Cuse href='%23c' transform='matrix(-1 0 0 1 150 0)'/%3E%3Cuse href='%23c' transform='matrix(1 0 0 -1 0 150)'/%3E%3Cuse href='%23c' transform='matrix(-1 0 0 -1 150 150)'/%3E%3C/g%3E%3C/svg%3E") 52 fill/42px stretch;padding:0 4px;filter:drop-shadow(0 14px 22px rgba(32,0,59,.28))}
+.marque{margin:0 0 2px!important;font:700 clamp(1.7rem,2.3vw,2.1rem)/1.1 var(--main);color:var(--framboise)}
+.orn{display:block;width:172px;height:22px;margin-top:12px;color:var(--filet)}
+.etiquette .orn{margin-top:14px}
+.commander .orn,.atelier .orn{color:var(--aubergine)}.atelier .orn{color:var(--citron)}.atelier .orn rect{fill:var(--aubergine)}
+.tete figure img{height:clamp(350px,35.5vw,496px)}
+.tete .etiquette::after{content:"";position:absolute;right:-74px;bottom:-66px;width:176px;aspect-ratio:320/300;background:var(--coin) center/contain no-repeat;pointer-events:none}
+@media(max-width:820px){
+  .etiquette{border-width:32px;border-image-width:32px;filter:drop-shadow(0 10px 16px rgba(32,0,59,.22))}
+  .accueil .etiquette,.tete .etiquette{padding:0;margin-top:-62px}
+  .orn{width:150px;height:19px;margin-top:9px}.etiquette .orn{margin-top:9px}
+  .tete .etiquette::after{right:-24px;bottom:-24px;width:118px}
+  .accueil>picture>img{height:clamp(184px,30svh,340px)}
+  .tete figure img{height:clamp(190px,30svh,320px)}
+  .tete{padding-top:0}
+}
+
+/* bouton : liseré intérieur, comme l'étiquette */
+.btn-p,.call{box-shadow:inset 0 0 0 3px var(--aubergine),inset 0 0 0 4.2px rgba(255,255,255,.42)}
+.atelier .btn{box-shadow:inset 0 0 0 3px var(--citron),inset 0 0 0 4.2px rgba(32,0,59,.4)}
+
+/* photos encadrées */
+.cadre{position:relative;display:block}
+.cadre::after{content:"";position:absolute;inset:-11px;border:22px solid transparent;border-image:var(--cadre) 22/22px stretch;pointer-events:none}
+.cadre img{width:100%;max-height:520px;object-fit:cover}
+.cadre img,.tete figure img,.duo.haut figure img,.douceurs img,.quatre img,.etapes img,.carte .famille>img{-webkit-mask:var(--coins);mask:var(--coins)}
+@media(max-width:820px){.duo .cadre{margin:0 8px}.cadre::after{inset:-8px}.cadre img{height:clamp(180px,28svh,360px)}}
+.duo .affiche img{padding:9px;border:1.6px solid var(--violet);background:#fff}
+figcaption,.avis cite{font:700 1.35rem/1.2 var(--main);color:var(--violet)}
+
+/* berlingots posés sur leur napperon */
+.parfums img{filter:drop-shadow(0 5px 5px rgba(32,0,59,.26))}
+.vedette .parfums{gap:26px 18px}
+.vedette .parfums li{font:400 1.75rem/1.05 var(--titre)}
+.vedette .parfums img{aspect-ratio:1;object-fit:contain;padding:0 5%;margin-bottom:8px;background:none}
+.vedette .parfums li{background:var(--napperon) 50% 0/100% auto no-repeat}
+.vedette .parfums li{--napperon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='-50 -50 100 100'%3E%3Cg fill='%23eadff5'%3E%3Ccircle r='42'/%3E%3Cg id='q'%3E%3Ccircle cx='42' r='6'/%3E%3Ccircle cy='42' r='6'/%3E%3Ccircle cx='-42' r='6'/%3E%3Ccircle cy='-42' r='6'/%3E%3C/g%3E%3Cuse href='%23q' transform='rotate(15)'/%3E%3Cuse href='%23q' transform='rotate(30)'/%3E%3Cuse href='%23q' transform='rotate(45)'/%3E%3Cuse href='%23q' transform='rotate(60)'/%3E%3Cuse href='%23q' transform='rotate(75)'/%3E%3C/g%3E%3Ccircle r='37' fill='%23fff'/%3E%3Ccircle r='34.500' fill='none' stroke='%234b2a86' stroke-opacity='.45' stroke-width='.8' stroke-dasharray='.1 3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.parfums li:nth-child(odd) img{rotate:-9deg}.parfums li:nth-child(even) img{rotate:8deg}
+.vedette .parfums li:nth-child(odd) img{rotate:-16deg}.vedette .parfums li:nth-child(even) img{rotate:14deg}
+@media(prefers-reduced-motion:no-preference){.parfums img{transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}.parfums li:hover img{rotate:344deg}.vedette .parfums li:hover img{rotate:20deg}.vedette .parfums li:nth-child(even):hover img{rotate:-22deg}.douceurs img,.quatre img{transition:scale .5s}.douceurs a:hover img{scale:1.03}}
+.parfums li:hover img{rotate:12deg}
+.famille h3{font:700 1.95rem/1.05 var(--main);color:var(--violet)}
+@media(max-width:820px){.vedette .parfums{gap:16px 8px}.vedette .parfums li{font-size:1.35rem}.vedette .parfums img{margin-bottom:4px}}
+
+/* la fabrique */
+.atelier-p{position:relative}
+.atelier-p>img{width:100%;height:100%;min-height:520px;max-height:760px;object-fit:cover}
+.atelier-p::after{content:"";position:absolute;inset:20px;border:22px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M21 1H69A20 20 0 0 0 89 21V69A20 20 0 0 0 69 89H21A20 20 0 0 0 1 69V21A20 20 0 0 0 21 1Z' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='1.6'/%3E%3C/svg%3E") 22/22px stretch;pointer-events:none}
+.pastille{position:absolute;z-index:1;right:-62px;bottom:64px;display:grid;place-items:center;width:150px;height:150px;font:400 2.3rem/.95 var(--titre);text-align:center;color:var(--aubergine);rotate:-9deg;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23ffe152'%3E%3Ccircle r='43'/%3E%3Cg id='q'%3E%3Ccircle cx='43' r='6.300'/%3E%3Ccircle cy='43' r='6.300'/%3E%3Ccircle cx='-43' r='6.300'/%3E%3Ccircle cy='-43' r='6.300'/%3E%3C/g%3E%3Cuse href='%23q' transform='rotate(15)'/%3E%3Cuse href='%23q' transform='rotate(30)'/%3E%3Cuse href='%23q' transform='rotate(45)'/%3E%3Cuse href='%23q' transform='rotate(60)'/%3E%3Cuse href='%23q' transform='rotate(75)'/%3E%3C/g%3E%3Ccircle r='39' fill='none' stroke='%2320003b' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+@media(min-width:821px){.atelier-t{padding-left:clamp(90px,8vw,120px)}}
+@media(max-width:820px){.atelier-p>img{min-height:0;height:clamp(180px,27svh,360px);object-position:50% 38%}.atelier-p::after{inset:12px}.pastille{right:22px;bottom:-34px;width:112px;height:112px;font-size:1.75rem}}
+
+/* icônes sur napperon */
+.ico{display:grid;place-items:center;width:74px;height:74px;margin-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23eadff5'%3E%3Ccircle r='43'/%3E%3Cg id='q'%3E%3Ccircle cx='43' r='6.300'/%3E%3Ccircle cy='43' r='6.300'/%3E%3Ccircle cx='-43' r='6.300'/%3E%3Ccircle cy='-43' r='6.300'/%3E%3C/g%3E%3Cuse href='%23q' transform='rotate(15)'/%3E%3Cuse href='%23q' transform='rotate(30)'/%3E%3Cuse href='%23q' transform='rotate(45)'/%3E%3Cuse href='%23q' transform='rotate(60)'/%3E%3Cuse href='%23q' transform='rotate(75)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.ico svg{width:34px;height:34px;fill:none;stroke:var(--violet);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.commander .ico{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23fff'%3E%3Ccircle r='43'/%3E%3Cg id='q'%3E%3Ccircle cx='43' r='6.300'/%3E%3Ccircle cy='43' r='6.300'/%3E%3Ccircle cx='-43' r='6.300'/%3E%3Ccircle cy='-43' r='6.300'/%3E%3C/g%3E%3Cuse href='%23q' transform='rotate(15)'/%3E%3Cuse href='%23q' transform='rotate(30)'/%3E%3Cuse href='%23q' transform='rotate(45)'/%3E%3Cuse href='%23q' transform='rotate(60)'/%3E%3Cuse href='%23q' transform='rotate(75)'/%3E%3C/g%3E%3C/svg%3E")}
+.commander .ico svg{stroke:var(--aubergine)}
+.infos>div{border:0;padding:0}
+.commander .trois li{border:0;padding:0}
+@media(max-width:820px){.ico{width:58px;height:58px;margin-bottom:8px}.ico svg{width:27px;height:27px}.commander .trois li{display:grid;grid-template-columns:58px 1fr;gap:0 14px;align-items:center}.commander .trois .ico{grid-row:1/3;margin:0}.commander .trois h3{align-self:end}.commander .trois p{align-self:start;margin-top:2px}.trois{gap:12px}}
+
+/* berlingots renversés sur les bandeaux jaunes */
+.commander::after{content:"";position:absolute;top:10px;bottom:16px;right:0;width:min(47vw,740px);background:var(--semis) right center/contain no-repeat;pointer-events:none}
+.commander>*{position:relative;z-index:1}
+.commander>header{max-width:min(46rem,56%)}.commander .trois{max-width:min(800px,60%)}
+@media(max-width:820px){.commander>header,.commander .trois{max-width:none}.commander::after{inset:0;width:auto;background-size:330px auto;background-position:calc(100% + 128px) calc(100% + 44px)}}
+@media(min-width:821px){.p-chocolats .commander::after{right:3vw;width:min(40vw,520px)}.p-chocolats .tete .etiquette::after{width:150px;right:-82px;bottom:-58px}}
+@media(max-width:820px){.p-chocolats .commander::after{background-size:260px auto;background-position:calc(100% + 96px) calc(100% + 26px)}}
+
+/* boutiques en arche, comme la porte de la place Gambetta */
+.arche{display:block;padding:8px;border:1.6px solid var(--violet);border-radius:999px 999px 0 0;background:#fff}
+.arche img{height:330px;border-radius:999px 999px 0 0}
+.adresses li{align-items:center}
+@media(max-width:1100px){.arche img{height:270px}}
+@media(max-width:620px){.arche{padding:5px}.arche img{height:160px}}
+
+/* avis sur étiquettes */
+.avis{align-items:stretch;gap:clamp(18px,2.4vw,32px)}
+.avis blockquote{border:30px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M18 0H72A18 18 0 0 0 90 18V72A18 18 0 0 0 72 90H18A18 18 0 0 0 0 72V18A18 18 0 0 0 18 0Z' fill='%23fff'/%3E%3Cpath d='M26 8H64A18 18 0 0 0 82 26V64A18 18 0 0 0 64 82H26A18 18 0 0 0 8 64V26A18 18 0 0 0 26 8Z' fill='none' stroke='%234b2a86' stroke-width='1.6'/%3E%3C/svg%3E") 30 fill/30px stretch;background:#fff;background-clip:padding-box;padding:0;display:flex;flex-direction:column;justify-content:space-between;filter:drop-shadow(0 8px 14px rgba(32,0,59,.14))}
+@media(max-width:820px){.avis{gap:12px}.avis blockquote{border-width:22px 26px;border-image-width:26px;padding:0}.avis p{font-size:1.65rem}}
+
+/* les sept couleurs : un berlingot géant */
+.couleurs{position:relative;overflow:hidden;border-radius:999px;box-shadow:0 22px 34px -16px rgba(32,0,59,.5)}
+.couleurs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.4) 13%,rgba(255,255,255,0) 30%,rgba(0,0,0,0) 66%,rgba(0,0,0,.34) 100%)}
+@media(min-width:981px){.couleurs{grid-template-columns:1.35fr repeat(5,1fr) 1.35fr}.couleurs li{justify-content:center;align-items:center;text-align:center;min-height:280px}.couleurs li:first-child{padding-left:44px}.couleurs li:last-child{padding-right:44px}}
+@media(max-width:980px){.couleurs{border-radius:58px}.couleurs li{padding-inline:34px}.couleurs li:first-child,.couleurs li:last-child{min-height:66px}.couleurs::after{background:linear-gradient(90deg,rgba(255,255,255,.1) 0,rgba(255,255,255,.3) 4%,rgba(255,255,255,0) 11%,rgba(0,0,0,0) 82%,rgba(0,0,0,.3) 100%)}}
+
+/* étapes numérotées */
+.etapes li{position:relative}
+.etapes h3 span{position:absolute;left:-10px;top:-14px;display:grid;place-items:center;width:62px;height:62px;color:var(--aubergine);font-size:2rem;line-height:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23ffe152'%3E%3Ccircle r='43'/%3E%3Cg id='q'%3E%3Ccircle cx='43' r='6.300'/%3E%3Ccircle cy='43' r='6.300'/%3E%3Ccircle cx='-43' r='6.300'/%3E%3Ccircle cy='-43' r='6.300'/%3E%3C/g%3E%3Cuse href='%23q' transform='rotate(15)'/%3E%3Cuse href='%23q' transform='rotate(30)'/%3E%3Cuse href='%23q' transform='rotate(45)'/%3E%3Cuse href='%23q' transform='rotate(60)'/%3E%3Cuse href='%23q' transform='rotate(75)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(32,0,59,.3))}
+@media(max-width:620px){.etapes h3 span{left:-10px;top:-10px;width:50px;height:50px;font-size:1.65rem}}
+
+/* chocolats, calcul, contact, pied de page */
+.carte li img{filter:drop-shadow(0 5px 5px rgba(32,0,59,.28))}
+.duo>img.detoure{filter:drop-shadow(0 16px 18px rgba(32,0,59,.32))}
+.resultat.etiquette{align-self:center}
+.p-contact .sk-card{border:42px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M20 0H130A20 20 0 0 0 150 20V130A20 20 0 0 0 130 150H20A20 20 0 0 0 0 130V20A20 20 0 0 0 20 0Z' fill='%23fff'/%3E%3Cg fill='none' stroke='%234b2a86'%3E%3Cpath d='M28 8H122A20 20 0 0 0 142 28V122A20 20 0 0 0 122 142H28A20 20 0 0 0 8 122V28A20 20 0 0 0 28 8Z' stroke-width='2'/%3E%3Cg id='c' stroke-width='1.2'%3E%3Cpath d='M75 15H42C33 15 32 27 40.500 27.500C46.500 27.500 46.500 20 41.500 20M15 75V42C15 33 27 32 27.500 40.500C27.500 46.500 20 46.500 20 41.500'/%3E%3C/g%3E%3Cuse href='%23c' transform='matrix(-1 0 0 1 150 0)'/%3E%3Cuse href='%23c' transform='matrix(1 0 0 -1 0 150)'/%3E%3Cuse href='%23c' transform='matrix(-1 0 0 -1 150 150)'/%3E%3C/g%3E%3C/svg%3E") 52 fill/42px stretch;border-radius:0;box-shadow:none;background-clip:padding-box;padding:0 6px;filter:drop-shadow(0 14px 22px rgba(32,0,59,.18))}
+.p-contact .sk-side{border-radius:0;-webkit-mask:var(--coins);mask:var(--coins);background:var(--papier-nuit) var(--aubergine)}
+.p-contact .sk .sk-card h2::after{content:none}
+.p-contact .sk .orn{margin:8px 0 16px}
+@media(max-width:820px){.p-contact .sk-card{border-width:26px;border-image-width:30px;padding:0}}
+.enseigne{display:block;width:min(1240px,100% - 40px);height:auto;margin:6px auto 22px;filter:invert(1);opacity:.13}
+@media(max-width:820px){.enseigne{display:none}}
+.pied .sceau{width:128px;height:128px}
+.pied .bas{background:rgba(0,0,0,.18)}
+
+/* réglages des finitions */
+.adresses li:first-child img{object-position:25% 50%}
+@media(max-width:820px){
+  .douceurs img,.quatre img,.etapes img{-webkit-mask:var(--coins-p);mask:var(--coins-p)}
+  .p-contact .sk{padding:20px 0 26px}.p-contact .sk .orn{margin:5px 0 8px}.p-contact .sk-side{padding:8px 22px}
+}
+.titre-contact.s{background:var(--papier) var(--lilas)}
+@media(min-width:821px){.tete figure img{--g:linear-gradient(#000,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 20px at 100% 0,#0000 19.5px,#000 20px) 100% 0/51% 51% no-repeat,radial-gradient(circle 20px at 100% 100%,#0000 19.5px,#000 20px) 100% 100%/51% 51% no-repeat;-webkit-mask:var(--g);mask:var(--g)}}
+@media(min-width:821px) and (max-width:1240px){.tete .etiquette::after,.p-chocolats .tete .etiquette::after{width:120px;right:-72px;bottom:-46px}}
+@media(min-width:821px) and (max-width:1100px){.adresses{grid-template-columns:1fr 1fr;gap:28px}.adresses li{grid-template-columns:176px 1fr;gap:20px}.arche img{height:240px}}
+@media(min-width:621px) and (max-width:820px){.adresses li{grid-template-columns:200px 1fr}}
+@media(min-width:821px) and (max-width:1240px){.p-chocolats .tete .etiquette::after{width:104px;right:-76px}}
