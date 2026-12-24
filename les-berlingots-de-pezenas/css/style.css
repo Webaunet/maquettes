@@ -436,3 +436,4 @@ figcaption,.avis cite{font:700 1.35rem/1.2 var(--main);color:var(--violet)}
 @media(min-width:821px) and (max-width:1100px){.adresses{grid-template-columns:1fr 1fr;gap:28px}.adresses li{grid-template-columns:176px 1fr;gap:20px}.arche img{height:240px}}
 @media(min-width:621px) and (max-width:820px){.adresses li{grid-template-columns:200px 1fr}}
 @media(min-width:821px) and (max-width:1240px){.p-chocolats .tete .etiquette::after{width:104px;right:-76px}}
+@media(min-width:821px){.accueil h1{font-size:clamp(3.1rem,5.4vw,4.95rem)}}
