@@ -12,7 +12,7 @@ var g=function(n){var e=f.elements[n];return e?e.value.trim():''};
 var N=D.name||'',de=/^(?:[aeiouàâäéèêëîïôöùûüæœ]|y[^aeiouéèêh])/i.test(N)?"d'":'de ';
 var t='Demande de devis via le site '+de+N+'\nNom : '+g('nom')+'\nTéléphone : '+g('tel')+'\nCommune : '+g('commune')+(g('besoin')?'\nBesoin : '+g('besoin'):'')+(g('msg')?'\nMessage : '+g('msg'):'');
 sum.textContent=t;
-var x=done.querySelector('[data-sms]');if(x){x.href='sms:'+(D.sms||'')+'?&body='+encodeURIComponent(t);x.hidden=!D.sms}
+var x=done.querySelector('[data-sms]');if(x){x.href='sms:'+(D.sms||'')+'?&body='+encodeURIComponent(t);x.hidden=!/^\+33[67]/.test(D.sms||'')}
 x=done.querySelector('[data-call]');if(x){x.href='tel:'+(D.tel||'');x.hidden=!D.tel}
 var m=done.querySelector('[data-mail]');if(m&&D.email){m.href='mailto:'+D.email+'?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(t);m.hidden=false}
 f.hidden=true;done.hidden=false;done.focus()});

@@ -60,7 +60,9 @@ em{font-style:italic;color:inherit}
 .s::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(40px,6vw,84px);background:var(--next);clip-path:ellipse(62% 100% at 50% 100%);pointer-events:none}
 .s-dark{--fg:#fff}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;color:var(--foret);margin-bottom:18px}
-.eyebrow::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--lune);box-shadow:inset -7px 0 0 0 var(--bg)}
+.eyebrow::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--lune)}
+.cta .eyebrow::before{background:currentColor}
+.eyebrow{vertical-align:top}
 .s-dark .eyebrow{color:var(--lune)}
 .lead{font-size:1.2rem;color:var(--gris);max-width:58ch}
 .s-dark .lead{color:rgba(255,255,255,.86)}
@@ -196,8 +198,8 @@ em{font-style:italic;color:inherit}
 .mosaic img:nth-child(1){grid-row:span 2;border-radius:999px 999px var(--r-lg) var(--r-lg);object-position:57% center}
 .mosaic img:nth-child(3){border-radius:var(--r-lg) var(--r-lg) 90px var(--r-lg)}
 .coches{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:12px}
-.coches li{position:relative;padding-left:36px}
-.coches li::before{content:"";position:absolute;left:0;top:.2em;width:22px;height:22px;border-radius:50%;background:var(--lune);box-shadow:inset -7px 0 0 0 var(--bg)}
+.coches li{position:relative;padding-left:26px}
+.coches li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--lune)}
 .paire,.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .gros{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--ombre);display:flex;flex-direction:column}
 .gros .vis{aspect-ratio:2/1;overflow:hidden;position:relative}
@@ -209,11 +211,9 @@ em{font-style:italic;color:inherit}
 .gros p{color:var(--gris)}
 .gros .coches{margin:14px 0 0}
 .gros .coches li{color:var(--encre)}
-.gros .coches li::before{box-shadow:inset -7px 0 0 0 #fff}
 .duo .gros{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:none}
 .duo .gros p{color:rgba(255,255,255,.88)}
 .duo .gros .coches li{color:#fff}
-.duo .gros .coches li::before{box-shadow:inset -7px 0 0 0 var(--foret)}
 .puces{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 28px}
 .puces li{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--nuit);font-weight:600;box-shadow:var(--ombre)}
 .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}

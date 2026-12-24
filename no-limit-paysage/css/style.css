@@ -333,7 +333,7 @@ section{position:relative}
 @media(min-width:621px) and (max-width:899px){.hf9{padding:26px 0 8px}.hf9-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hf9-line{margin-top:8px}}
 
 .sk10{background:var(--hv-bg)}
-.sk10 .sk-card{background:transparent;padding:0}
+.sk10 .sk-card{background:transparent;padding:0;border-radius:0}
 .sk10-l h2{font-size:clamp(2.2rem,5vw,4rem)}
 .sk10 .sk-side{background:transparent;color:var(--hv-ink);padding:0;margin-top:18px}
 .sk10 .sk-side a{color:var(--hv-main)}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="fr">
-<head>
+<head><style id="wan-cadre">:where(img[src^="../photos/"]){object-fit:cover}:where(img[src^="../photos/"][width="1376"][height="768"]){aspect-ratio:1376/768}:where(img[src^="../photos/"][width="1400"][height="764"]){aspect-ratio:1400/764}:where(img[src^="../photos/"][width="1408"][height="768"]){aspect-ratio:1408/768}</style>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prestations | Sébastien André, Mittainville (78)</title>
@@ -10,117 +10,142 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet"/>
 <link href="images/favicon.png" rel="icon"/><style id="wan-fit">
+@media (max-width: 389px) {
+  body > main:nth-child(2) > section:nth-child(1) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(2) { padding-top: 110px !important; padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(4) { padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(4) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-bottom: 80px !important; }
+}
+@media (min-width: 390px) and (max-width: 413px) {
+  body > main:nth-child(2) > section:nth-child(1) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(2) { padding-top: 110px !important; padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(4) { padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(4) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-bottom: 80px !important; }
+}
+@media (min-width: 414px) and (max-width: 767px) {
+  body > main:nth-child(2) > section:nth-child(1) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(2) { padding-top: 110px !important; padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(4) { padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(4) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-bottom: 80px !important; }
+}
+@media (min-width: 768px) and (max-width: 820px) {
+  body > main:nth-child(2) > section:nth-child(1) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(2) { padding-top: 110px !important; padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-top: 54px !important; }
+  body > main:nth-child(2) > section:nth-child(4) { padding-bottom: 56px !important; }
+  body > main:nth-child(2) > section:nth-child(4) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-bottom: 80px !important; }
+}
+@media (min-width: 821px) and (max-width: 979px) {
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { padding-bottom: 80px !important; }
+  body > main:nth-child(2) > section:nth-child(1) { padding-top: calc(0px + clamp(20px, 5vw, 32px)) !important; padding-bottom: calc(56px + clamp(20px, 5vw, 32px)) !important; min-height: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(1) :is(h1, h2, h3, p, ul, ol, blockquote, figure) { margin-top: 0px !important; margin-bottom: 0.5em !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) { gap: 12px 32px !important; }
+  body > main:nth-child(2) > section:nth-child(1) :is(h1, h2, h3) + :is(ul, ol, .checks, [class*="list"]) { margin-top: 14px !important; }
+}
+@media (min-width: 980px) and (max-width: 980px) {
+  body > main:nth-child(2) > section:nth-child(2) { min-height: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { min-height: 0px !important; }
+}
+@media (min-width: 981px) and (max-width: 1279px) {
+  body > main:nth-child(2) > section:nth-child(2) { min-height: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { min-height: 0px !important; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  body > main:nth-child(2) > section:nth-child(2) { min-height: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { min-height: 0px !important; }
+}
+@media (min-width: 1440px) and (max-width: 1919px) {
+  body > main:nth-child(2) > section:nth-child(2) { min-height: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { min-height: 0px !important; }
+}
+@media (min-width: 1920px) {
+  body > main:nth-child(2) > section:nth-child(2) { min-height: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) { padding-top: 0px !important; }
+  body > main:nth-child(2) > section:nth-child(3) { min-height: 0px !important; }
+}
+@media (max-width: 767px) {
+  body > header:nth-child(1) > div:nth-child(1) > a:nth-child(1) > span:nth-child(2) > small:nth-child(2) { color: rgb(137, 101, 30) !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(214, 178, 106) !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(4) > a:nth-child(1) { color: rgb(39, 49, 20) !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(127, 93, 27) !important; }
+  body > main:nth-child(2) > section:nth-child(3) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(188, 155, 89) !important; }
+}
+@media (min-width: 768px) and (max-width: 980px) {
+  body > header:nth-child(1) > div:nth-child(1) > a:nth-child(1) > span:nth-child(2) > small:nth-child(2) { color: rgb(137, 101, 30) !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(214, 178, 106) !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(4) > a:nth-child(1) { color: rgb(39, 49, 20) !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(127, 93, 27) !important; }
+  body > main:nth-child(2) > section:nth-child(3) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(188, 155, 89) !important; }
+}
+@media (min-width: 981px) {
+  body > header:nth-child(1) > div:nth-child(1) > a:nth-child(1) > span:nth-child(2) > small:nth-child(2) { color: rgb(137, 101, 30) !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(214, 178, 106) !important; }
+  body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(4) > a:nth-child(1) { color: rgb(39, 49, 20) !important; }
+  body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(127, 93, 27) !important; }
+  body > main:nth-child(2) > section:nth-child(3) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { color: rgb(188, 155, 89) !important; }
+}
+</style>
+<style id="wan-tete">
 @media (max-width:389px){
-body>main:nth-child(2)>section:nth-child(1){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(2){padding-top:110px!important;padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(4){padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(4)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-bottom:80px!important}
+body>header:nth-child(1)>div:nth-child(1)>a:nth-child(3){margin-left:auto!important;margin-right:0!important}body>header:nth-child(1)>div:nth-child(1)>button:nth-child(4){margin-left:0!important}
 }
 @media (min-width:390px) and (max-width:413px){
-body>main:nth-child(2)>section:nth-child(1){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(2){padding-top:110px!important;padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(4){padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(4)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-bottom:80px!important}
+body>header:nth-child(1)>div:nth-child(1)>a:nth-child(3){margin-left:auto!important;margin-right:0!important}body>header:nth-child(1)>div:nth-child(1)>button:nth-child(4){margin-left:0!important}
 }
 @media (min-width:414px) and (max-width:767px){
-body>main:nth-child(2)>section:nth-child(1){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(2){padding-top:110px!important;padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(4){padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(4)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-bottom:80px!important}
+body>header:nth-child(1)>div:nth-child(1)>a:nth-child(3){margin-left:auto!important;margin-right:0!important}body>header:nth-child(1)>div:nth-child(1)>button:nth-child(4){margin-left:0!important}
 }
 @media (min-width:768px) and (max-width:820px){
-body>main:nth-child(2)>section:nth-child(1){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(2){padding-top:110px!important;padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-top:54px!important;}
-body>main:nth-child(2)>section:nth-child(4){padding-bottom:56px!important;}
-body>main:nth-child(2)>section:nth-child(4)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-bottom:80px!important}
+body>header:nth-child(1)>div:nth-child(1)>a:nth-child(3){margin-left:auto!important;margin-right:0!important}body>header:nth-child(1)>div:nth-child(1)>button:nth-child(4){margin-left:0!important}
 }
 @media (min-width:821px) and (max-width:979px){
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){padding-bottom:80px!important}
-body>main:nth-child(2)>section:nth-child(1){padding-top:calc(0px + clamp(20px,5vw,32px))!important;padding-bottom:calc(56px + clamp(20px,5vw,32px))!important;min-height:0!important}
-body>main:nth-child(2)>section:nth-child(1) :is(h1,h2,h3,p,ul,ol,blockquote,figure){margin-top:0!important;margin-bottom:.5em!important}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1){gap:12px 12px!important}
-body>main:nth-child(2)>section:nth-child(1) :is(h1,h2,h3)+:is(ul,ol,.checks,[class*=list]){margin-top:14px!important}
+body>header:nth-child(1)>div:nth-child(1)>a:nth-child(3){margin-left:auto!important;margin-right:0!important}body>header:nth-child(1)>div:nth-child(1)>button:nth-child(4){margin-left:0!important}
 }
 @media (min-width:980px) and (max-width:980px){
-body>main:nth-child(2)>section:nth-child(2){min-height:0!important}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){min-height:0!important}
-}
-@media (min-width:981px) and (max-width:1279px){
-body>main:nth-child(2)>section:nth-child(2){min-height:0!important}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){min-height:0!important}
-}
-@media (min-width:1280px) and (max-width:1439px){
-body>main:nth-child(2)>section:nth-child(2){min-height:0!important}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){min-height:0!important}
-}
-@media (min-width:1440px) and (max-width:1919px){
-body>main:nth-child(2)>section:nth-child(2){min-height:0!important}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){min-height:0!important}
-}
-@media (min-width:1920px){
-body>main:nth-child(2)>section:nth-child(2){min-height:0!important}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1){padding-top:0px!important;}
-body>main:nth-child(2)>section:nth-child(3){min-height:0!important}
-}
-@media (max-width:767px){
-body>header:nth-child(1)>div:nth-child(1)>a:nth-child(1)>span:nth-child(2)>small:nth-child(2){color:rgb(137,101,30)!important;}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(214,178,106)!important;}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1){color:rgb(39,49,20)!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(127,93,27)!important;}
-body>main:nth-child(2)>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(188,155,89)!important;}
-}
-@media (min-width:768px) and (max-width:980px){
-body>header:nth-child(1)>div:nth-child(1)>a:nth-child(1)>span:nth-child(2)>small:nth-child(2){color:rgb(137,101,30)!important;}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(214,178,106)!important;}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1){color:rgb(39,49,20)!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(127,93,27)!important;}
-body>main:nth-child(2)>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(188,155,89)!important;}
-}
-@media (min-width:981px){
-body>header:nth-child(1)>div:nth-child(1)>a:nth-child(1)>span:nth-child(2)>small:nth-child(2){color:rgb(137,101,30)!important;}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(214,178,106)!important;}
-body>main:nth-child(2)>section:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1){color:rgb(39,49,20)!important;}
-body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(127,93,27)!important;}
-body>main:nth-child(2)>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1){color:rgb(188,155,89)!important;}
+body>header:nth-child(1)>div:nth-child(1)>a:nth-child(3){margin-left:auto!important;margin-right:0!important}body>header:nth-child(1)>div:nth-child(1)>button:nth-child(4){margin-left:0!important}
 }
 </style>
 <style id="wan-pied">html{background-color:rgb(35, 38, 26)!important}body{min-height:0!important}</style>
+<style id="wan-sujet">
+body>main:nth-child(2)>section:nth-child(2)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1){object-position:100% 72%!important}
+body>main:nth-child(2)>section:nth-child(3)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1){object-position:84.8% 15%!important}
+body>main:nth-child(2)>section:nth-child(4)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1){object-position:58.6% 13%!important}
+</style>
 </head>
 <body>
 <header>
 <div class="w bar">
 <a aria-label="Sébastien André, retour à l'accueil" class="logo" href="https://webaunet.github.io/maquettes/sebastien-andre/" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px"><svg aria-hidden="true" viewbox="0 0 40 40"><path d="M20 3C9 9 6 21 12 31c3 5 8 6 8 6s5-1 8-6c6-10 3-22-8-28z" fill="#3b4a1f"></path><path d="M20 12v24M20 22l-6-5M20 27l6-5" fill="none" stroke="#c4912a" stroke-linecap="round" stroke-width="2.2"></path></svg><span><b>Sébastien</b><small>ANDRÉ</small></span></a>
 <nav aria-label="Navigation principale" id="menu"><ul><li><a href="index.html">Accueil</a></li><li><a aria-current="page" href="prestations.html">Prestations</a></li><li><a href="conseils.html">Conseils</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-<a aria-label="Appeler le 06 87 71 53 97" class="btn tel" href="tel:+33687715397">✆<span class="num"> 06 87 71 53 97</span></a>
+<a aria-label="Appeler le 06 87 71 53 97" class="btn tel" href="tel:+33687715397" style="gap:8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="flex:none" viewbox="0 0 24 24" width="20"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg><span class="num"> 06 87 71 53 97</span></a>
 <button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="burger" id="burger"><span></span></button>
 </div>
 </header>
 <main>
 <section class="ph"><div class="w">
 <div><span class="eyebrow">Prestations</span><h1>Un jardin à créer ou à entretenir</h1>
-<p>Nouveau massif, pelouse à refaire ou haie à tailler : choisissez par où commencer.</p>
+<p>Nouveau massif, pelouse à refaire ou haie à tailler : choisissez par où commencer.</p>
 <div class="cta"><a class="btn" href="#creer">Créer</a><a class="btn ghost" href="#entretenir">Entretenir</a></div></div>
 <div class="mosaic">
-<img alt="Massif nouvellement planté et paillé devant une maison" height="764" src="images/sebastien-andre-10.jpg" style="object-position:32% 85%!important" width="1400"/>
-<img alt="Haie de charmille taillée au cordeau le long d'une pelouse" height="764" src="images/sebastien-andre-11.jpg" style="object-position:45% 55%!important" width="1400"/>
-<img alt="Pelouse fraîchement tondue devant une maison ancienne" height="768" src="images/sebastien-andre-12.jpg" style="object-position:42% 45%!important" width="1376"/>
+<img alt="Massif nouvellement planté et paillé devant une maison" height="764" src="../photos/prestation-plantation-neuve-pyxcd-1344.jpg" style="object-position:32% 85%!important" width="1400"/>
+<img alt="Haie de charmille taillée au cordeau le long d'une pelouse" height="764" src="../photos/prestation-haie-taillee-qfzxk-800.jpg" style="object-position:45% 55%!important" width="1400"/>
+<img alt="Pelouse fraîchement tondue devant une maison ancienne" height="768" src="../photos/prestation-pelouse-tondue-nrasl-800.jpg" style="object-position:42% 45%!important" width="1376"/>
 </div></div></section>
 <section class="band menthe" id="creer"><div class="w detail">
 <div><span class="eyebrow">Créer</span><h2 style="margin-top:12px">Une bonne base pour votre jardin</h2>
@@ -128,7 +153,7 @@ body>main:nth-child(2)>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>sp
 <li><strong>Création de jardins.</strong> Massifs, pelouse et passages tracés selon le terrain.</li>
 <li><strong>Plantations et gazon.</strong> Arbustes et vivaces plantés, gazon posé.</li>
 </ul></div>
-<div class="photo"><img alt="Pose de gazon en rouleaux dans le jardin d'une maison" height="768" loading="lazy" src="images/sebastien-andre-13.jpg" style="object-position:62% 72%!important" width="1408"/></div></div></section>
+<div class="photo"><img alt="Pose de gazon en rouleaux dans le jardin d'une maison" data-sujet="51 52 82 87 62 72" height="768" loading="lazy" src="../photos/prestation-gazon-rouleaux-brgra-1344.jpg" width="1408"/></div></div></section>
 <section class="band sapin" id="entretenir"><div class="w detail rev">
 <div><span class="eyebrow">Entretenir</span><h2 style="margin-top:12px">Un jardin propre au fil des mois</h2>
 <ul class="liste">
@@ -136,11 +161,11 @@ body>main:nth-child(2)>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>sp
 <li><strong>Taille de haies.</strong> Côtés droits et hauteur maîtrisée.</li>
 <li><strong>Déchets verts.</strong> Ramassage des feuilles et des branches coupées.</li>
 </ul></div>
-<div class="photo"><img alt="Chargement de déchets verts dans une remorque" height="768" loading="lazy" src="images/sebastien-andre-14.jpg" style="object-position:59% 15%!important" width="1408"/></div></div></section>
+<div class="photo"><img alt="Chargement de déchets verts dans une remorque" data-sujet="42 18 77 94 59 15" height="768" loading="lazy" src="../photos/imgi-7-dechets-verts-suomv-1408.jpg" width="1408"/></div></div></section>
 <section class="contact"><div class="w box">
-<div><span class="eyebrow">Votre terrain</span><h2 style="margin-top:12px">Par quoi souhaitez-vous commencer ?</h2><p>Surface, végétation, accès : quelques lignes suffisent pour nous présenter votre jardin.</p>
+<div><span class="eyebrow">Votre terrain</span><h2 style="margin-top:12px">Par quoi souhaitez-vous commencer ?</h2><p>Surface, végétation, accès : quelques lignes suffisent pour nous présenter votre jardin.</p>
 <div class="cta"><a class="btn" href="contact.html">Demander un devis</a></div></div>
-<div class="arche" style="max-width:380px;justify-self:center"><img alt="Nivellement du sol au râteau avant un semis" height="768" loading="lazy" src="images/sebastien-andre-15.jpg" style=";object-position:61% 13%!important" width="1376"/></div></div></section>
+<div class="arche" style="max-width:380px;justify-self:center"><img alt="Nivellement du sol au râteau avant un semis" data-sujet="37 15 72 95 61 13" height="768" loading="lazy" src="../photos/imgi-8-nivellement-zxidt-1400.jpg" width="1376"/></div></div></section>
 </main>
 <div class="hf hf3" role="contentinfo"><div class="hv-wrap"><strong>Sébastien André</strong><nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="prestations.html">Prestations</a><a href="conseils.html">Conseils</a><a href="contact.html">Contact</a></nav><div class="hf-c"><a href="tel:+33687715397">06 87 71 53 97</a></div><p class="hf-cop">© Sébastien André · Maquette de démonstration</p></div></div>
 <script src="script.js"></script>
