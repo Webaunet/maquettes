@@ -1,0 +1,282 @@
+/* Les Berlingots de Pézenas : maquette de refonte */
+@font-face{font-family:"Stint Ultra Condensed";src:url(../polices/stint-ultra-condensed-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cabin";src:url(../polices/cabin-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --aubergine:#20003b;--violet:#4b2a86;--lilas:#f1eaf8;--framboise:#b0124f;--citron:#ffe152;--blanc:#fff;--encre:#33204a;--doux:#5a4870;
+  --filet:var(--framboise);
+  --titre:"Stint Ultra Condensed","Arial Narrow",serif;--texte:"Cabin","Segoe UI",sans-serif;
+  --bord:max(20px,calc((100vw - 1240px)/2));
+  /* formulaire K1 */
+  --hv-bg:#fff;--hv-bg2:#f1eaf8;--hv-ink:#33204a;--hv-mu:#5a4870;--hv-main:#20003b;--hv-acc:#b0124f;--hv-acc-ink:#fff;--hv-fh:var(--titre);--hv-fb:var(--texte);--hv-fw:400;--hv-r:18px
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.6 var(--texte)}
+body.p-confiseries{--filet:#3d7f35}body.p-chocolats{--filet:#5b2f1e}body.p-visite{--filet:#d9480f}body.p-histoire{--filet:#2b2b2b}body.p-evenements{--filet:#c2307c}body.p-contact{--filet:#4b2a86}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--titre);font-weight:400;color:var(--aubergine);line-height:1.02;letter-spacing:.005em;text-wrap:balance}
+h1{font-size:clamp(3.1rem,5.6vw,5.4rem)}
+h2{font-size:clamp(2.7rem,4.4vw,4.1rem)}
+h3{font-size:clamp(1.9rem,2.3vw,2.2rem);line-height:1.08}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--framboise);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--aubergine);color:#fff;padding:12px 18px;z-index:60}
+.skip:focus{top:12px}
+.lien{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--violet);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.lien:hover{color:var(--framboise)}
+
+/* bouton en forme de berlingot : la masse, puis le filet au survol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 28px;border:2px solid var(--aubergine);border-radius:999px;font:700 1.0625rem/1.2 var(--texte);text-align:center;text-decoration:none;color:var(--aubergine);background:#fff;cursor:pointer;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-p{background:var(--aubergine) linear-gradient(105deg,transparent 0 40%,var(--framboise) 40% 47%,transparent 47% 51%,var(--framboise) 51% 60%,transparent 60%) no-repeat -260px 0/260px 100%;color:#fff}
+.btn-p:hover,.btn-p:focus-visible{background-position:calc(100% + 40px) 0}
+.btn:not(.btn-p):hover{background:var(--lilas)}
+@media(prefers-reduced-motion:no-preference){.btn-p{transition:background-position .55s ease-out}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* en-tête */
+.entete{position:sticky;top:0;z-index:50;background:#fff}
+.entete::after,.pied::before{content:"";display:block;height:8px;background:repeating-linear-gradient(112deg,#fff 0 30px,var(--filet) 30px 44px,#fff 44px 50px,var(--filet) 50px 55px)}
+.barre{display:flex;align-items:center;gap:26px;height:84px;padding:0 var(--bord)}
+.logo{display:flex;align-items:center;gap:12px;min-height:44px;flex:none;text-decoration:none}
+.logo img:first-child{width:66px;height:66px}
+.logo img:last-child{width:236px;height:auto}
+nav{margin-left:auto}
+nav ul{display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;text-decoration:none;color:var(--aubergine);white-space:nowrap}
+nav a:hover{color:var(--framboise)}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--filet)}
+nav .m-seul{display:none}
+.call{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--aubergine);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;flex:none}
+.call:hover{background:var(--violet)}
+.call svg{width:19px;height:19px}
+.burger{display:none}
+@media(min-width:981px) and (max-width:1240px){.barre{gap:12px}.logo img:first-child{width:58px;height:58px}.logo img:last-child{width:178px}nav a{padding:0 8px}.call{padding:0 14px}}
+@media(max-width:980px){
+  .barre{height:68px;gap:8px;padding:0 14px}
+  .logo{gap:9px;margin-right:auto;flex:0 1 auto;min-width:0}.logo img:first-child{width:52px;height:52px;flex:none}.logo img:last-child{width:min(196px,46vw)}
+  .call{width:46px;padding:0;justify-content:center}.call span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .burger{display:grid;place-items:center;width:46px;height:46px;padding:0;border:2px solid var(--aubergine);border-radius:50%;background:#fff;color:var(--aubergine);cursor:pointer;flex:none}
+  .burger svg{width:22px;height:22px}.burger .x{display:none}.burger[aria-expanded=true] .x{display:block}.burger[aria-expanded=true] .o{display:none}
+  nav{position:absolute;left:0;right:0;top:76px;margin:0;background:#fff;padding:8px 20px 22px;box-shadow:0 24px 40px -18px rgba(32,0,59,.45);visibility:hidden;opacity:0}
+  nav.ouvert{visibility:visible;opacity:1}
+  nav ul{display:block}nav li+li{border-top:1px solid #dccfe9}
+  nav a{min-height:52px;padding:0;font-size:1.15rem}
+  nav a[aria-current]{box-shadow:none;color:var(--framboise)}
+  nav .m-seul{display:block}
+}
+
+/* étiquette de bocal : coins rentrants et filet intérieur */
+.etiquette{border:30px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M18 0H72A18 18 0 0 0 90 18V72A18 18 0 0 0 72 90H18A18 18 0 0 0 0 72V18A18 18 0 0 0 18 0Z' fill='%23fff'/%3E%3Cpath d='M26 8H64A18 18 0 0 0 82 26V64A18 18 0 0 0 64 82H26A18 18 0 0 0 8 64V26A18 18 0 0 0 26 8Z' fill='none' stroke='%234b2a86' stroke-width='1.6'/%3E%3C/svg%3E") 30 fill/30px stretch;background:#fff;background-clip:padding-box;padding:6px 14px 8px}
+.etiquette p{margin-top:14px}
+
+/* accueil */
+.accueil{position:relative;display:grid;align-items:center;min-height:560px;height:min(calc(100svh - 92px),800px);padding:24px var(--bord)}
+.accueil>picture{position:absolute;inset:0}
+.accueil>picture>img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.accueil .etiquette{position:relative;width:min(560px,100%)}
+@media(max-width:820px){
+  .accueil{display:block;height:auto;min-height:0;padding:0 0 26px;background:var(--lilas)}
+  .accueil>picture{position:static;display:block}
+  .accueil>picture>img{height:clamp(190px,31svh,340px);object-position:50% 50%}
+  .accueil .etiquette{width:auto;max-width:600px;margin:-54px 12px 0;padding:0}
+  .accueil h1{font-size:clamp(2.9rem,13.4vw,4.4rem)}
+  .accueil .etiquette p{margin-top:10px;line-height:1.5}
+  .accueil .actions{margin-top:16px;gap:10px}
+}
+
+/* tête des autres pages */
+.tete{background:var(--lilas);padding:clamp(20px,3vw,44px) var(--bord)}
+.tete-in{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.tete figure{grid-column:6/13;grid-row:1}
+.tete figure img{width:100%;height:clamp(340px,33vw,460px);object-fit:cover}
+.tete .etiquette{grid-column:1/8;grid-row:1;position:relative;justify-self:start;max-width:620px}
+@media(max-width:820px){
+  .tete{padding:0 0 24px}
+  .tete-in{display:block}
+  .tete figure img{height:clamp(180px,30svh,320px)}
+  .tete .etiquette{margin:-48px 12px 0;padding:0;max-width:600px}
+}
+
+/* sections */
+.s{padding:clamp(44px,5.6vw,84px) var(--bord)}
+.s-lilas{background:var(--lilas)}
+.s>header,.chapo{max-width:46rem}
+.s>header p,.chapo p{margin-top:12px}
+.s>header{margin-bottom:clamp(22px,2.6vw,38px)}
+@media(max-width:620px){.s{padding:38px 20px}.s>header{margin-bottom:20px}}
+
+/* nuancier */
+.parfums{display:grid;grid-template-columns:repeat(8,1fr);gap:18px 14px}
+.parfums li{text-align:center;font-weight:600;line-height:1.2;color:var(--aubergine)}
+.parfums img{width:100%;max-width:170px;margin:0 auto 6px}
+.vedette .parfums{gap:26px 30px}
+@media(min-width:981px){.vedette .parfums img{max-width:none}}
+.onglets{display:none}
+.famille{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid #d9cbe8}
+.famille:last-of-type{border-bottom:1px solid #d9cbe8}
+.note{margin-top:20px}
+@media(min-width:1101px){.nuancier.s{padding-block:clamp(40px,4vw,64px)}.nuancier.s>header{margin-bottom:20px}.nuancier .parfums img{max-width:118px;margin-bottom:2px}}
+@media(max-width:1100px){
+  .js .onglets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .onglets button{min-height:46px;padding:6px 18px;border:2px solid var(--violet);border-radius:999px;background:#fff;color:var(--violet);font:700 1rem/1.2 var(--texte);cursor:pointer}
+  .onglets button[aria-pressed=true]{background:var(--violet);color:#fff}
+  .famille{display:block;border:0;padding:0}.famille:last-of-type{border:0}
+  .famille h3{margin-bottom:14px}
+  .js .famille:not(.actif){display:none}
+  .js .famille h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+}
+@media(max-width:820px){.parfums,.vedette .parfums{grid-template-columns:repeat(4,1fr);gap:20px 10px}}
+
+/* la fabrique se visite */
+.atelier{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--aubergine);color:#efe6f7}
+.atelier h2,.atelier dt{color:#fff}
+.atelier>img{width:100%;height:100%;min-height:520px;max-height:760px;object-fit:cover}
+.atelier-t{align-self:center;padding:clamp(36px,5vw,76px) max(20px,calc((100vw - 1240px)/2)) clamp(36px,5vw,76px) clamp(28px,5vw,80px)}
+.atelier-t>p{margin-top:14px;max-width:36rem}
+.faits{display:grid;grid-template-columns:auto 1fr;margin-top:24px;max-width:36rem}
+.faits dt,.faits dd{padding:11px 0;border-top:1px solid rgba(255,255,255,.28)}
+.faits dt{font-weight:700;padding-right:28px}
+.atelier .btn{border-color:var(--citron);background:var(--citron);color:var(--aubergine)}
+.atelier .btn:hover{background:#fff;border-color:#fff}
+@media(max-width:820px){.atelier{display:block}.atelier>img{min-height:0;height:clamp(180px,27svh,360px);object-position:50% 38%}.atelier-t{padding:26px 20px 34px}.faits{margin-top:16px}.faits dt,.faits dd{padding-block:8px}}
+
+/* autres douceurs */
+.douceurs{display:grid;grid-template-columns:repeat(12,1fr);gap:30px 22px}
+.douceurs li:nth-child(1){grid-column:span 5}.douceurs li:nth-child(2){grid-column:span 3}.douceurs li:nth-child(3){grid-column:span 4}
+.douceurs li:nth-child(4){grid-column:span 4}.douceurs li:nth-child(5){grid-column:span 5}.douceurs li:nth-child(6){grid-column:span 3}
+.douceurs a{display:block;text-decoration:none}
+.douceurs img{width:100%;height:clamp(170px,16vw,226px);object-fit:cover;margin-bottom:10px}
+.douceurs a:hover h3{color:var(--framboise)}
+.douceurs p{line-height:1.4}
+.quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.quatre img{width:100%;height:clamp(170px,17vw,240px);object-fit:cover;margin-bottom:12px}
+.quatre p{line-height:1.45;margin-top:4px}
+@media(max-width:820px){.douceurs,.quatre{grid-template-columns:1fr 1fr;gap:18px 14px}.douceurs li:nth-child(n){grid-column:auto}.douceurs img,.quatre img{height:clamp(104px,14svh,190px);margin-bottom:8px}.douceurs h3,.quatre h3{font-size:1.75rem}.douceurs p,.quatre p{font-size:1rem;line-height:1.3}}
+
+/* deux colonnes photo et texte */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,76px);align-items:center}
+.duo>img,.duo figure img{width:100%;max-height:520px;object-fit:cover}
+.duo.large-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.duo.large-d{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.duo .txt p{margin-top:14px;max-width:36rem}
+figcaption{margin-top:8px;font-size:1rem;color:var(--doux)}
+@media(max-width:820px){.duo,.duo.large-g,.duo.large-d{grid-template-columns:1fr;gap:20px}.duo>img,.duo figure img{height:clamp(190px,30svh,360px)}.duo .txt{order:2}.duo .txt p{margin-top:10px}}
+
+/* adresses */
+.adresses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,60px)}
+.adresses li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+.adresses img{width:100%;height:300px;object-fit:cover}
+.adresses p{margin-top:8px;line-height:1.5}
+@media(max-width:1100px){.adresses{grid-template-columns:1fr}.adresses img{height:240px}}
+@media(max-width:620px){.adresses li{grid-template-columns:122px 1fr;gap:16px}.adresses img{height:152px}.adresses p{margin-top:5px;line-height:1.42}}
+
+/* avis */
+.avis{display:grid;grid-template-columns:5fr 4fr 4fr;gap:clamp(24px,4vw,56px)}
+.avis blockquote{padding-top:16px;border-top:3px solid var(--violet)}
+.avis p{font:400 clamp(1.9rem,2.5vw,2.4rem)/1.14 var(--titre);color:var(--aubergine)}
+.avis cite{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--aubergine)}
+@media(max-width:820px){.avis{grid-template-columns:1fr;gap:18px}.avis blockquote{padding-top:12px}.avis cite{margin-top:4px}}
+
+/* commander */
+.commander{background:var(--citron)}
+.commander,.commander h2{color:var(--aubergine)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,48px)}
+.trois p{margin-top:6px;line-height:1.5}
+.commander .trois li{padding-top:14px;border-top:2px solid var(--aubergine)}
+@media(max-width:820px){.trois{grid-template-columns:1fr;gap:16px}.commander .trois li{padding-top:10px}}
+
+/* couleurs naturelles : un sucre rayé */
+.couleurs{display:grid;grid-template-columns:repeat(7,1fr)}
+.couleurs li{display:flex;flex-direction:column;justify-content:flex-end;min-height:270px;padding:18px 16px;color:var(--c,#fff);background:var(--f);line-height:1.35}
+.couleurs strong{font:400 1.95rem/1.05 var(--titre)}
+@media(max-width:980px){.couleurs{grid-template-columns:1fr}.couleurs li{min-height:54px;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:8px 18px}.couleurs strong{flex:0 0 88px}}
+
+/* chocolats */
+.carte{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,52px)}
+.carte .famille{display:block;border:0;padding:0}
+.carte .famille h3{margin-bottom:10px}
+.carte li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:9px 0;border-top:1px solid #dccfe9;line-height:1.35}
+.carte li img{width:72px;height:auto}
+.carte strong{display:block;color:var(--aubergine)}
+.carte .noir-alcool{align-self:start}
+@media(max-width:1100px){.carte{display:block}.carte ul{max-width:640px}}
+
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
+.etapes img{width:100%;height:clamp(170px,17vw,250px);object-fit:cover;margin-bottom:14px}
+.etapes h3{display:flex;gap:10px}
+.etapes h3 span{color:var(--framboise)}
+.etapes p{margin-top:6px;line-height:1.5}
+@media(max-width:980px){.etapes{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.etapes{grid-template-columns:1fr;gap:16px}.etapes li{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:start}.etapes img{height:122px;margin:0}.etapes p{line-height:1.35;margin-top:2px;font-size:1rem}.etapes h3{font-size:1.75rem}}
+
+/* infos pratiques */
+.infos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,40px)}
+.infos dt{font:400 clamp(2rem,2.6vw,2.5rem)/1.05 var(--titre);color:var(--aubergine)}
+.infos>div{padding-top:14px;border-top:3px solid var(--violet)}
+.infos dd{margin-top:6px;line-height:1.45}
+@media(max-width:980px){.infos{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.infos{gap:16px}.infos dd{line-height:1.35}}
+
+/* presse */
+.presse li{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 34px;align-items:baseline;padding:16px 0;border-top:1px solid #cbb9de}
+.presse li:last-child{border-bottom:1px solid #cbb9de}
+@media(max-width:620px){.presse li{grid-template-columns:1fr;padding:12px 0}}
+
+/* calculateur */
+.calcul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.calcul fieldset{border:0;margin:0;padding:0}
+.calcul legend,.calcul label.t{display:block;padding:0;margin:0 0 8px;font-weight:700;color:var(--aubergine)}
+.choix{display:flex;flex-wrap:wrap;gap:10px}
+.choix label{position:relative;display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:2px solid var(--violet);border-radius:999px;background:#fff;color:var(--violet);font-weight:700;cursor:pointer}
+.choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choix label:has(input:checked){background:var(--violet);color:#fff}
+.choix label:has(input:focus-visible){outline:3px solid var(--framboise);outline-offset:3px}
+.nb{width:150px;min-height:54px;margin-bottom:22px;padding:8px 16px;border:2px solid var(--violet);border-radius:12px;background:#fff;color:var(--aubergine);font:700 1.3rem var(--texte)}
+.resultat output{display:block;font:400 clamp(3.2rem,6.4vw,5.6rem)/1 var(--titre);color:var(--aubergine)}
+.resultat p{margin-top:12px}
+@media(max-width:820px){.calcul{grid-template-columns:1fr;gap:22px}.nb{margin-bottom:16px}}
+.parfums.petit{grid-template-columns:repeat(8,1fr)}
+@media(min-width:821px){.parfums.petit img{max-width:120px}}
+@media(max-width:820px){.parfums.petit{grid-template-columns:repeat(4,1fr);gap:12px 8px}.parfums.petit img{margin-bottom:2px}}
+.liste-parfums{font:400 clamp(1.9rem,3vw,2.7rem)/1.25 var(--titre);color:var(--aubergine)}
+
+/* pied de page */
+.pied{background:var(--aubergine);color:#efe6f7}
+.pied-in{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:18px clamp(24px,4vw,64px);align-items:start;padding:36px var(--bord) 18px}
+.pied .sceau{width:104px;height:104px}
+.pied p{line-height:1.5}
+.pied strong{color:#fff}
+.pied a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
+.pied ul{display:grid;grid-template-columns:auto auto;gap:0 40px}
+.pied .bas{display:flex;flex-wrap:wrap;gap:2px 26px;padding:12px var(--bord) 18px;border-top:1px solid rgba(255,255,255,.22);font-size:1rem}
+@media(max-width:980px){.pied-in{grid-template-columns:1fr 1fr auto}.pied .sceau{display:none}}
+@media(max-width:820px){
+  .pied-in{display:block;padding:8px 20px 4px}.pied .m-non{display:none}
+  .pied ul{display:flex;flex-wrap:wrap;gap:0 20px}
+  .pied .bas{padding:6px 20px 12px;gap:0 14px;line-height:1.35}
+}
+
+/* réglages par bloc */
+.duo.haut{align-items:start}
+.duo.haut h3{margin-top:14px}.duo.haut figure p{margin-top:6px;max-width:34rem}
+.duo.haut figure img{height:clamp(220px,25vw,360px)}
+.duo>img.detoure{object-fit:contain;max-height:440px}
+.duo .affiche{justify-self:center}.duo .affiche img{width:auto;max-width:100%;max-height:540px}
+@media(max-width:820px){.duo.haut{gap:18px}.duo.haut figure img{height:clamp(130px,19svh,300px)}.duo.haut h3{margin-top:8px}.duo .affiche img{height:clamp(200px,34svh,420px)}.duo>img.detoure{height:clamp(170px,26svh,320px)}}
+.titre-contact{background:var(--lilas);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 40px;padding-block:clamp(26px,3vw,44px)}
+.titre-contact .actions{margin:0}
+.p-contact .sk{background:#fff}
+.p-contact .sk h2{font-size:clamp(2.4rem,3.4vw,3.2rem);line-height:1.02}
+.p-contact .sk h3{font-size:2.1rem;line-height:1.05}
+.p-contact .sk-go::after{content:none}
+.p-contact #boutiques{background:var(--lilas)}
+.carte .sans-img li{display:block;padding:14px 0}.carte .famille>img{width:100%;height:220px;object-fit:cover;margin-top:12px}
+.nc{white-space:nowrap}
+.adresses li:first-child img{object-position:0 50%}.adresses li:last-child img{object-position:22% 50%}
+.p-contact .hv-wrap{width:min(1240px,100% - 40px)}
+@media(max-width:820px){.parfums,.vedette .parfums,.parfums.petit{grid-template-columns:repeat(4,minmax(0,1fr))}#f-autre .parfums,#f-exo .parfums{grid-template-columns:repeat(3,minmax(0,1fr))}#f-autre img,#f-exo img{max-width:104px}}
+@media(min-width:981px) and (max-width:1060px){.logo img:last-child{width:158px}nav a{padding:0 7px}}
+@media(max-width:380px){.logo img:last-child{width:150px}}
