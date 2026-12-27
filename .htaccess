@@ -1,0 +1,8 @@
+# maquettes.webaunet.com : pas de liste des dossiers, pas de référencement
+Options -Indexes
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<FilesMatch "^(README\.md|fiche-[0-9]+\.txt|modele-.*\.txt)$">
+Require all denied
+</FilesMatch>
