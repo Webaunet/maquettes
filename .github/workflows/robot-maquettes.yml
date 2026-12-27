@@ -1,0 +1,52 @@
+name: Robot maquettes
+
+# Fabrique et publie des maquettes à partir des fiches prêtes du CRM.
+# Arrêt immédiat : WordPress > Outils > Robot maquettes > « Arrêter le robot ».
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: Nombre de fiches à traiter (1 à 100)
+        default: '10'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot-maquettes
+  cancel-in-progress: false
+
+jobs:
+  lot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Outils (dépôt privé)
+        uses: actions/checkout@v4
+        with:
+          repository: Webaunet/maquettes-outils
+          ssh-key: ${{ secrets.OUTILS_KEY }}
+          path: outils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dépendances
+        run: |
+          pip install --quiet beautifulsoup4 lxml pillow
+          mkdir -p /tmp/nm && cd /tmp/nm && npm i --silent --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Passage du robot
+        env:
+          ROBOT_KEY: ${{ secrets.ROBOT_KEY }}
+          ROBOT_N: ${{ inputs.n || '100' }}
+          GH_TOKEN: ${{ github.token }}
+          USINE: ${{ runner.temp }}/robot/usine-lot
+        run: |
+          git config --global user.name "Robot maquettes"
+          git config --global user.email "robot-maquettes@users.noreply.github.com"
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          mkdir -p "$(dirname "$USINE")"
+          python3 outils/robot.py
