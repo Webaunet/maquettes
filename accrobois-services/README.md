@@ -1,3 +1,3 @@
 # accrobois-services
 Maquette (site de démonstration, non officiel).
-Pages : index.html, contact.html, prestations.html
+Pages : index.html, approche.html, contact.html, prestations.html

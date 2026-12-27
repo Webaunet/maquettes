@@ -1,33 +1,52 @@
-(function(){
-  var b=document.querySelector('.burger'),n=document.getElementById('menu');
-  if(!b||!n)return;
-  function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');n.classList.toggle('open',o)}
-  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
-  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
-  window.matchMedia('(min-width:981px)').addEventListener('change',function(){set(false)});
+(function () {
+  var b = document.querySelector('.burger'), n = document.getElementById('nav');
+  if (b && n) {
+    var set = function (o) { b.setAttribute('aria-expanded', o); n.classList.toggle('open', o); b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
+    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+    n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 980) set(false); });
+  }
+  var r = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    r.forEach(function (el) { io.observe(el); });
+  } else { r.forEach(function (el) { el.classList.add('in'); }); }
 })();
-(function(){
-  var f=document.getElementById('ancien-formulaire');if(!f)return;
-  var R=document.getElementById('recap'),T=document.getElementById('recap-text');
-  var rules={nom:function(v){return v.trim().length>=2||'Indiquez votre nom.'},
-    tel:function(v){return /^(?:\+33|0033|0)[1-9](?:[\s.\-]?\d{2}){4}$/.test(v.trim())||'Indiquez un numéro valide, par exemple .'},
-    commune:function(v){return v.trim().length>=2||'Indiquez votre commune.'},
-    besoin:function(v){return v!==''||'Choisissez votre besoin.'}};
-  function check(id){var el=document.getElementById(id),r=rules[id](el.value),box=el.closest('.field'),e=document.getElementById('err-'+id);
-    if(r===true){box.removeAttribute('data-bad');el.removeAttribute('aria-invalid');e.textContent='';return true}
-    box.setAttribute('data-bad','');el.setAttribute('aria-invalid','true');e.textContent=r;return false}
-  Object.keys(rules).forEach(function(id){document.getElementById(id).addEventListener('blur',function(){check(id)})});
-  f.addEventListener('submit',function(ev){ev.preventDefault();
-    var first=null;Object.keys(rules).forEach(function(id){if(!check(id)&&!first)first=id});
-    if(first){document.getElementById(first).focus();return}
-    var g=function(i){return document.getElementById(i).value.trim()};
-    var txt='Bonjour, je souhaite un devis.\nNom : '+g('nom')+'\nTéléphone : '+g('tel')+'\nCommune : '+g('commune')+'\nBesoin : '+g('besoin')+(g('message')?'\nMessage : '+g('message'):'');
-    T.textContent=txt;document.getElementById('sms').href='sms:?&body='+encodeURIComponent(txt);
-    R.classList.add('show');R.setAttribute('tabindex','-1');R.focus();R.scrollIntoView({behavior:'smooth',block:'start'})});
-  var cp=document.getElementById('copier'),ok=document.getElementById('copie-ok');
-  cp.addEventListener('click',function(){var t=T.textContent;
-    function done(){ok.textContent='Texte copié.'}
-    function fb(){var r=document.createRange();r.selectNodeContents(T);var s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Texte sélectionné : copiez-le avec Ctrl+C.'}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb()});
+
+(function () {
+  var f = document.getElementById('ancien-formulaire');
+  if (!f) return;
+  var sum = document.getElementById('summary'), recap = document.getElementById('recap');
+  var rules = {
+    nom: function (v) { return v.trim().length < 2 ? 'Indiquez votre nom.' : ''; },
+    tel: function (v) { return /^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.\-]*\d{2}){4}$/.test(v.trim()) ? '' : 'Indiquez un numéro valide, par exemple .'; },
+    commune: function (v) { return v.trim().length < 2 ? 'Indiquez la commune du chantier.' : ''; },
+    besoin: function (v) { return v ? '' : 'Choisissez votre besoin.'; }
+  };
+  function check(id) {
+    var el = document.getElementById(id), msg = rules[id] ? rules[id](el.value) : '';
+    document.getElementById('err-' + id).textContent = msg;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  Object.keys(rules).forEach(function (id) { document.getElementById(id).addEventListener('blur', function () { check(id); }); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    Object.keys(rules).forEach(function (id) { if (!check(id)) { ok = false; first = first || document.getElementById(id); } });
+    if (!ok) { first.focus(); return; }
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var t = 'Demande de devis\nNom : ' + v('nom') + '\nTéléphone : ' + v('tel') + '\nCommune : ' + v('commune') + '\nBesoin : ' + v('besoin') + (v('message') ? '\nMessage : ' + v('message') : '');
+    recap.textContent = t;
+    document.getElementById('sms').href = 'sms:?&body=' + encodeURIComponent(t);
+    f.hidden = true; sum.hidden = false; sum.focus();
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var t = recap.textContent, c = document.getElementById('copied');
+    var done = function () { c.textContent = 'Demande copiée.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { c.textContent = 'Copie impossible : sélectionnez le texte.'; }); }
+    else { var r = document.createRange(); r.selectNodeContents(recap); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (x) { c.textContent = 'Copie impossible : sélectionnez le texte.'; } }
+  });
+  document.getElementById('edit').addEventListener('click', function () { sum.hidden = true; f.hidden = false; document.getElementById('nom').focus(); });
 })();
