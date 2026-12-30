@@ -3,6 +3,8 @@ name: Robot maquettes
 # Fabrique et publie des maquettes à partir des fiches prêtes du CRM.
 # Arrêt immédiat : WordPress > Outils > Robot maquettes > « Arrêter le robot ».
 on:
+  schedule:
+    - cron: '17 * * * *'   # toutes les heures, à la minute 17 (100 fiches par passage)
   workflow_dispatch:
     inputs:
       n:
