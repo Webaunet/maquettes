@@ -1,6 +1,6 @@
 name: Robot maquettes
 
-# Fabrique et publie des maquettes à partir des fiches prêtes du CRM.
+# Fabrique et publie des maquettes à partir des fiches prêtes du CRM. Passage toutes les heures.
 # Arrêt immédiat : WordPress > Outils > Robot maquettes > « Arrêter le robot ».
 on:
   schedule:
